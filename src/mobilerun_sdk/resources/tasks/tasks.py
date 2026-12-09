@@ -136,6 +136,7 @@ class TasksResource(SyncAPIResource):
         self,
         *,
         created_by: Optional[str] | Omit = omit,
+        device_id: Optional[str] | Omit = omit,
         mine: bool | Omit = omit,
         order_by: Optional[Literal["id", "createdAt", "finishedAt", "status"]] | Omit = omit,
         order_by_direction: Literal["asc", "desc"] | Omit = omit,
@@ -159,6 +160,8 @@ class TasksResource(SyncAPIResource):
 
         Args:
           created_by: Only tasks created by this user id.
+
+          device_id: Only tasks that ran on this device.
 
           mine: Only tasks created by the calling user.
 
@@ -185,6 +188,7 @@ class TasksResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "created_by": created_by,
+                        "device_id": device_id,
                         "mine": mine,
                         "order_by": order_by,
                         "order_by_direction": order_by_direction,
@@ -319,7 +323,6 @@ class TasksResource(SyncAPIResource):
         output_schema: Optional[Dict[str, object]] | Omit = omit,
         reasoning: bool | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         subagent_model: str | Omit = omit,
         system_prompt: Optional[str] | Omit = omit,
         temperature: float | Omit = omit,
@@ -345,8 +348,7 @@ class TasksResource(SyncAPIResource):
 
           execution_timeout: Maximum agent execution time in seconds (1–2700).
 
-          humanize: Request human-like input where supported by the device. Replaces the deprecated
-              stealth field; both must agree when supplied together.
+          humanize: Request human-like input where supported by the device.
 
           internal: Mark a task started by an agent or worker on the user's behalf. It is listed as
               source='agent' (excluded from source='api' lists) and its events carry
@@ -359,8 +361,6 @@ class TasksResource(SyncAPIResource):
               default model is used.
 
           recording_enabled: Record device video for the whole task and persist a retrievable reference
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           subagent_model: LLM model used by sub-agent roles: executor, app_opener, structured_output
 
@@ -399,7 +399,6 @@ class TasksResource(SyncAPIResource):
                     "output_schema": output_schema,
                     "reasoning": reasoning,
                     "recording_enabled": recording_enabled,
-                    "stealth": stealth,
                     "subagent_model": subagent_model,
                     "system_prompt": system_prompt,
                     "temperature": temperature,
@@ -437,7 +436,6 @@ class TasksResource(SyncAPIResource):
         output_schema: Optional[Dict[str, object]] | Omit = omit,
         reasoning: bool | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         subagent_model: str | Omit = omit,
         system_prompt: Optional[str] | Omit = omit,
         temperature: float | Omit = omit,
@@ -462,8 +460,7 @@ class TasksResource(SyncAPIResource):
 
           execution_timeout: Maximum agent execution time in seconds (1–2700).
 
-          humanize: Request human-like input where supported by the device. Replaces the deprecated
-              stealth field; both must agree when supplied together.
+          humanize: Request human-like input where supported by the device.
 
           internal: Mark a task started by an agent or worker on the user's behalf. It is listed as
               source='agent' (excluded from source='api' lists) and its events carry
@@ -476,8 +473,6 @@ class TasksResource(SyncAPIResource):
               default model is used.
 
           recording_enabled: Record device video for the whole task and persist a retrievable reference
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           subagent_model: LLM model used by sub-agent roles: executor, app_opener, structured_output
 
@@ -516,7 +511,6 @@ class TasksResource(SyncAPIResource):
                     "output_schema": output_schema,
                     "reasoning": reasoning,
                     "recording_enabled": recording_enabled,
-                    "stealth": stealth,
                     "subagent_model": subagent_model,
                     "system_prompt": system_prompt,
                     "temperature": temperature,
@@ -754,6 +748,7 @@ class AsyncTasksResource(AsyncAPIResource):
         self,
         *,
         created_by: Optional[str] | Omit = omit,
+        device_id: Optional[str] | Omit = omit,
         mine: bool | Omit = omit,
         order_by: Optional[Literal["id", "createdAt", "finishedAt", "status"]] | Omit = omit,
         order_by_direction: Literal["asc", "desc"] | Omit = omit,
@@ -777,6 +772,8 @@ class AsyncTasksResource(AsyncAPIResource):
 
         Args:
           created_by: Only tasks created by this user id.
+
+          device_id: Only tasks that ran on this device.
 
           mine: Only tasks created by the calling user.
 
@@ -803,6 +800,7 @@ class AsyncTasksResource(AsyncAPIResource):
                 query=await async_maybe_transform(
                     {
                         "created_by": created_by,
+                        "device_id": device_id,
                         "mine": mine,
                         "order_by": order_by,
                         "order_by_direction": order_by_direction,
@@ -937,7 +935,6 @@ class AsyncTasksResource(AsyncAPIResource):
         output_schema: Optional[Dict[str, object]] | Omit = omit,
         reasoning: bool | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         subagent_model: str | Omit = omit,
         system_prompt: Optional[str] | Omit = omit,
         temperature: float | Omit = omit,
@@ -963,8 +960,7 @@ class AsyncTasksResource(AsyncAPIResource):
 
           execution_timeout: Maximum agent execution time in seconds (1–2700).
 
-          humanize: Request human-like input where supported by the device. Replaces the deprecated
-              stealth field; both must agree when supplied together.
+          humanize: Request human-like input where supported by the device.
 
           internal: Mark a task started by an agent or worker on the user's behalf. It is listed as
               source='agent' (excluded from source='api' lists) and its events carry
@@ -977,8 +973,6 @@ class AsyncTasksResource(AsyncAPIResource):
               default model is used.
 
           recording_enabled: Record device video for the whole task and persist a retrievable reference
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           subagent_model: LLM model used by sub-agent roles: executor, app_opener, structured_output
 
@@ -1017,7 +1011,6 @@ class AsyncTasksResource(AsyncAPIResource):
                     "output_schema": output_schema,
                     "reasoning": reasoning,
                     "recording_enabled": recording_enabled,
-                    "stealth": stealth,
                     "subagent_model": subagent_model,
                     "system_prompt": system_prompt,
                     "temperature": temperature,
@@ -1055,7 +1048,6 @@ class AsyncTasksResource(AsyncAPIResource):
         output_schema: Optional[Dict[str, object]] | Omit = omit,
         reasoning: bool | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         subagent_model: str | Omit = omit,
         system_prompt: Optional[str] | Omit = omit,
         temperature: float | Omit = omit,
@@ -1080,8 +1072,7 @@ class AsyncTasksResource(AsyncAPIResource):
 
           execution_timeout: Maximum agent execution time in seconds (1–2700).
 
-          humanize: Request human-like input where supported by the device. Replaces the deprecated
-              stealth field; both must agree when supplied together.
+          humanize: Request human-like input where supported by the device.
 
           internal: Mark a task started by an agent or worker on the user's behalf. It is listed as
               source='agent' (excluded from source='api' lists) and its events carry
@@ -1094,8 +1085,6 @@ class AsyncTasksResource(AsyncAPIResource):
               default model is used.
 
           recording_enabled: Record device video for the whole task and persist a retrievable reference
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           subagent_model: LLM model used by sub-agent roles: executor, app_opener, structured_output
 
@@ -1134,7 +1123,6 @@ class AsyncTasksResource(AsyncAPIResource):
                     "output_schema": output_schema,
                     "reasoning": reasoning,
                     "recording_enabled": recording_enabled,
-                    "stealth": stealth,
                     "subagent_model": subagent_model,
                     "system_prompt": system_prompt,
                     "temperature": temperature,

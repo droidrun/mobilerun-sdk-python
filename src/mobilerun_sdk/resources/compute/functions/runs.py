@@ -50,6 +50,7 @@ class RunsResource(SyncAPIResource):
         function_id: str,
         *,
         input: Dict[str, object],
+        device_id: str | Omit = omit,
         timeout_s: int | Omit = omit,
         version: Union[Literal["latest"], int] | Omit = omit,
         wait_s: int | Omit = omit,
@@ -90,6 +91,7 @@ class RunsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "input": input,
+                    "device_id": device_id,
                     "timeout_s": timeout_s,
                     "version": version,
                     "wait_s": wait_s,
@@ -112,7 +114,7 @@ class RunsResource(SyncAPIResource):
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
-        status: Literal["running", "done", "failed"] | Omit = omit,
+        status: Literal["running", "done", "failed", "cancelled"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -124,6 +126,9 @@ class RunsResource(SyncAPIResource):
         List the runs of a function, newest first
 
         Args:
+          status: Cancellation is terminal only once confirmed; a cancellation request alone
+              remains running.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -179,6 +184,7 @@ class AsyncRunsResource(AsyncAPIResource):
         function_id: str,
         *,
         input: Dict[str, object],
+        device_id: str | Omit = omit,
         timeout_s: int | Omit = omit,
         version: Union[Literal["latest"], int] | Omit = omit,
         wait_s: int | Omit = omit,
@@ -219,6 +225,7 @@ class AsyncRunsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "input": input,
+                    "device_id": device_id,
                     "timeout_s": timeout_s,
                     "version": version,
                     "wait_s": wait_s,
@@ -241,7 +248,7 @@ class AsyncRunsResource(AsyncAPIResource):
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
-        status: Literal["running", "done", "failed"] | Omit = omit,
+        status: Literal["running", "done", "failed", "cancelled"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -253,6 +260,9 @@ class AsyncRunsResource(AsyncAPIResource):
         List the runs of a function, newest first
 
         Args:
+          status: Cancellation is terminal only once confirmed; a cancellation request alone
+              remains running.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
