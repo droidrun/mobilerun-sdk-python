@@ -93,10 +93,7 @@ class ActionCatalogResource(SyncAPIResource):
         page: int | Omit = omit,
         page_size: int | Omit = omit,
         profile: Literal["agent_routine"] | Omit = omit,
-        service: Literal[
-            "tasks_api", "devices_api", "agents_api", "webhooks", "integrations_api", "triggers_api", "sandbox_api"
-        ]
-        | Omit = omit,
+        service: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -112,6 +109,8 @@ class ActionCatalogResource(SyncAPIResource):
 
         Args:
           profile: Restrict reads to the agent routine step surface.
+
+          service: Filter by service name.
 
           extra_headers: Send extra headers
 
@@ -213,10 +212,7 @@ class AsyncActionCatalogResource(AsyncAPIResource):
         page: int | Omit = omit,
         page_size: int | Omit = omit,
         profile: Literal["agent_routine"] | Omit = omit,
-        service: Literal[
-            "tasks_api", "devices_api", "agents_api", "webhooks", "integrations_api", "triggers_api", "sandbox_api"
-        ]
-        | Omit = omit,
+        service: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -232,6 +228,8 @@ class AsyncActionCatalogResource(AsyncAPIResource):
 
         Args:
           profile: Restrict reads to the agent routine step surface.
+
+          service: Filter by service name.
 
           extra_headers: Send extra headers
 

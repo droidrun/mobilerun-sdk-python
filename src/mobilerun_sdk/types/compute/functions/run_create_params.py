@@ -13,6 +13,8 @@ __all__ = ["RunCreateParams"]
 class RunCreateParams(TypedDict, total=False):
     input: Required[Dict[str, object]]
 
+    device_id: Annotated[str, PropertyInfo(alias="deviceId")]
+
     timeout_s: Annotated[int, PropertyInfo(alias="timeoutS")]
     """Omitted: 300 s."""
 

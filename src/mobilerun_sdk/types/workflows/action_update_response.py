@@ -2,7 +2,6 @@
 
 from typing import Optional
 from datetime import datetime
-from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
 
@@ -29,9 +28,7 @@ class Data(BaseModel):
 
     owner_id: str = FieldInfo(alias="ownerId")
 
-    service: Literal[
-        "tasks_api", "devices_api", "agents_api", "webhooks", "integrations_api", "triggers_api", "sandbox_api"
-    ]
+    service: str
     """Deprecated: use uses."""
 
     updated_at: Optional[datetime] = FieldInfo(alias="updatedAt", default=None)

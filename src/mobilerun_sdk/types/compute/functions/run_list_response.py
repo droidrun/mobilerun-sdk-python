@@ -37,6 +37,8 @@ DataItemAPIKey: TypeAlias = Union[DataItemAPIKeyUnionMember0, DataItemAPIKeyUnio
 class DataItem(BaseModel):
     id: str
 
+    device_id: Optional[str] = FieldInfo(alias="deviceId", default=None)
+
     duration_ms: Optional[int] = FieldInfo(alias="durationMs", default=None)
 
     ended_at: Optional[datetime] = FieldInfo(alias="endedAt", default=None)
@@ -47,9 +49,11 @@ class DataItem(BaseModel):
             "input_invalid",
             "timeout",
             "cancelled",
+            "device_lease_lost",
             "sandbox_lost",
             "sandbox_start_failed",
             "function_not_found",
+            "consent_required",
             "internal_error",
             "output_invalid",
             "result_too_large",
@@ -62,12 +66,20 @@ class DataItem(BaseModel):
     function_id: str = FieldInfo(alias="functionId")
 
     logs: Literal["none", "pending", "available", "gone"]
+    """Log readiness is independent of run completion.
+
+    Pending logs have no download link until stored.
+    """
 
     outcome: Optional[Literal["succeeded", "partial", "failed"]] = None
 
     started_at: Optional[datetime] = FieldInfo(alias="startedAt", default=None)
 
-    status: Literal["running", "done", "failed"]
+    status: Literal["running", "done", "failed", "cancelled"]
+    """
+    Cancellation is terminal only once confirmed; a cancellation request alone
+    remains running.
+    """
 
     used_seconds: Optional[int] = FieldInfo(alias="usedSeconds", default=None)
 
