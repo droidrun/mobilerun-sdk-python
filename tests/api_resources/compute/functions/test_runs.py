@@ -32,6 +32,7 @@ class TestRuns:
         run = client.compute.functions.runs.create(
             function_id="550e8400-e29b-41d4-a716-446655440000",
             input={"foo": "bar"},
+            device_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             timeout_s=1,
             version="latest",
             wait_s=0,
@@ -149,6 +150,7 @@ class TestAsyncRuns:
         run = await async_client.compute.functions.runs.create(
             function_id="550e8400-e29b-41d4-a716-446655440000",
             input={"foo": "bar"},
+            device_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             timeout_s=1,
             version="latest",
             wait_s=0,

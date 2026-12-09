@@ -14,4 +14,8 @@ class RunListParams(TypedDict, total=False):
 
     page_size: Annotated[int, PropertyInfo(alias="pageSize")]
 
-    status: Literal["running", "done", "failed"]
+    status: Literal["running", "done", "failed", "cancelled"]
+    """
+    Cancellation is terminal only once confirmed; a cancellation request alone
+    remains running.
+    """

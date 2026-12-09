@@ -38,8 +38,12 @@ from ..types import (
     number_list_response as __types_number_list_response,
     mailbox_list_response as __types_mailbox_list_response,
     message_list_response as __types_message_list_response,
+    routine_create_params,
+    routine_list_response as __types_routine_list_response,
+    routine_update_params,
     webhook_create_params,
     webhook_list_response as __types_webhook_list_response,
+    routine_validate_params,
     task_run_streamed_params,
     routine_file_list_response as __types_routine_file_list_response,
     app_create_signed_upload_url_params,
@@ -79,10 +83,9 @@ from ._common import (
 from .._client import AsyncMobilerun
 from .._constants import DEFAULT_MAX_RETRIES
 from ..types.agents import (
-    file_list_response as __types_agents_file_list_response,
     profile_update_params,
     request_list_response as __types_agents_request_list_response,
-    routine_create_params,
+    routine_create_params as agents_routine_create_params,
     request_list_for_agent_response as __types_agents_request_list_for_agent_response,
 )
 from ..types.compute import (
@@ -97,25 +100,28 @@ from ..types.connect import (
     proxy_list_response as __types_connect_proxy_list_response,
 )
 from ..types.devices import (
-    task_list_response as __types_devices_task_list_response,
     proxy_connect_params,
     recording_list_response as __types_devices_recording_list_response,
     screenshot_list_response as __types_devices_screenshot_list_response,
     traffic_session_list_response as __types_devices_traffic_session_list_response,
 )
 from ..types.numbers import message_list_response as __types_numbers_message_list_response
+from ..types.routines import (
+    batch as __types_routines_batch,
+    run_list_response as __types_routines_run_list_response,
+    batch_create_params,
+    action_create_params,
+    action_replace_params,
+    delivery_update_params,
+)
 from ..types.webhooks import delivery_list_for_webhook_response as __types_webhooks_delivery_list_for_webhook_response
+from .._decoders.jsonl import AsyncJSONLDecoder
 from ..types.mailboxes import message_list_response as __types_mailboxes_message_list_response
 from ..types.workflows import (
-    flow_create_params,
-    flow_list_response as __types_workflows_flow_list_response,
-    flow_update_params,
     action_list_response as __types_workflows_action_list_response,
-    flow_validate_params,
     trigger_create_params,
     trigger_list_response as __types_workflows_trigger_list_response,
     trigger_update_params,
-    execution_list_response as __types_workflows_execution_list_response,
     action_catalog_list_response as __types_workflows_action_catalog_list_response,
 )
 from ..types.credentials import (
@@ -123,11 +129,6 @@ from ..types.credentials import (
     package_list_all_response as __types_credentials_package_list_all_response,
 )
 from ..types.shared.location import Location as SharedLocation
-from ..types.workflows.flows import (
-    action_add_params,
-    action_replace_params,
-    scheduled_run_list_response as __types_workflows_flows_scheduled_run_list_response,
-)
 from ..types.app_list_response import AppListResponse as TypesAppListResponse
 from ..types.compute.functions import (
     run_list_response as __types_compute_functions_run_list_response,
@@ -136,31 +137,33 @@ from ..types.compute.functions import (
 )
 from ..types.task_run_response import TaskRunResponse
 from ..types.file_list_response import FileListResponse as TypesFileListResponse
-from ..types.task_list_response import TaskListResponse as TypesTaskListResponse
+from ..types.task_list_response import TaskListResponse
 from ..types.task_stop_response import TaskStopResponse
 from ..types.agent_list_response import AgentListResponse
 from ..types.app_delete_response import AppDeleteResponse
+from ..types.file_usage_response import FileUsageResponse
 from ..types.proxy_list_response import ProxyListResponse as TypesProxyListResponse
 from ..types.task_stats_response import TaskStatsResponse
 from ..types.credentials.packages import link_create_params, credential_create_params
 from ..types.device_list_response import DeviceListResponse
-from ..types.file_delete_response import FileDeleteResponse
-from ..types.file_update_response import FileUpdateResponse
 from ..types.mailbox_otp_response import Data, MailboxOtpResponse
 from ..types.number_list_response import NumberListResponse
+from ..types.routine_run_response import RoutineRunResponse
 from ..types.agent_create_response import AgentCreateResponse
 from ..types.app_retrieve_response import AppRetrieveResponse
-from ..types.file_confirm_response import FileConfirmResponse
 from ..types.mailbox_list_response import MailboxListResponse
 from ..types.message_list_response import MessageListResponse as TypesMessageListResponse
 from ..types.proxy_create_response import ProxyCreateResponse
 from ..types.proxy_delete_response import ProxyDeleteResponse
 from ..types.proxy_update_response import ProxyUpdateResponse as TypesProxyUpdateResponse
+from ..types.routine_list_response import RoutineListResponse
 from ..types.webhook_list_response import WebhookListResponse
 from ..types.device_create_response import DeviceCreateResponse
+from ..types.file_retrieve_response import FileRetrieveResponse
 from ..types.number_create_response import NumberCreateResponse
 from ..types.number_delete_response import NumberDeleteResponse
 from ..types.number_update_response import NumberUpdateResponse
+from ..types.routine_clone_response import RoutineCloneResponse as TypesRoutineCloneResponse
 from ..types.shared_params.location import Location as SharedParamsLocation
 from ..types.task_retrieve_response import TaskRetrieveResponse
 from ..types.device_summary_response import DeviceSummaryResponse
@@ -168,15 +171,20 @@ from ..types.mailbox_create_response import MailboxCreateResponse
 from ..types.mailbox_delete_response import MailboxDeleteResponse
 from ..types.mailbox_update_response import MailboxUpdateResponse
 from ..types.proxy_retrieve_response import ProxyRetrieveResponse as TypesProxyRetrieveResponse
+from ..types.routine_create_response import RoutineCreateResponse as TypesRoutineCreateResponse
+from ..types.routine_delete_response import RoutineDeleteResponse
+from ..types.routine_update_response import RoutineUpdateResponse
+from ..types.routine_verify_response import RoutineVerifyResponse
 from ..types.webhook_create_response import WebhookCreateResponse
 from ..types.webhook_update_response import WebhookUpdateResponse
 from ..types.credential_list_response import CredentialListResponse
 from ..types.device_retrieve_response import DeviceRetrieveResponse
 from ..types.device_set_name_response import DeviceSetNameResponse
-from ..types.file_upload_url_response import FileUploadURLResponse
 from ..types.mailbox_restart_response import MailboxRestartResponse
 from ..types.number_capacity_response import NumberCapacityResponse
 from ..types.number_retrieve_response import NumberRetrieveResponse as TypesNumberRetrieveResponse
+from ..types.routine_dry_run_response import RoutineDryRunResponse
+from ..types.routine_unblock_response import RoutineUnblockResponse
 from ..types.task_get_status_response import TaskGetStatusResponse
 from ..types.agents.file_list_response import FileListResponse as AgentsFileListResponse
 from ..types.compute.run_list_response import RunListResponse as ComputeRunListResponse
@@ -188,6 +196,10 @@ from ..types.mailbox_retrieve_response import MailboxRetrieveResponse
 from ..types.mailbox_uncancel_response import MailboxUncancelResponse
 from ..types.message_retrieve_response import MessageRetrieveResponse as TypesMessageRetrieveResponse
 from ..types.number_countries_response import NumberCountriesResponse
+from ..types.routine_activate_response import RoutineActivateResponse
+from ..types.routine_capacity_response import RoutineCapacityResponse
+from ..types.routine_retrieve_response import RoutineRetrieveResponse
+from ..types.routine_validate_response import RoutineValidateResponse
 from ..types.webhook_retrieve_response import WebhookRetrieveResponse
 from ..types.app_list_versions_response import AppListVersionsResponse
 from ..types.app_storage_usage_response import AppStorageUsageResponse
@@ -196,29 +208,33 @@ from ..types.connect.user_list_response import UserListResponse
 from ..types.device_wait_ready_response import DeviceWaitReadyResponse
 from ..types.devices.esim_list_response import EsimListResponse
 from ..types.devices.file_list_response import FileListResponse as DevicesFileListResponse
-from ..types.devices.task_list_response import TaskListResponse as DevicesTaskListResponse
 from ..types.routine_file_list_response import RoutineFileListResponse
+from ..types.routines.run_list_response import RunListResponse as RoutinesRunListResponse
 from ..types.task_send_message_response import TaskSendMessageResponse
+from ..types.agents.file_delete_response import FileDeleteResponse
+from ..types.agents.file_update_response import FileUpdateResponse
 from ..types.compute.run_cancel_response import RunCancelResponse
 from ..types.connect.proxy_list_response import ProxyListResponse as ConnectProxyListResponse
 from ..types.connect.proxy_ping_response import ProxyPingResponse
 from ..types.device_fingerprint_response import DeviceFingerprintResponse
 from ..types.mailbox_disconnect_response import MailboxDisconnectResponse
-from ..types.workflows.flow_run_response import FlowRunResponse
+from ..types.routines.run_abort_response import RunAbortResponse
+from ..types.agents.file_confirm_response import FileConfirmResponse
 from ..types.agents.request_list_response import RequestListResponse
 from ..types.connect.user_create_response import UserCreateResponse
 from ..types.connect.user_update_response import UserUpdateResponse
 from ..types.devices.esim_status_response import EsimStatusResponse
 from ..types.devices.number_bind_response import NumberBindResponse
-from ..types.file_cancel_pending_response import FileCancelPendingResponse
+from ..types.routines.batch_list_response import BatchListResponse
+from ..types.routines.state_list_response import StateListResponse
 from ..types.shared_params.device_carrier import DeviceCarrier
 from ..types.stream_token_create_response import StreamTokenCreateResponse
 from ..types.task_get_trajectory_response import TaskGetTrajectoryResponse
 from ..types.tasks.ui_state_list_response import UiStateListResponse
-from ..types.workflows.flow_list_response import FlowListResponse
 from ..types.agent_model_profiles_response import AgentModelProfilesResponse
-from ..types.agents.routine_clone_response import RoutineCloneResponse
-from ..types.compute.run_retrieve_response import RunRetrieveResponse
+from ..types.agents.file_list_all_response import FileListAllResponse
+from ..types.agents.routine_clone_response import RoutineCloneResponse as AgentsRoutineCloneResponse
+from ..types.compute.run_retrieve_response import RunRetrieveResponse as ComputeRunRetrieveResponse
 from ..types.compute.sandbox_exec_response import SandboxExecResponse
 from ..types.compute.sandbox_list_response import SandboxListResponse
 from ..types.connect.proxy_update_response import ProxyUpdateResponse as ConnectProxyUpdateResponse
@@ -228,24 +244,28 @@ from ..types.devices.proxy_status_response import ProxyStatusResponse
 from ..types.devices.timezone_get_response import TimezoneGetResponse
 from ..types.numbers.message_list_response import MessageListResponse as NumbersMessageListResponse
 from ..types.numbers.message_send_response import MessageSendResponse
-from ..types.workflows.flow_clone_response import FlowCloneResponse
+from ..types.routines.action_list_response import ActionListResponse as RoutinesActionListResponse
+from ..types.routines.repair_list_response import RepairListResponse
+from ..types.routines.run_metrics_response import RunMetricsResponse
 from ..types.agents.profile_update_response import ProfileUpdateResponse
-from ..types.agents.routine_create_response import RoutineCreateResponse
+from ..types.agents.routine_create_response import RoutineCreateResponse as AgentsRoutineCreateResponse
 from ..types.compute.function_list_response import FunctionListResponse
 from ..types.connect.user_retrieve_response import UserRetrieveResponse
 from ..types.devices.clipboard_get_response import ClipboardGetResponse
 from ..types.devices.esim.apn_list_response import ApnListResponse
 from ..types.devices.esim_activate_response import EsimActivateResponse
 from ..types.devices.number_unbind_response import NumberUnbindResponse
+from ..types.routines.batch_cancel_response import BatchCancelResponse
+from ..types.routines.batch_create_response import BatchCreateResponse
+from ..types.routines.batch_update_response import BatchUpdateResponse
+from ..types.routines.run_retrieve_response import RunRetrieveResponse as RoutinesRunRetrieveResponse
+from ..types.routines.state_delete_response import StateDeleteResponse
 from ..types.tasks.approval_decide_response import ApprovalDecideResponse
 from ..types.tasks.screenshot_list_response import ScreenshotListResponse as TasksScreenshotListResponse
 from ..types.webhook_rotate_secret_response import WebhookRotateSecretResponse
 from ..types.webhook_test_delivery_response import WebhookTestDeliveryResponse
 from ..types.workflows.action_list_response import ActionListResponse as WorkflowsActionListResponse
-from ..types.workflows.flow_create_response import FlowCreateResponse
-from ..types.workflows.flow_delete_response import FlowDeleteResponse
-from ..types.workflows.flow_update_response import FlowUpdateResponse
-from ..types.workflows.flow_verify_response import FlowVerifyResponse
+from ..types.agents.file_upload_url_response import FileUploadURLResponse
 from ..types.compute.sandbox_create_response import SandboxCreateResponse
 from ..types.compute.sandbox_delete_response import SandboxDeleteResponse
 from ..types.connect.proxy_checkout_response import ProxyCheckoutResponse
@@ -253,8 +273,10 @@ from ..types.connect.proxy_retrieve_response import ProxyRetrieveResponse as Con
 from ..types.devices.recording_list_response import RecordingListResponse
 from ..types.devices.recording_stop_response import RecordingStopResponse
 from ..types.mailboxes.message_list_response import MessageListResponse as MailboxesMessageListResponse
-from ..types.workflows.flow_dry_run_response import FlowDryRunResponse
-from ..types.workflows.flow_unblock_response import FlowUnblockResponse
+from ..types.numbers.message_delete_response import MessageDeleteResponse
+from ..types.routines.action_create_response import ActionCreateResponse as RoutinesActionCreateResponse
+from ..types.routines.action_delete_response import ActionDeleteResponse as RoutinesActionDeleteResponse
+from ..types.routines.batch_item_with_result import BatchItemWithResult
 from ..types.workflows.trigger_fire_response import TriggerFireResponse
 from ..types.workflows.trigger_list_response import TriggerListResponse
 from ..types.agents.request_retrieve_response import RequestRetrieveResponse
@@ -264,58 +286,67 @@ from ..types.compute.function_update_response import FunctionUpdateResponse
 from ..types.devices.number_retrieve_response import NumberRetrieveResponse as DevicesNumberRetrieveResponse
 from ..types.devices.recording_start_response import RecordingStartResponse
 from ..types.devices.screenshot_list_response import ScreenshotListResponse as DevicesScreenshotListResponse
+from ..types.devices.screenshot_save_response import ScreenshotSaveResponse
+from ..types.routines.action_replace_response import ActionReplaceResponse
+from ..types.routines.batch_retrieve_response import BatchRetrieveResponse
 from ..types.shared_params.device_identifiers import DeviceIdentifiers
 from ..types.tasks.ui_state_retrieve_response import UiStateRetrieveResponse
-from ..types.workflows.action_create_response import ActionCreateResponse
-from ..types.workflows.action_delete_response import ActionDeleteResponse
+from ..types.workflows.action_create_response import ActionCreateResponse as WorkflowsActionCreateResponse
+from ..types.workflows.action_delete_response import ActionDeleteResponse as WorkflowsActionDeleteResponse
 from ..types.workflows.action_update_response import ActionUpdateResponse
-from ..types.workflows.flow_activate_response import FlowActivateResponse
-from ..types.workflows.flow_capacity_response import FlowCapacityResponse
-from ..types.workflows.flow_retrieve_response import FlowRetrieveResponse
-from ..types.workflows.flow_validate_response import FlowValidateResponse
 from ..types.agents.conversation_list_response import ConversationListResponse as AgentsConversationListResponse
 from ..types.compute.sandbox_retrieve_response import SandboxRetrieveResponse
 from ..types.credentials.package_list_response import PackageListResponse as CredentialsPackageListResponse
 from ..types.devices.recording_status_response import RecordingStatusResponse
 from ..types.routine_file_delete_many_response import RoutineFileDeleteManyResponse
-from ..types.workflows.execution_list_response import ExecutionListResponse
+from ..types.routine_template_context_response import RoutineTemplateContextResponse
+from ..types.routines.delivery_update_response import DeliveryUpdateResponse
+from ..types.routines.document_create_response import DocumentCreateResponse
+from ..types.routines.document_schema_response import DocumentSchemaResponse
+from ..types.routines.repair_retrieve_response import RepairRetrieveResponse
 from ..types.workflows.trigger_create_response import TriggerCreateResponse
 from ..types.workflows.trigger_delete_response import TriggerDeleteResponse
 from ..types.workflows.trigger_update_response import TriggerUpdateResponse
 from ..types.compute.function_retrieve_response import FunctionRetrieveResponse
+from ..types.compute.function_runtimes_response import FunctionRuntimesResponse
 from ..types.devices.app_list_installs_response import AppListInstallsResponse
 from ..types.routine_file_list_folders_response import RoutineFileListFoldersResponse
+from ..types.routines.batch_list_items_response import BatchListItemsResponse
+from ..types.routines.delivery_options_response import DeliveryOptionsResponse
+from ..types.routines.document_replace_response import DocumentReplaceResponse
 from ..types.tasks.screenshot_retrieve_response import ScreenshotRetrieveResponse
 from ..types.webhooks.integration_list_response import IntegrationListResponse
 from ..types.workflows.action_retrieve_response import ActionRetrieveResponse
-from ..types.workflows.execution_abort_response import ExecutionAbortResponse
 from ..types.agents.conversation_create_response import ConversationCreateResponse
+from ..types.agents.file_cancel_pending_response import FileCancelPendingResponse
 from ..types.compute.functions.run_list_response import RunListResponse as FunctionsRunListResponse
 from ..types.credentials.package_create_response import PackageCreateResponse
 from ..types.device_update_idle_timeout_response import DeviceUpdateIdleTimeoutResponse
 from ..types.mailboxes.message_retrieve_response import MessageRetrieveResponse as MailboxesMessageRetrieveResponse
 from ..types.messages.conversation_list_response import ConversationListResponse as MessagesConversationListResponse
-from ..types.workflows.flows.action_add_response import ActionAddResponse
-from ..types.workflows.flows.state_list_response import StateListResponse
+from ..types.routines.delivery_retrieve_response import DeliveryRetrieveResponse
+from ..types.routines.document_retrieve_response import DocumentRetrieveResponse
+from ..types.routines.document_validate_response import DocumentValidateResponse
 from ..types.workflows.trigger_retrieve_response import TriggerRetrieveResponse
+from ..types.devices.idle_timeout_update_response import IdleTimeoutUpdateResponse
 from ..types.devices.number_binding_list_response import NumberBindingListResponse
 from ..types.mailboxes.connection_create_response import ConnectionCreateResponse
-from ..types.workflows.flow_list_repairs_response import FlowListRepairsResponse
-from ..types.workflows.flows.action_list_response import ActionListResponse as FlowsActionListResponse
+from ..types.routines.scheduled_run_list_response import ScheduledRunListResponse
 from ..types.app_create_signed_upload_url_response import AppCreateSignedUploadURLResponse
 from ..types.compute.functions.run_create_response import RunCreateResponse
 from ..types.connect.proxy_ensure_healthy_response import ProxyEnsureHealthyResponse
 from ..types.credentials.package_list_all_response import PackageListAllResponse
 from ..types.device_retrieve_capabilities_response import DeviceRetrieveCapabilitiesResponse
 from ..types.devices.traffic_session_list_response import TrafficSessionListResponse
-from ..types.workflows.execution_retrieve_response import ExecutionRetrieveResponse
-from ..types.workflows.flows.state_delete_response import StateDeleteResponse
+from ..types.routines.state_list_versions_response import StateListVersionsResponse
 from ..types.agents.request_list_for_agent_response import RequestListForAgentResponse
 from ..types.connect.user_list_connections_response import UserListConnectionsResponse
+from ..types.devices.idle_timeout_retrieve_response import IdleTimeoutRetrieveResponse
 from ..types.devices.recording_screenshots_response import RecordingScreenshotsResponse
 from ..types.mailboxes.connection_retrieve_response import ConnectionRetrieveResponse
+from ..types.routines.scheduled_run_cancel_response import ScheduledRunCancelResponse
+from ..types.routines.scheduled_run_create_response import ScheduledRunCreateResponse
 from ..types.workflows.action_catalog_list_response import ActionCatalogListResponse
-from ..types.workflows.flows.action_remove_response import ActionRemoveResponse
 from ..types.compute.functions.version_list_response import VersionListResponse
 from ..types.compute.sandboxes.command_list_response import CommandListResponse
 from ..types.connect.proxy_list_connections_response import ProxyListConnectionsResponse
@@ -324,32 +355,18 @@ from ..types.devices.browser_execute_script_response import BrowserExecuteScript
 from ..types.devices.traffic_session_create_response import TrafficSessionCreateResponse
 from ..types.devices.traffic_session_delete_response import TrafficSessionDeleteResponse
 from ..types.workflows.actions.service_list_response import ServiceListResponse
-from ..types.workflows.flow_document_schema_response import FlowDocumentSchemaResponse
-from ..types.workflows.flow_retrieve_repair_response import FlowRetrieveRepairResponse
-from ..types.workflows.flows.action_replace_response import ActionReplaceResponse
 from ..types.messages.conversation_mark_read_response import ConversationMarkReadResponse
-from ..types.workflows.execution_get_metrics_response import ExecutionGetMetricsResponse
-from ..types.workflows.flow_delivery_options_response import FlowDeliveryOptionsResponse
-from ..types.workflows.flow_replace_document_response import FlowReplaceDocumentResponse
-from ..types.workflows.flow_template_context_response import FlowTemplateContextResponse
 from ..types.compute.functions.version_create_response import VersionCreateResponse
 from ..types.credentials.packages.link_create_response import LinkCreateResponse
 from ..types.devices.traffic_session_retrieve_response import TrafficSessionRetrieveResponse
-from ..types.workflows.flow_retrieve_document_response import FlowRetrieveDocumentResponse
-from ..types.workflows.flow_validate_document_response import FlowValidateDocumentResponse
 from ..types.webhooks.integration_list_targets_response import IntegrationListTargetsResponse
 from ..types.workflows.action_catalog_retrieve_response import ActionCatalogRetrieveResponse
 from ..types.agents.request_retrieve_by_session_response import RequestRetrieveBySessionResponse
 from ..types.compute.functions.version_retrieve_response import VersionRetrieveResponse
 from ..types.compute.sandboxes.command_retrieve_response import CommandRetrieveResponse
 from ..types.webhooks.delivery_list_for_webhook_response import DeliveryListForWebhookResponse
-from ..types.workflows.flows.scheduled_run_list_response import ScheduledRunListResponse
 from ..types.compute.functions.validation_create_response import ValidationCreateResponse
 from ..types.webhooks.delivery_retrieve_attempts_response import DeliveryRetrieveAttemptsResponse
-from ..types.workflows.flow_create_from_document_response import FlowCreateFromDocumentResponse
-from ..types.workflows.flows.state_list_versions_response import StateListVersionsResponse
-from ..types.workflows.flows.scheduled_run_cancel_response import ScheduledRunCancelResponse
-from ..types.workflows.flows.scheduled_run_create_response import ScheduledRunCreateResponse
 from ..types.compute.functions.validation_retrieve_response import ValidationRetrieveResponse
 from ..types.credentials.packages.credential_create_response import CredentialCreateResponse
 from ..types.credentials.packages.credential_delete_response import CredentialDeleteResponse
@@ -384,6 +401,7 @@ class AsyncMobilerunSDK:
             http_client=http_client,
             _strict_response_validation=_strict_response_validation,
         )
+        self.ai = self.api.ai
         self.apps = AsyncAppManager(self.api)
         self.credentials = _AsyncSDKCredentials(self.api)
         self.devices = AsyncDeviceManager(self.api)
@@ -398,7 +416,9 @@ class AsyncMobilerunSDK:
         self.webhooks = AsyncWebhookManager(self.api)
         self.mailboxes = AsyncMailboxManager(self.api)
         self.routine_files = AsyncRoutineFileManager(self.api)
-        self.files = AsyncAgentFileManager(self.api)
+        self.routines = AsyncRoutineManager(self.api)
+        self.files = AsyncFileObjectManager(self.api)
+        self.marketplace = self.api.marketplace
         self.agents = AsyncAgentManager(self.api)
         self.assistant = self.api.assistant
         self.messages = AsyncNumberMessageManager(self.api)
@@ -605,14 +625,16 @@ class AsyncAppManager:
         `Idempotent-Replayed: true`, and never creates a second version. An
         Idempotency-Key is honoured for 7 days; after that it behaves like a fresh
         request. A replay whose version was deleted is a 404; a replay whose version
-        already left the queued state is a 409 `idempotency_key_consumed`; a replay that
-        cannot get the version lock within 5 s is a 409
+        already left the queued state is a 409 `idempotency_key_consumed`; a request for
+        a version code that is already available is a 409 and leaves that version
+        unchanged; a replay that cannot get the version lock within 5 s is a 409
         `idempotency_request_in_progress`. Every response produced by a replay,
         including those 404/409 errors, carries `Idempotent-Replayed: true`. A same-key
         request still in flight after a 5 s wait is a 409
-        `idempotency_request_in_progress` (retry after `Retry-After`). If signing fails,
-        nothing is persisted (with or without a key) and the same request, key included,
-        can be retried.
+        `idempotency_request_in_progress` (retry after `Retry-After`). With Files
+        enabled, every member requires measured sizeBytes (400 if missing). Returns
+        canonical uploads; legacy mints return r2UploadUrls. Files identities persist
+        across target failures so the same key can resume the same members.
 
         Args:
           country: Country code for Search Results
@@ -714,7 +736,7 @@ class AsyncAppManager:
         confirmed = False
         confirming = False
         try:
-            urls = upload_urls(
+            targets = upload_urls(
                 issued,
                 prepared,
                 {
@@ -733,8 +755,8 @@ class AsyncAppManager:
                     "get_id_path": "appId",
                 },
             )
-            for prepared_file, url in zip(prepared, urls, strict=True):
-                await put_upload_async(self.api, prepared_file, url, timeout=timeout)
+            for prepared_file, (url, headers) in zip(prepared, targets, strict=True):
+                await put_upload_async(self.api, prepared_file, url, headers, timeout=timeout)
             confirming = True
             await self.api.apps.confirm_upload(
                 issued.version_id,
@@ -946,6 +968,81 @@ class AsyncCredentialManager:
         return AsyncObjectPager(load)
 
 
+class _AsyncDeviceManagerIdleTimeout:
+    def __init__(self, api: AsyncMobilerun) -> None:
+        self.api = api
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    async def retrieve(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> IdleTimeoutRetrieveResponse:
+        """
+        Returns the workspace's idle timeout for pay-as-you-go devices that have no idle
+        setting of their own: `minutes` is `0` (auto-stop off), 5 to 240, or `null` when
+        the workspace has none and the platform default applies. `defaultMinutes` is the
+        platform default (`0` = none). A device's own setting always wins over the
+        workspace setting.
+        """
+        result = await self.api.devices.idle_timeout.retrieve(
+            extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
+    async def update(
+        self,
+        *,
+        minutes: Optional[int],
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> IdleTimeoutUpdateResponse:
+        """
+        Sets the idle timeout for all pay-as-you-go devices of the workspace that have
+        no idle setting of their own, including devices created later. `minutes` between
+        5 and 240 sets a custom timeout; `0` turns auto-stop off for them; `null`
+        removes the workspace setting, so the platform default applies again. Other
+        values return 422. A device's own setting (PUT /devices/{deviceId}/idle-timeout)
+        always wins. Devices whose timer is on after the change start counting idleness
+        afresh, so none is stopped because of time idle before the change.
+
+        Args:
+          minutes: Minutes without client activity after which pay-as-you-go devices of the
+              workspace without their own idle setting are stopped automatically: 5 to 240
+              sets a custom timeout, 0 turns auto-stop off for them, null removes the
+              workspace setting so the platform default applies again (if any). 1 to 4 are
+              rejected.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.devices.idle_timeout.update(
+            minutes=minutes,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+
 class _AsyncDeviceManagerNumberBindings:
     def __init__(self, api: AsyncMobilerun) -> None:
         self.api = api
@@ -984,6 +1081,7 @@ class _AsyncDeviceManagerNumberBindings:
 class AsyncDeviceManager:
     def __init__(self, api: AsyncMobilerun) -> None:
         self.api = api
+        self.idle_timeout = _AsyncDeviceManagerIdleTimeout(api)
         self.number_bindings = _AsyncDeviceManagerNumberBindings(api)
 
     @override
@@ -1063,10 +1161,11 @@ class AsyncDeviceManager:
           profile_id: Profile ID to use as device spec
 
           template: Optional device template, e.g. onboarding. The device gets the template's
-              Android version and preinstalled apps and is ready in seconds when a prepared
-              phone is available; otherwise it boots with the same setup. Country, name and
-              proxy still come from this request. Cannot be combined with profileId, apps or
-              androidVersion. Omit it to create from the request alone.
+              Android version, preinstalled apps and, if the template sets one, its country,
+              and is ready in seconds when a prepared phone is available; otherwise it boots
+              with the same setup. Name and proxy still come from this request, and a country
+              in the request body overrides the template's. Cannot be combined with profileId,
+              apps or androidVersion. Omit it to create from the request alone.
 
           extra_headers: Send extra headers
 
@@ -1150,6 +1249,7 @@ class AsyncDeviceManager:
                     "resetting",
                     "terminated",
                     "maintenance",
+                    "stopping",
                     "stopped",
                     "unknown",
                 ]
@@ -1209,6 +1309,7 @@ class AsyncDeviceManager:
                     "resetting",
                     "terminated",
                     "maintenance",
+                    "stopping",
                     "stopped",
                     "unknown",
                 ]
@@ -1291,6 +1392,49 @@ class AsyncSavedScreenshotManager:
             )
 
         return AsyncObjectPager(lambda: load(cursor if isinstance(cursor, str) else None))
+
+    async def save(
+        self,
+        *,
+        retention_days: int | Omit = omit,
+        x_device_display_id: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ScreenshotSaveResponse:
+        """Captures a PNG and returns a confirmed File.
+
+        Idempotency-Key is required. Size
+        and retention limits are enforced by the files service. Device or recording
+        deletion does not delete this File. A retry returns the same File. If an
+        unuploaded capture has changed, use a new key to save the new screen.
+
+        Args:
+          retention_days: Passed to Files, which decides retention.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.devices.screenshots.save(
+            self.device_id,
+            retention_days=retention_days,
+            x_device_display_id=x_device_display_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
 
 
 class AsyncRecordingManager:
@@ -1635,6 +1779,7 @@ class _AsyncComputeFunctionManagerValidations:
         source: str,
         wait_s: Optional[int] | Omit = omit,
         manifest: validation_create_params.Manifest | Omit = omit,
+        runtime_version: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -1647,6 +1792,9 @@ class _AsyncComputeFunctionManagerValidations:
         Args:
           wait_s: Wait up to 25 seconds for validation to finish. Excess waiters return
               immediately.
+
+          runtime_version: Runtime to pin the new version to; see GET /compute/functions/runtimes. Omit it
+              to use the default runtime.
 
           extra_headers: Send extra headers
 
@@ -1662,6 +1810,7 @@ class _AsyncComputeFunctionManagerValidations:
             source=source,
             wait_s=wait_s,
             manifest=manifest,
+            runtime_version=runtime_version,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
@@ -1740,6 +1889,7 @@ class AsyncComputeFunctionManager:
         api_key: function_create_params.APIKey | Omit = omit,
         description: str | Omit = omit,
         manifest: function_create_params.Manifest | Omit = omit,
+        runtime_version: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -1750,6 +1900,9 @@ class AsyncComputeFunctionManager:
         Create a function with its first immutable version
 
         Args:
+          runtime_version: Runtime to pin the new version to; see GET /compute/functions/runtimes. Omit it
+              to use the default runtime.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1766,6 +1919,7 @@ class AsyncComputeFunctionManager:
             api_key=api_key,
             description=description,
             manifest=manifest,
+            runtime_version=runtime_version,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
@@ -1808,6 +1962,20 @@ class AsyncComputeFunctionManager:
 
         return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
 
+    async def runtimes(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionRuntimesResponse:
+        """List the runtimes a function version can run on"""
+        result = await self.api.compute.functions.runtimes(
+            extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
 
 class AsyncRunManager:
     def __init__(self, api: AsyncMobilerun) -> None:
@@ -1846,7 +2014,7 @@ class AsyncRunManager:
         function_id: str | Omit = omit,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
-        status: Literal["running", "done", "failed"] | Omit = omit,
+        status: Literal["running", "done", "failed", "cancelled"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -2221,6 +2389,7 @@ class AsyncTaskManager:
         self,
         *,
         created_by: Optional[str] | Omit = omit,
+        device_id: Optional[str] | Omit = omit,
         mine: bool | Omit = omit,
         order_by: Optional[Literal["id", "createdAt", "finishedAt", "status"]] | Omit = omit,
         order_by_direction: Literal["asc", "desc"] | Omit = omit,
@@ -2236,10 +2405,11 @@ class AsyncTaskManager:
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncObjectPager[AsyncTask, TypesTaskListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncTask, TypesTaskListResponse]:
+    ) -> AsyncObjectPager[AsyncTask, TaskListResponse]:
+        async def load(__number: int) -> AsyncObjectPage[AsyncTask, TaskListResponse]:
             __page = await self.api.tasks.list(
                 created_by=created_by,
+                device_id=device_id,
                 mine=mine,
                 order_by=order_by,
                 order_by_direction=order_by_direction,
@@ -2283,7 +2453,6 @@ class AsyncTaskManager:
         output_schema: Optional[Dict[str, object]] | Omit = omit,
         reasoning: bool | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         subagent_model: str | Omit = omit,
         system_prompt: Optional[str] | Omit = omit,
         temperature: float | Omit = omit,
@@ -2306,8 +2475,7 @@ class AsyncTaskManager:
 
           execution_timeout: Maximum agent execution time in seconds (1–2700).
 
-          humanize: Request human-like input where supported by the device. Replaces the deprecated
-              stealth field; both must agree when supplied together.
+          humanize: Request human-like input where supported by the device.
 
           internal: Mark a task started by an agent or worker on the user's behalf. It is listed as
               source='agent' (excluded from source='api' lists) and its events carry
@@ -2320,8 +2488,6 @@ class AsyncTaskManager:
               default model is used.
 
           recording_enabled: Record device video for the whole task and persist a retrievable reference
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           subagent_model: LLM model used by sub-agent roles: executor, app_opener, structured_output
 
@@ -2357,7 +2523,6 @@ class AsyncTaskManager:
             output_schema=output_schema,
             reasoning=reasoning,
             recording_enabled=recording_enabled,
-            stealth=stealth,
             subagent_model=subagent_model,
             system_prompt=system_prompt,
             temperature=temperature,
@@ -2437,7 +2602,6 @@ class AsyncTaskManager:
         output_schema: builtins.type[_ModelT],
         reasoning: bool | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         subagent_model: str | Omit = omit,
         system_prompt: Optional[str] | Omit = omit,
         temperature: float | Omit = omit,
@@ -2470,7 +2634,6 @@ class AsyncTaskManager:
         output_schema: Optional[Dict[str, object]] | Omit = omit,
         reasoning: bool | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         subagent_model: str | Omit = omit,
         system_prompt: Optional[str] | Omit = omit,
         temperature: float | Omit = omit,
@@ -2502,7 +2665,6 @@ class AsyncTaskManager:
         output_schema: Union[Optional[Dict[str, object]], builtins.type[BaseModel]] | Omit = omit,
         reasoning: bool | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         subagent_model: str | Omit = omit,
         system_prompt: Optional[str] | Omit = omit,
         temperature: float | Omit = omit,
@@ -2526,8 +2688,7 @@ class AsyncTaskManager:
 
           execution_timeout: Maximum agent execution time in seconds (1–2700).
 
-          humanize: Request human-like input where supported by the device. Replaces the deprecated
-              stealth field; both must agree when supplied together.
+          humanize: Request human-like input where supported by the device.
 
           internal: Mark a task started by an agent or worker on the user's behalf. It is listed as
               source='agent' (excluded from source='api' lists) and its events carry
@@ -2540,8 +2701,6 @@ class AsyncTaskManager:
               default model is used.
 
           recording_enabled: Record device video for the whole task and persist a retrievable reference
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           subagent_model: LLM model used by sub-agent roles: executor, app_opener, structured_output
 
@@ -2577,7 +2736,6 @@ class AsyncTaskManager:
             output_schema=model_output_schema(output_schema),
             reasoning=reasoning,
             recording_enabled=recording_enabled,
-            stealth=stealth,
             subagent_model=subagent_model,
             system_prompt=system_prompt,
             temperature=temperature,
@@ -2764,10 +2922,7 @@ class AsyncCatalogEntryManager:
         page: int | Omit = omit,
         page_size: int | Omit = omit,
         profile: Literal["agent_routine"] | Omit = omit,
-        service: Literal[
-            "tasks_api", "devices_api", "agents_api", "webhooks", "integrations_api", "triggers_api", "sandbox_api"
-        ]
-        | Omit = omit,
+        service: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -2940,10 +3095,7 @@ class AsyncWorkflowActionManager:
         page_size: int | Omit = omit,
         profile: Literal["agent_routine"] | Omit = omit,
         search: str | Omit = omit,
-        service: Literal[
-            "tasks_api", "devices_api", "agents_api", "webhooks", "integrations_api", "triggers_api", "sandbox_api"
-        ]
-        | Omit = omit,
+        service: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -2986,555 +3138,6 @@ class AsyncFlowManager:
     def from_id(self, id: str) -> AsyncFlow:
         return AsyncFlow(self.api, id)
 
-    async def get(
-        self,
-        id: str,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncFlow:
-        info = await self.api.workflows.flows.retrieve(
-            id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-        )
-        return AsyncFlow(self.api, id, info, info_root="data")
-
-    async def create(
-        self,
-        *,
-        name: str,
-        trigger_id: str,
-        actions: Iterable[flow_create_params.Action] | Omit = omit,
-        cooldown_scope: Literal["flow", "device"] | Omit = omit,
-        cooldown_seconds: Optional[int] | Omit = omit,
-        delivery: flow_create_params.Delivery | Omit = omit,
-        description: str | Omit = omit,
-        device_ids: SequenceNotStr[str] | Omit = omit,
-        enabled: bool | Omit = omit,
-        health_monitoring_enabled: bool | Omit = omit,
-        notify_on_failure: bool | Omit = omit,
-        notify_on_success: bool | Omit = omit,
-        notify_webhook_id: Optional[str] | Omit = omit,
-        owner_wake: Literal["final", "off"] | Omit = omit,
-        recording_enabled: bool | Omit = omit,
-        recording_policy: flow_create_params.RecordingPolicy | Omit = omit,
-        save_sandbox_logs: bool | Omit = omit,
-        self_healing_enabled: bool | Omit = omit,
-        self_healing_max_attempts: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> AsyncFlow:
-        """
-        Create a flow that binds a trigger (`triggerId`) to an ordered list of actions.
-        The list may be empty or omitted: a routine without steps is stored disabled and
-        cannot be enabled, run or verified until it has a step. Enabling it returns 400
-        with "Add a step before enabling this routine". Optional settings include target
-        `deviceIds`, a cooldown (`cooldownSeconds`/`cooldownScope`), and webhook
-        notifications on success or failure.
-
-        Supports an optional `Idempotency-Key` header (1-255 printable ASCII
-        characters). Replays with the same key and an identical body return the original
-        201; a changed body under the same key returns 422 `idempotency_key_reused`.
-
-        Args:
-          enabled: Defaults to true when steps exist. A routine without steps is created disabled;
-              explicit true is rejected.
-
-          owner_wake: Defaults to final.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        info = await self.api.workflows.flows.create(
-            name=name,
-            trigger_id=trigger_id,
-            actions=actions,
-            cooldown_scope=cooldown_scope,
-            cooldown_seconds=cooldown_seconds,
-            delivery=delivery,
-            description=description,
-            device_ids=device_ids,
-            enabled=enabled,
-            health_monitoring_enabled=health_monitoring_enabled,
-            notify_on_failure=notify_on_failure,
-            notify_on_success=notify_on_success,
-            notify_webhook_id=notify_webhook_id,
-            owner_wake=owner_wake,
-            recording_enabled=recording_enabled,
-            recording_policy=recording_policy,
-            save_sandbox_logs=save_sandbox_logs,
-            self_healing_enabled=self_healing_enabled,
-            self_healing_max_attempts=self_healing_max_attempts,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        object = AsyncFlow(self.api, info.data.id, info, owned=True, info_root="data")
-
-        return object
-
-    def list(
-        self,
-        *,
-        agent_id: Union[str, Literal["unassigned"]] | Omit = omit,
-        created_by: str | Omit = omit,
-        enabled: Literal["true", "false"] | Omit = omit,
-        mine: Literal["true", "false"] | Omit = omit,
-        order_by: Literal["name", "createdAt", "updatedAt"] | Omit = omit,
-        order_by_direction: Literal["asc", "desc"] | Omit = omit,
-        page: int | Omit = omit,
-        page_size: int | Omit = omit,
-        search: str | Omit = omit,
-        status: List[Literal["healthy", "failing", "blocked"]] | Omit = omit,
-        trigger_id: str | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncObjectPager[AsyncFlow, FlowListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncFlow, FlowListResponse]:
-            __page = await self.api.workflows.flows.list(
-                agent_id=agent_id,
-                created_by=created_by,
-                enabled=enabled,
-                mine=mine,
-                order_by=order_by,
-                order_by_direction=order_by_direction,
-                page=page,
-                page_size=page_size,
-                search=search,
-                status=status,
-                trigger_id=trigger_id,
-                extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
-                extra_body=extra_body,
-                timeout=timeout,
-            )
-            return AsyncObjectPage(
-                [AsyncFlow(self.api, item.id, item, info_root="") for item in (__page.items or [])],
-                __page,
-                lambda: next_object_page(
-                    __page.pagination.page, __page.pagination.has_next, __page.pagination.pages, __number
-                ),
-                load,
-            )
-
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
-
-    async def capacity(
-        self,
-        *,
-        agent_id: Union[str, Literal["unassigned"]] | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> FlowCapacityResponse:
-        """
-        Returns the environment routine limit and remaining capacity for this owner and
-        agent bucket, counting enabled and disabled non-deleted flows. Omit agentId (or
-        use unassigned) for the unassigned bucket. This is advisory; create and clone
-        enforce admission under a bucket lock.
-
-        Args:
-          agent_id: Agent bucket UUID or unassigned. Omit on list to include every bucket; omit on
-              capacity for unassigned.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        result = await self.api.workflows.flows.capacity(
-            agent_id=agent_id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return result
-
-    async def create_from_document(
-        self,
-        *,
-        document: object | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowCreateFromDocumentResponse:
-        """Atomically creates the trigger, actions and disabled flow.
-
-        Body: {document}.
-        Optional Idempotency-Key fingerprints the canonical document; identical retries
-        reload the resource, changed documents return idempotency_key_reused. The owner
-        can enable a routine with at least one step directly through PATCH
-        /flows/{flowId} using enabled: true or lifecycleStatus: "enabled", without
-        verification. For the verified path used by agent deploys, call POST
-        /flows/{flowId}/verify then POST /flows/{flowId}/activate; activation requires a
-        successful verification of the current graph.
-
-        Args:
-          document: Routine document; format at GET /flows/document-schema
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.create_from_document(
-            document=document,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def document_schema(
-        self,
-        *,
-        profile: Literal["agent_routine"] | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> FlowDocumentSchemaResponse:
-        """The optional agent_routine profile lists only agent-eligible steps.
-
-        This is
-        authoring guidance; backend validation remains authoritative.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        result = await self.api.workflows.flows.document_schema(
-            profile=profile,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return result
-
-    async def template_context(
-        self,
-        *,
-        template_resolution_version: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> FlowTemplateContextResponse:
-        """
-        Get flow template context
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        result = await self.api.workflows.flows.template_context(
-            template_resolution_version=template_resolution_version,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return result
-
-    @overload
-    async def validate(
-        self,
-        *,
-        actions: Iterable[flow_validate_params.Variant0Action],
-        name: str,
-        cooldown_scope: Literal["flow", "device"] | Omit = omit,
-        cooldown_seconds: Optional[int] | Omit = omit,
-        delivery: flow_validate_params.Variant0Delivery | Omit = omit,
-        description: str | Omit = omit,
-        device_ids: SequenceNotStr[str] | Omit = omit,
-        enabled: bool | Omit = omit,
-        health_monitoring_enabled: bool | Omit = omit,
-        notify_on_failure: bool | Omit = omit,
-        notify_on_success: bool | Omit = omit,
-        notify_webhook_id: Optional[str] | Omit = omit,
-        owner_wake: Literal["final", "off"] | Omit = omit,
-        recording_enabled: bool | Omit = omit,
-        recording_policy: flow_validate_params.Variant0RecordingPolicy | Omit = omit,
-        save_sandbox_logs: bool | Omit = omit,
-        self_healing_enabled: bool | Omit = omit,
-        self_healing_max_attempts: int | Omit = omit,
-        trigger_id: str | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowValidateResponse: ...
-
-    @overload
-    async def validate(
-        self,
-        *,
-        draft: flow_validate_params.Variant1Draft,
-        agent_id: str | Omit = omit,
-        contract: flow_validate_params.Variant1Contract | Omit = omit,
-        verify: flow_validate_params.Variant1Verify | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowValidateResponse: ...
-
-    async def validate(
-        self,
-        *,
-        actions: Iterable[flow_validate_params.Variant0Action] | Omit = omit,
-        name: str | Omit = omit,
-        cooldown_scope: Literal["flow", "device"] | Omit = omit,
-        cooldown_seconds: Optional[int] | Omit = omit,
-        delivery: flow_validate_params.Variant0Delivery | Omit = omit,
-        description: str | Omit = omit,
-        device_ids: SequenceNotStr[str] | Omit = omit,
-        enabled: bool | Omit = omit,
-        health_monitoring_enabled: bool | Omit = omit,
-        notify_on_failure: bool | Omit = omit,
-        notify_on_success: bool | Omit = omit,
-        notify_webhook_id: Optional[str] | Omit = omit,
-        owner_wake: Literal["final", "off"] | Omit = omit,
-        recording_enabled: bool | Omit = omit,
-        recording_policy: flow_validate_params.Variant0RecordingPolicy | Omit = omit,
-        save_sandbox_logs: bool | Omit = omit,
-        self_healing_enabled: bool | Omit = omit,
-        self_healing_max_attempts: int | Omit = omit,
-        trigger_id: str | Omit = omit,
-        draft: flow_validate_params.Variant1Draft | Omit = omit,
-        agent_id: str | Omit = omit,
-        contract: flow_validate_params.Variant1Contract | Omit = omit,
-        verify: flow_validate_params.Variant1Verify | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowValidateResponse:
-        """
-        Validate a flow
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await cast(Callable[..., Awaitable[FlowValidateResponse]], self.api.workflows.flows.validate)(
-            actions=actions,
-            name=name,
-            cooldown_scope=cooldown_scope,
-            cooldown_seconds=cooldown_seconds,
-            delivery=delivery,
-            description=description,
-            device_ids=device_ids,
-            enabled=enabled,
-            health_monitoring_enabled=health_monitoring_enabled,
-            notify_on_failure=notify_on_failure,
-            notify_on_success=notify_on_success,
-            notify_webhook_id=notify_webhook_id,
-            owner_wake=owner_wake,
-            recording_enabled=recording_enabled,
-            recording_policy=recording_policy,
-            save_sandbox_logs=save_sandbox_logs,
-            self_healing_enabled=self_healing_enabled,
-            self_healing_max_attempts=self_healing_max_attempts,
-            trigger_id=trigger_id,
-            draft=draft,
-            agent_id=agent_id,
-            contract=contract,
-            verify=verify,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def validate_document(
-        self,
-        *,
-        document: object | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowValidateDocumentResponse:
-        """Validates graph, settings and scheduled inputs without writing.
-
-        Disconnected
-        delivery destinations produce warnings; create and replace enforce the existing
-        delivery connection checks.
-
-        Args:
-          document: Routine document; format at GET /flows/document-schema
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.validate_document(
-            document=document,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-
-class AsyncScheduledRunManager:
-    def __init__(self, api: AsyncMobilerun, flow_id: str) -> None:
-        self.api = api
-        self._flow_id = flow_id
-
-    @property
-    def flow_id(self) -> str:
-        return self._flow_id
-
-    @override
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}()"
-
-    def from_id(self, id: str) -> AsyncScheduledRun:
-        return AsyncScheduledRun(self.api, self.flow_id, id)
-
-    async def create(
-        self,
-        *,
-        run_at: Union[str, datetime],
-        payload: Dict[str, object] | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> AsyncScheduledRun:
-        """
-        Plan Run now for a future time, using the same devices, payload rules and
-        admission at fire time. A flow can have at most 100 scheduled runs. Supports an
-        optional Idempotency-Key; a replay returns the current scheduled run with the
-        original 201 status.
-
-        Args:
-          run_at: RFC 3339 time with an offset; between one minute and 365 days from now.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        info = await self.api.workflows.flows.scheduled_runs.create(
-            self.flow_id,
-            run_at=run_at,
-            payload=payload,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        object = AsyncScheduledRun(self.api, self.flow_id, info.data.id, info, owned=True, info_root="data")
-
-        return object
-
-    def list(
-        self,
-        *,
-        page: int | Omit = omit,
-        page_size: int | Omit = omit,
-        status: Literal["scheduled", "all"] | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncObjectPager[AsyncScheduledRun, ScheduledRunListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncScheduledRun, ScheduledRunListResponse]:
-            __page = await self.api.workflows.flows.scheduled_runs.list(
-                self.flow_id,
-                page=page,
-                page_size=page_size,
-                status=status,
-                extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
-                extra_body=extra_body,
-                timeout=timeout,
-            )
-            return AsyncObjectPage(
-                [
-                    AsyncScheduledRun(self.api, self.flow_id, item.id, item, info_root="")
-                    for item in (__page.items or [])
-                ],
-                __page,
-                lambda: next_object_page(
-                    __page.pagination.page, __page.pagination.has_next, __page.pagination.pages, __number
-                ),
-                load,
-            )
-
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
-
 
 class AsyncExecutionManager:
     def __init__(self, api: AsyncMobilerun) -> None:
@@ -3546,114 +3149,6 @@ class AsyncExecutionManager:
 
     def from_id(self, id: str) -> AsyncExecution:
         return AsyncExecution(self.api, id)
-
-    async def get(
-        self,
-        id: str,
-        *,
-        include: Literal["input"] | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncExecution:
-        info = await self.api.workflows.executions.retrieve(
-            id,
-            include=include,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return AsyncExecution(self.api, id, info, info_root="data")
-
-    def list(
-        self,
-        *,
-        flow_id: str | Omit = omit,
-        from_: Union[str, datetime, None] | Omit = omit,
-        invocation_id: str | Omit = omit,
-        kind: List[Literal["live", "dry_run", "verification"]] | Omit = omit,
-        order_by: Literal["startedAt", "finishedAt", "status"] | Omit = omit,
-        order_by_direction: Literal["asc", "desc"] | Omit = omit,
-        page: int | Omit = omit,
-        page_size: int | Omit = omit,
-        search: str | Omit = omit,
-        status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
-        to: Union[str, datetime, None] | Omit = omit,
-        trigger_id: str | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncObjectPager[AsyncExecution, ExecutionListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncExecution, ExecutionListResponse]:
-            __page = await self.api.workflows.executions.list(
-                flow_id=flow_id,
-                from_=from_,
-                invocation_id=invocation_id,
-                kind=kind,
-                order_by=order_by,
-                order_by_direction=order_by_direction,
-                page=page,
-                page_size=page_size,
-                search=search,
-                status=status,
-                to=to,
-                trigger_id=trigger_id,
-                extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
-                extra_body=extra_body,
-                timeout=timeout,
-            )
-            return AsyncObjectPage(
-                [AsyncExecution(self.api, item.id, item, info_root="") for item in (__page.items or [])],
-                __page,
-                lambda: next_object_page(
-                    __page.pagination.page, __page.pagination.has_next, __page.pagination.pages, __number
-                ),
-                load,
-            )
-
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
-
-    async def get_metrics(
-        self,
-        *,
-        flow_id: str | Omit = omit,
-        from_: Union[str, datetime, None] | Omit = omit,
-        to: Union[str, datetime, None] | Omit = omit,
-        trigger_id: str | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ExecutionGetMetricsResponse:
-        """
-        Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
-        and a `from`/`to` time range.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        result = await self.api.workflows.executions.get_metrics(
-            flow_id=flow_id,
-            from_=from_,
-            to=to,
-            trigger_id=trigger_id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return result
 
 
 class _AsyncWebhookManagerIntegrations:
@@ -4329,7 +3824,7 @@ class AsyncRoutineFileManager:
         return result
 
 
-class AsyncAgentFileManager:
+class _AsyncRoutineManagerDocument:
     def __init__(self, api: AsyncMobilerun) -> None:
         self.api = api
 
@@ -4337,10 +3832,1042 @@ class AsyncAgentFileManager:
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}()"
 
-    def from_id(self, id: str) -> AsyncAgentFile:
-        return AsyncAgentFile(self.api, id)
+    async def create(
+        self,
+        *,
+        document: object | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> DocumentCreateResponse:
+        """Atomically creates the trigger, actions and disabled flow.
+
+        Body: {document}.
+        Optional Idempotency-Key fingerprints the canonical document; identical retries
+        reload the resource, changed documents return idempotency_key_reused. The owner
+        can enable a routine with at least one step directly through PATCH
+        /flows/{flowId} using enabled: true or lifecycleStatus: "enabled", without
+        verification. For the verified path used by agent deploys, call POST
+        /flows/{flowId}/verify then POST /flows/{flowId}/activate; activation requires a
+        successful verification of the current graph.
+
+        Args:
+          document: Routine document; format at GET /flows/document-schema
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.document.create(
+            document=document,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def schema(
+        self,
+        *,
+        profile: Literal["agent_routine"] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DocumentSchemaResponse:
+        """The optional agent_routine profile lists only agent-eligible steps.
+
+        This is
+        authoring guidance; backend validation remains authoritative.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.routines.document.schema(
+            profile=profile,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+    async def validate(
+        self,
+        *,
+        document: object | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> DocumentValidateResponse:
+        """Validates graph, settings and scheduled inputs without writing.
+
+        Disconnected
+        delivery destinations produce warnings; create and replace enforce the existing
+        delivery connection checks.
+
+        Args:
+          document: Routine document; format at GET /flows/document-schema
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.document.validate(
+            document=document,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+
+class AsyncRoutineManager:
+    def __init__(self, api: AsyncMobilerun) -> None:
+        self.api = api
+        self.runs = AsyncRoutineRunManager(api)
+        self.document = _AsyncRoutineManagerDocument(api)
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    def from_id(self, id: str) -> AsyncRoutine:
+        return AsyncRoutine(self.api, id)
+
+    async def get(
+        self,
+        id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncRoutine:
+        info = await self.api.routines.retrieve(
+            id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return AsyncRoutine(self.api, id, info, info_root="data")
+
+    async def create(
+        self,
+        *,
+        name: str,
+        actions: Iterable[routine_create_params.Action] | Omit = omit,
+        cooldown_scope: Literal["flow", "device"] | Omit = omit,
+        cooldown_seconds: Optional[int] | Omit = omit,
+        delivery: routine_create_params.Delivery | Omit = omit,
+        description: str | Omit = omit,
+        device_ids: SequenceNotStr[str] | Omit = omit,
+        enabled: bool | Omit = omit,
+        health_monitoring_enabled: bool | Omit = omit,
+        notify_on_failure: bool | Omit = omit,
+        notify_on_success: bool | Omit = omit,
+        notify_webhook_id: Optional[str] | Omit = omit,
+        owner_wake: Literal["final", "off"] | Omit = omit,
+        recording_enabled: bool | Omit = omit,
+        recording_policy: routine_create_params.RecordingPolicy | Omit = omit,
+        save_sandbox_logs: bool | Omit = omit,
+        self_healing_enabled: bool | Omit = omit,
+        self_healing_max_attempts: int | Omit = omit,
+        trigger: routine_create_params.Trigger | Omit = omit,
+        trigger_id: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> AsyncRoutine:
+        """Create a flow that binds a trigger to an ordered list of actions.
+
+        Send either
+        `triggerId` (an existing trigger) or `trigger` (a new trigger created with the
+        flow in one transaction; if the create fails no trigger is left behind). The
+        list may be empty or omitted: a routine without steps is stored disabled and
+        cannot be enabled, run or verified until it has a step. Enabling it returns 400
+        with "Add a step before enabling this routine". Optional settings include target
+        `deviceIds`, a cooldown (`cooldownSeconds`/`cooldownScope`), and webhook
+        notifications on success or failure.
+
+        Supports an optional `Idempotency-Key` header (1-255 printable ASCII
+        characters). Replays with the same key and an identical body return the original
+        201; a changed body under the same key returns 422 `idempotency_key_reused`.
+
+        Args:
+          enabled: Defaults to true when steps exist. A routine without steps is created disabled;
+              explicit true is rejected.
+
+          owner_wake: Defaults to final.
+
+          trigger: Trigger created together with the flow in one transaction. Send either
+              `triggerId` or `trigger`.
+
+          trigger_id: Existing trigger to bind. Public create takes either `triggerId` or `trigger`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        info = await self.api.routines.create(
+            name=name,
+            actions=actions,
+            cooldown_scope=cooldown_scope,
+            cooldown_seconds=cooldown_seconds,
+            delivery=delivery,
+            description=description,
+            device_ids=device_ids,
+            enabled=enabled,
+            health_monitoring_enabled=health_monitoring_enabled,
+            notify_on_failure=notify_on_failure,
+            notify_on_success=notify_on_success,
+            notify_webhook_id=notify_webhook_id,
+            owner_wake=owner_wake,
+            recording_enabled=recording_enabled,
+            recording_policy=recording_policy,
+            save_sandbox_logs=save_sandbox_logs,
+            self_healing_enabled=self_healing_enabled,
+            self_healing_max_attempts=self_healing_max_attempts,
+            trigger=trigger,
+            trigger_id=trigger_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        object = AsyncRoutine(self.api, info.data.id, info, owned=True, info_root="data")
+
+        return object
 
     def list(
+        self,
+        *,
+        agent_id: List[Union[str, Literal["unassigned"]]] | Omit = omit,
+        created_by: str | Omit = omit,
+        enabled: Literal["true", "false"] | Omit = omit,
+        mine: Literal["true", "false"] | Omit = omit,
+        order_by: Literal["name", "createdAt", "updatedAt"] | Omit = omit,
+        order_by_direction: Literal["asc", "desc"] | Omit = omit,
+        page: int | Omit = omit,
+        page_size: int | Omit = omit,
+        search: str | Omit = omit,
+        status: List[Literal["healthy", "failing", "blocked"]] | Omit = omit,
+        trigger_id: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncObjectPager[AsyncRoutine, RoutineListResponse]:
+        async def load(__number: int) -> AsyncObjectPage[AsyncRoutine, RoutineListResponse]:
+            __page = await self.api.routines.list(
+                agent_id=agent_id,
+                created_by=created_by,
+                enabled=enabled,
+                mine=mine,
+                order_by=order_by,
+                order_by_direction=order_by_direction,
+                page=page,
+                page_size=page_size,
+                search=search,
+                status=status,
+                trigger_id=trigger_id,
+                extra_headers=extra_headers,
+                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_body=extra_body,
+                timeout=timeout,
+            )
+            return AsyncObjectPage(
+                [AsyncRoutine(self.api, item.id, item, info_root="") for item in (__page.items or [])],
+                __page,
+                lambda: next_object_page(
+                    __page.pagination.page, __page.pagination.has_next, __page.pagination.pages, __number
+                ),
+                load,
+            )
+
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+
+    async def capacity(
+        self,
+        *,
+        agent_id: Union[str, Literal["unassigned"]] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> RoutineCapacityResponse:
+        """
+        Returns the environment routine limit and remaining capacity for this owner and
+        agent bucket, counting enabled and disabled non-deleted flows. Omit agentId (or
+        use unassigned) for the unassigned bucket. This is advisory; create and clone
+        enforce admission under a bucket lock.
+
+        Args:
+          agent_id: Agent bucket UUID or unassigned. Omit on list to include every bucket; omit on
+              capacity for unassigned.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.routines.capacity(
+            agent_id=agent_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+    async def template_context(
+        self,
+        *,
+        template_resolution_version: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> RoutineTemplateContextResponse:
+        """
+        Get routine template context
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.routines.template_context(
+            template_resolution_version=template_resolution_version,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+    @overload
+    async def validate(
+        self,
+        *,
+        actions: Iterable[routine_validate_params.Variant0Action],
+        name: str,
+        cooldown_scope: Literal["flow", "device"] | Omit = omit,
+        cooldown_seconds: Optional[int] | Omit = omit,
+        delivery: routine_validate_params.Variant0Delivery | Omit = omit,
+        description: str | Omit = omit,
+        device_ids: SequenceNotStr[str] | Omit = omit,
+        enabled: bool | Omit = omit,
+        health_monitoring_enabled: bool | Omit = omit,
+        notify_on_failure: bool | Omit = omit,
+        notify_on_success: bool | Omit = omit,
+        notify_webhook_id: Optional[str] | Omit = omit,
+        owner_wake: Literal["final", "off"] | Omit = omit,
+        recording_enabled: bool | Omit = omit,
+        recording_policy: routine_validate_params.Variant0RecordingPolicy | Omit = omit,
+        save_sandbox_logs: bool | Omit = omit,
+        self_healing_enabled: bool | Omit = omit,
+        self_healing_max_attempts: int | Omit = omit,
+        trigger_id: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> RoutineValidateResponse: ...
+
+    @overload
+    async def validate(
+        self,
+        *,
+        draft: routine_validate_params.Variant1Draft,
+        agent_id: str | Omit = omit,
+        contract: routine_validate_params.Variant1Contract | Omit = omit,
+        verify: routine_validate_params.Variant1Verify | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> RoutineValidateResponse: ...
+
+    async def validate(
+        self,
+        *,
+        actions: Iterable[routine_validate_params.Variant0Action] | Omit = omit,
+        name: str | Omit = omit,
+        cooldown_scope: Literal["flow", "device"] | Omit = omit,
+        cooldown_seconds: Optional[int] | Omit = omit,
+        delivery: routine_validate_params.Variant0Delivery | Omit = omit,
+        description: str | Omit = omit,
+        device_ids: SequenceNotStr[str] | Omit = omit,
+        enabled: bool | Omit = omit,
+        health_monitoring_enabled: bool | Omit = omit,
+        notify_on_failure: bool | Omit = omit,
+        notify_on_success: bool | Omit = omit,
+        notify_webhook_id: Optional[str] | Omit = omit,
+        owner_wake: Literal["final", "off"] | Omit = omit,
+        recording_enabled: bool | Omit = omit,
+        recording_policy: routine_validate_params.Variant0RecordingPolicy | Omit = omit,
+        save_sandbox_logs: bool | Omit = omit,
+        self_healing_enabled: bool | Omit = omit,
+        self_healing_max_attempts: int | Omit = omit,
+        trigger_id: str | Omit = omit,
+        draft: routine_validate_params.Variant1Draft | Omit = omit,
+        agent_id: str | Omit = omit,
+        contract: routine_validate_params.Variant1Contract | Omit = omit,
+        verify: routine_validate_params.Variant1Verify | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> RoutineValidateResponse:
+        """
+        Validate a routine
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await cast(Callable[..., Awaitable[RoutineValidateResponse]], self.api.routines.validate)(
+            actions=actions,
+            name=name,
+            cooldown_scope=cooldown_scope,
+            cooldown_seconds=cooldown_seconds,
+            delivery=delivery,
+            description=description,
+            device_ids=device_ids,
+            enabled=enabled,
+            health_monitoring_enabled=health_monitoring_enabled,
+            notify_on_failure=notify_on_failure,
+            notify_on_success=notify_on_success,
+            notify_webhook_id=notify_webhook_id,
+            owner_wake=owner_wake,
+            recording_enabled=recording_enabled,
+            recording_policy=recording_policy,
+            save_sandbox_logs=save_sandbox_logs,
+            self_healing_enabled=self_healing_enabled,
+            self_healing_max_attempts=self_healing_max_attempts,
+            trigger_id=trigger_id,
+            draft=draft,
+            agent_id=agent_id,
+            contract=contract,
+            verify=verify,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+
+class AsyncRoutineRunManager:
+    def __init__(self, api: AsyncMobilerun) -> None:
+        self.api = api
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    def from_id(self, id: str) -> AsyncRoutineRun:
+        return AsyncRoutineRun(self.api, id)
+
+    async def get(
+        self,
+        id: str,
+        *,
+        include: Literal["input"] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncRoutineRun:
+        info = await self.api.routines.runs.retrieve(
+            id,
+            include=include,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return AsyncRoutineRun(self.api, id, info, info_root="data")
+
+    def list(
+        self,
+        *,
+        agent_id: SequenceNotStr[str] | Omit = omit,
+        batch_id: str | Omit = omit,
+        flow_id: SequenceNotStr[str] | Omit = omit,
+        from_: Union[str, datetime, None] | Omit = omit,
+        invocation_id: str | Omit = omit,
+        kind: List[Literal["live", "dry_run", "verification"]] | Omit = omit,
+        order_by: Literal["startedAt", "finishedAt", "status"] | Omit = omit,
+        order_by_direction: Literal["asc", "desc"] | Omit = omit,
+        page: int | Omit = omit,
+        page_size: int | Omit = omit,
+        per_flow: int | Omit = omit,
+        search: str | Omit = omit,
+        status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
+        to: Union[str, datetime, None] | Omit = omit,
+        trigger_id: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncObjectPager[AsyncRoutineRun, RoutinesRunListResponse]:
+        async def load(__number: int) -> AsyncObjectPage[AsyncRoutineRun, RoutinesRunListResponse]:
+            __page = await self.api.routines.runs.list(
+                agent_id=agent_id,
+                batch_id=batch_id,
+                flow_id=flow_id,
+                from_=from_,
+                invocation_id=invocation_id,
+                kind=kind,
+                order_by=order_by,
+                order_by_direction=order_by_direction,
+                page=page,
+                page_size=page_size,
+                per_flow=per_flow,
+                search=search,
+                status=status,
+                to=to,
+                trigger_id=trigger_id,
+                extra_headers=extra_headers,
+                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_body=extra_body,
+                timeout=timeout,
+            )
+            return AsyncObjectPage(
+                [AsyncRoutineRun(self.api, item.id, item, info_root="") for item in (__page.items or [])],
+                __page,
+                lambda: next_object_page(
+                    __page.pagination.page, __page.pagination.has_next, __page.pagination.pages, __number
+                ),
+                load,
+            )
+
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+
+    async def metrics(
+        self,
+        *,
+        flow_id: str | Omit = omit,
+        from_: Union[str, datetime, None] | Omit = omit,
+        to: Union[str, datetime, None] | Omit = omit,
+        trigger_id: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> RunMetricsResponse:
+        """
+        Return aggregate execution metrics — total count, counts by status, average
+        duration, and the last execution time. Can be scoped by `flowId` (one or more
+        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.routines.runs.metrics(
+            flow_id=flow_id,
+            from_=from_,
+            to=to,
+            trigger_id=trigger_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+
+class AsyncRoutineBatchManager:
+    def __init__(self, api: AsyncMobilerun, flow_id: str) -> None:
+        self.api = api
+        self._flow_id = flow_id
+
+    @property
+    def flow_id(self) -> str:
+        return self._flow_id
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    def from_id(self, id: str) -> AsyncRoutineBatch:
+        return AsyncRoutineBatch(self.api, self.flow_id, id)
+
+    async def get(
+        self,
+        id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncRoutineBatch:
+        info = await self.api.routines.batches.retrieve(
+            id,
+            flow_id=self.flow_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return AsyncRoutineBatch(self.api, self.flow_id, id, info, info_root="data")
+
+    async def create(
+        self,
+        *,
+        items: Iterable[batch_create_params.Item],
+        active_deadline_seconds: Optional[int] | Omit = omit,
+        backoff_limit_per_item: int | Omit = omit,
+        device_ids: SequenceNotStr[str] | Omit = omit,
+        max_failed_items: Optional[int] | Omit = omit,
+        parallelism: int | Omit = omit,
+        start_at: Union[str, datetime] | Omit = omit,
+        suspend: bool | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> AsyncRoutineBatch:
+        """
+        Creates a batch: a queue of 1 to 1000 items, each run as one flow execution with
+        its own payload on a phone of the pool, at most `parallelism` at a time. A
+        failed item is retried up to `backoffLimitPerItem` times; `maxFailedItems` and
+        `activeDeadlineSeconds` stop the whole batch. Item payloads are validated like
+        the payload of Run now. Supports an optional Idempotency-Key; a replay returns
+        the current batch with the original 201 status.
+
+        Args:
+          items: The work items. Item `index` is the position in this list; each payload is
+              validated like the payload of Run now.
+
+          active_deadline_seconds: Running time after which the batch fails. The clock starts at the first start
+              and restarts on resume. Unlimited when omitted or null.
+
+          backoff_limit_per_item: Retries per failed item. Defaults to 0.
+
+          device_ids: The phone pool. Defaults to the devices bound to the flow.
+
+          max_failed_items: The batch fails once more items than this have failed (0 stops at the first
+              failed item). Unlimited when omitted or null.
+
+          parallelism: Items running at once, 1 to the pool size. Defaults to the pool size.
+
+          start_at: RFC 3339 time with an offset, at most 30 days ahead. A time in the past starts
+              the batch now.
+
+          suspend: Create the batch suspended; resume it with PATCH.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        info = await self.api.routines.batches.create(
+            self.flow_id,
+            items=items,
+            active_deadline_seconds=active_deadline_seconds,
+            backoff_limit_per_item=backoff_limit_per_item,
+            device_ids=device_ids,
+            max_failed_items=max_failed_items,
+            parallelism=parallelism,
+            start_at=start_at,
+            suspend=suspend,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        object = AsyncRoutineBatch(self.api, self.flow_id, info.data.id, info, owned=True, info_root="data")
+
+        return object
+
+    def list(
+        self,
+        *,
+        page: int | Omit = omit,
+        page_size: int | Omit = omit,
+        status: Literal["pending", "running", "suspended", "succeeded", "failed", "cancelled"] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncObjectPager[AsyncRoutineBatch, BatchListResponse]:
+        async def load(__number: int) -> AsyncObjectPage[AsyncRoutineBatch, BatchListResponse]:
+            __page = await self.api.routines.batches.list(
+                self.flow_id,
+                page=page,
+                page_size=page_size,
+                status=status,
+                extra_headers=extra_headers,
+                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_body=extra_body,
+                timeout=timeout,
+            )
+            return AsyncObjectPage(
+                [
+                    AsyncRoutineBatch(self.api, self.flow_id, item.id, item, info_root="")
+                    for item in (__page.items or [])
+                ],
+                __page,
+                lambda: next_object_page(
+                    __page.pagination.page, __page.pagination.has_next, __page.pagination.pages, __number
+                ),
+                load,
+            )
+
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+
+
+class AsyncFileObjectManager:
+    def __init__(self, api: AsyncMobilerun) -> None:
+        self.api = api
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    def from_id(self, id: str) -> AsyncFileObject:
+        return AsyncFileObject(self.api, id)
+
+    async def get(
+        self,
+        id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncFileObject:
+        info = await self.api.files.retrieve(
+            id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return AsyncFileObject(self.api, id, info, info_root="data")
+
+    def list(
+        self,
+        *,
+        attached_id: str | Omit = omit,
+        attached_type: str | Omit = omit,
+        billable: Literal["true", "false"] | Omit = omit,
+        cursor: str | Omit = omit,
+        limit: int | Omit = omit,
+        purpose: Literal[
+            "agent_file",
+            "routine_file",
+            "routine_screenshot",
+            "routine_recording_video",
+            "app_package",
+            "app_icon",
+            "store_screenshot",
+            "device_recording_video",
+            "device_recording_trajectory",
+            "device_screenshot",
+            "task_screenshot",
+            "task_ui_state",
+            "task_gif",
+            "sandbox_script",
+            "sandbox_run_output",
+            "sandbox_run_log",
+            "stream_feedback",
+        ]
+        | Omit = omit,
+        status: Literal["pending", "ready", "deleting", "deleted"] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncObjectPager[AsyncFileObject, TypesFileListResponse]:
+        async def load(
+            __number: int | str | None, visited: set[str] | None = None
+        ) -> AsyncObjectPage[AsyncFileObject, TypesFileListResponse]:
+            seen = set(visited or ())
+            if isinstance(__number, str):
+                seen.add(__number)
+            __page = await self.api.files.list(
+                attached_id=attached_id,
+                attached_type=attached_type,
+                billable=billable,
+                cursor=cursor,
+                limit=limit,
+                purpose=purpose,
+                status=status,
+                extra_headers=extra_headers,
+                extra_query=bound_extra(extra_query, {"cursor": __number}),
+                extra_body=extra_body,
+                timeout=timeout,
+            )
+            return AsyncObjectPage(
+                [AsyncFileObject(self.api, item.id, item, info_root="") for item in (__page.data.items or [])],
+                __page,
+                lambda: next_object_cursor(__page.data.next_cursor, __number, seen),
+                lambda token: load(token, seen),
+            )
+
+        return AsyncObjectPager(lambda: load(cursor if isinstance(cursor, str) else None))
+
+    async def usage(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FileUsageResponse:
+        """Get file usage"""
+        result = await self.api.files.usage(
+            extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
+
+class _AsyncAgentManagerFiles:
+    def __init__(self, api: AsyncMobilerun) -> None:
+        self.api = api
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    async def update(
+        self,
+        file_id: str,
+        *,
+        display_name: Optional[str] | Omit = omit,
+        enabled: bool | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> FileUpdateResponse:
+        """Partial update of `displayName` and/or `enabled`.
+
+        Only files with `zone=skills`
+        are mutable; other zones return 422 `unsupported_zone`.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.agents.files.update(
+            file_id,
+            display_name=display_name,
+            enabled=enabled,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def delete(
+        self,
+        file_id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> FileDeleteResponse:
+        """
+        Hard-delete a file.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.agents.files.delete(
+            file_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def cancel_pending(
+        self,
+        file_id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> FileCancelPendingResponse:
+        """
+        Soft-cancels an in-flight upload before confirm, transitioning it to expired and
+        deleting the underlying object. Only acts on `pending` uploads — refuses to
+        touch `ready` files, so confirmed files are never removed. Idempotent:
+        `{ cancelled: false }` if the file exists but is no longer pending.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.agents.files.cancel_pending(
+            file_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def confirm(
+        self,
+        file_id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> FileConfirmResponse:
+        """
+        Confirm a file upload after validating the stored object with a server-side HEAD
+        request.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.agents.files.confirm(
+            file_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def download(
+        self,
+        file_id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """Redirects to a short-lived presigned download URL.
+
+        Missing, non-ready, and files
+        owned by another tenant all return the same 404 response.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        await self.api.agents.files.download(
+            file_id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return None
+
+    async def list_all(
         self,
         *,
         zone: Literal["user", "agent", "workflow", "skills"] | Omit = omit,
@@ -4348,16 +4875,23 @@ class AsyncAgentFileManager:
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncObjectPager[AsyncAgentFile, TypesFileListResponse]:
-        async def load() -> AsyncObjectPage[AsyncAgentFile, TypesFileListResponse]:
-            __page = await self.api.files.list(
-                zone=zone, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            )
-            return AsyncObjectPage(
-                [AsyncAgentFile(self.api, item.file_id, item, info_root="") for item in (__page.files or [])], __page
-            )
+    ) -> FileListAllResponse:
+        """
+        List the user's ready files, optionally filtered by zone.
 
-        return AsyncObjectPager(load)
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.agents.files.list_all(
+            zone=zone, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
 
     async def upload_url(
         self,
@@ -4387,7 +4921,7 @@ class AsyncAgentFileManager:
 
           idempotency_key: Specify a custom idempotency key for this request
         """
-        result = await self.api.files.upload_url(
+        result = await self.api.agents.files.upload_url(
             filename=filename,
             mime_type=mime_type,
             size_bytes=size_bytes,
@@ -4401,94 +4935,11 @@ class AsyncAgentFileManager:
         )
         return result
 
-    async def upload(
-        self,
-        *,
-        file: UploadInput,
-        filename: str | None = None,
-        mime_type: str | None = None,
-        size_bytes: int | None = None,
-        chat_session_id: str | Omit = omit,
-        zone: Literal["user", "skills"] | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> AsyncAgentFile:
-        """Upload to presigned storage, confirm, and return the object. Uses storage quota."""
-        prepared = [prepare_upload(file, filename=filename, content_type=mime_type, size=size_bytes)]
-        if not prepared or len({file.filename for file in prepared}) != len(prepared):
-            raise TypeError("Upload needs unique, nonempty file names")
-        issued = await self.api.files.upload_url(
-            filename=prepared[0].filename,
-            mime_type=prepared[0].content_type,
-            size_bytes=prepared[0].size,
-            chat_session_id=chat_session_id,
-            zone=zone,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=bound_extra(
-                extra_body,
-                {"filename": prepared[0].filename, "mimeType": prepared[0].content_type, "sizeBytes": prepared[0].size},
-            ),
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        confirmed = False
-        confirming = False
-        try:
-            urls = upload_urls(
-                issued,
-                prepared,
-                {
-                    "request": "upload_url",
-                    "url_path": "putUrl",
-                    "name_param": "filename",
-                    "mime_param": "mimeType",
-                    "size_param": "sizeBytes",
-                    "id_path": "fileId",
-                    "confirm": "confirm",
-                    "fail": "cancel_pending",
-                    "returns": "AgentFile",
-                },
-            )
-            for prepared_file, url in zip(prepared, urls, strict=True):
-                await put_upload_async(self.api, prepared_file, url, timeout=timeout)
-            confirming = True
-            info = await self.api.files.confirm(
-                issued.file_id,
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                idempotency_key=idempotency_key,
-            )
-            confirmed = True
-            return AsyncAgentFile(self.api, info.file_id, info, info_root="")
-        except BaseException as error:
-            if not confirmed and (not confirming or definite_confirm_failure(error)):
-                try:
-                    with anyio.CancelScope(shield=True):
-                        with anyio.move_on_after(10):
-                            await self.api.files.cancel_pending(
-                                issued.file_id,
-                                extra_headers=extra_headers,
-                                extra_query=extra_query,
-                                extra_body=extra_body,
-                                timeout=timeout,
-                                idempotency_key=idempotency_key,
-                            )
-                except BaseException:
-                    pass
-            if not isinstance(error, Exception):
-                raise
-            raise UploadError() from error
-
 
 class AsyncAgentManager:
     def __init__(self, api: AsyncMobilerun) -> None:
         self.api = api
+        self.files = _AsyncAgentManagerFiles(api)
         self.requests = AsyncAgentRequestManager(api)
 
     @override
@@ -6790,6 +7241,7 @@ class _AsyncDeviceProxy:
     async def connect(
         self,
         *,
+        byo: proxy_connect_params.Byo | Omit = omit,
         connect: proxy_connect_params.Connect | Omit = omit,
         host: str | Omit = omit,
         name: str | Omit = omit,
@@ -6806,11 +7258,14 @@ class _AsyncDeviceProxy:
         idempotency_key: str | None = None,
     ) -> None:
         """
-        Routes the device's traffic through a SOCKS5 proxy supplied in the request body,
-        replacing any existing connection. A smartIp option can be used to select an IP
-        automatically; the legacy flat host/port/user/password fields remain supported.
+        Routes the device's traffic through an inline socks5 proxy, a saved BYO proxy
+        (byo.id), or Mobilerun Connect (connect.id or connect.country), replacing any
+        existing connection. smartIp aligns device settings with the proxy exit IP. The
+        legacy flat host/port/user/password fields remain supported.
 
         Args:
+          byo: BYO proxy saved in your account — pass its id.
+
           connect: Mobilerun Connect proxy — pass exactly one of id (use an existing proxy's
               credentials) or country (provision or reuse a rotating residential proxy for the
               device).
@@ -6831,6 +7286,7 @@ class _AsyncDeviceProxy:
         """
         await self.api.devices.proxy.connect(
             self._owner.id,
+            byo=byo,
             connect=connect,
             host=host,
             name=name,
@@ -6895,7 +7351,7 @@ class _AsyncDeviceProxy:
     ) -> ProxyStatusResponse:
         """
         Returns the device's current proxy connection state, including whether a proxy
-        is connected and its protocol and name.
+        is connected and its protocol, name, saved proxy id and source.
 
         Args:
           extra_headers: Send extra headers
@@ -6915,51 +7371,6 @@ class _AsyncDeviceProxy:
             timeout=timeout,
         )
         return result
-
-
-class _AsyncDeviceTasks:
-    def __init__(self, api: AsyncMobilerun, owner: AsyncDevice) -> None:
-        self.api = api
-        self._owner = owner
-
-    @override
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}()"
-
-    def list(
-        self,
-        *,
-        order_by: Literal["id", "createdAt", "updatedAt", "assignedAt"] | Omit = omit,
-        order_by_direction: Literal["asc", "desc"] | Omit = omit,
-        page: int | Omit = omit,
-        page_size: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncObjectPager[AsyncTask, DevicesTaskListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncTask, DevicesTaskListResponse]:
-            __page = await self.api.devices.tasks.list(
-                self._owner.id,
-                order_by=order_by,
-                order_by_direction=order_by_direction,
-                page=page,
-                page_size=page_size,
-                extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
-                extra_body=extra_body,
-                timeout=timeout,
-            )
-            return AsyncObjectPage(
-                [AsyncTask(self.api, item.task_id, item, info_root="") for item in (__page.items or [])],
-                __page,
-                lambda: next_object_page(
-                    __page.pagination.page, __page.pagination.has_next, __page.pagination.pages, __number
-                ),
-                load,
-            )
-
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
 
 
 class _AsyncDeviceClipboard:
@@ -7586,7 +7997,6 @@ class AsyncDevice:
         self.profile = _AsyncDeviceProfile(api, owner)
         self.proxy = _AsyncDeviceProxy(api, owner)
         self.screenshots = AsyncSavedScreenshotManager(api, owner.id)
-        self.tasks = _AsyncDeviceTasks(api, owner)
         self.clipboard = _AsyncDeviceClipboard(api, owner)
         self.timezone = _AsyncDeviceTimezone(api, owner)
         self.language = _AsyncDeviceLanguage(api, owner)
@@ -7658,9 +8068,9 @@ class AsyncDevice:
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeviceFingerprintResponse:
         """
-        Returns a live snapshot of the device's spoofed identity, including model,
-        display, identifiers, and carrier. Devices without fingerprint support return an
-        unsupported-feature error.
+        Returns a live snapshot of the device profile that apps on the device see,
+        including model, display, identifiers, and carrier. Devices without fingerprint
+        support return an unsupported-feature error.
 
         Args:
           extra_headers: Send extra headers
@@ -7924,23 +8334,25 @@ class AsyncDevice:
 
         Sets the device's own idle stop setting and returns the updated device.
         `minutes` between 5 and 240 sets a custom timeout; `0` turns the idle timer off
-        for this device; `null` removes the device's own setting, so the platform
-        default applies again (a pay-as-you-go device that can be stopped stops after
-        the default; other devices have no timer). Other values return 422. While a
-        timer is on, the device is stopped automatically (state `stopped`, `stopReason`
-        `IDLE_TIMEOUT`) once it has had no client activity for longer than that: API
-        tool calls, open stream/adb/browser/frida/port connections and a held lease all
-        count as activity, reading device state does not. Setting a custom timeout
-        requires a device whose capabilities report stop=true, otherwise 409; `0` and
-        `null` are always allowed. The response's `idleTimeoutMinutes` is the effective
-        timeout.
+        for this device; `null` removes the device's own setting, so the workspace
+        setting (PUT /devices/idle-timeout) applies, and without one the platform
+        default (a pay-as-you-go device that can be stopped stops after that; other
+        devices have no timer). The order is device, workspace, platform default. Other
+        values return 422. While a timer is on, the device is stopped automatically
+        (state `stopped`, `stopReason` `IDLE_TIMEOUT`) once it has had no client
+        activity for longer than that: API tool calls, open
+        stream/adb/browser/frida/port connections and a held lease all count as
+        activity, reading device state does not. Setting a custom timeout requires a
+        device whose capabilities report stop=true, otherwise 409; `0` and `null` are
+        always allowed. The response's `idleTimeoutMinutes` is the effective timeout.
 
         Args:
           minutes:
               Minutes without client activity after which the device is stopped automatically:
               5 to 240 sets a custom timeout, 0 turns the idle timer off for this device, null
-              removes the device's own setting so the platform default applies again (if any).
-              1 to 4 are rejected.
+              removes the device's own setting, so the workspace setting applies (PUT
+              /devices/idle-timeout), and without one the platform default (if any). 1 to 4
+              are rejected.
 
           extra_headers: Send extra headers
 
@@ -7975,10 +8387,12 @@ class AsyncDevice:
         ready_timeout: float = 300,
     ) -> AsyncDevice:
         """
-        Wakes a parked device: it first checks that the device can run again, then the
-        same device starts and per-minute billing resumes. On a device that is not
-        parked, the request does nothing. Unsupported intents return 400
-        DEVICE_TOOL_UNSUPPORTED.
+        Wakes a parked (`stopped`) device: it first checks that the device can run
+        again, then the same device starts and per-minute billing resumes. A device
+        still stopping (state `stopping`) is refused with 409 DEVICE_PARKING; retry once
+        it is `stopped`. A device held in maintenance is refused with 409
+        `DEVICE_IN_MAINTENANCE`; only an operator exits maintenance. Unsupported intents
+        return 400 DEVICE_TOOL_UNSUPPORTED.
 
 
         Waits until the object is ready again (default), returns the handle; opt out with `wait_ready=False` and set the timeout with `ready_timeout`.
@@ -8019,7 +8433,10 @@ class AsyncDevice:
         nothing is billed until it is resumed. Hosted subscription devices refuse a new
         park with 400 DEVICE_TOOL_UNSUPPORTED. Stop remains available for cleanup when
         the device already targets stopped. Other devices require stop support;
-        unsupported intents return 400 DEVICE_TOOL_UNSUPPORTED.
+        unsupported intents return 400 DEVICE_TOOL_UNSUPPORTED. A customer stop is
+        refused with 409 DEVICE_PROVISIONING while the device is starting, resuming
+        (including while waiting for free capacity), or recovering after a reboot, reset
+        or self-heal; retry once it is `ready`.
 
 
         Runs wait_stopped after success (default), returns the handle; opt out with `wait=False` and set the timeout with `wait_timeout`.
@@ -8044,7 +8461,6 @@ class AsyncDevice:
         y: int,
         *,
         humanize: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         x_device_display_id: int | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -8059,8 +8475,6 @@ class AsyncDevice:
 
         Args:
           humanize: Request human-like input where supported by the device. Defaults to false.
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           extra_headers: Send extra headers
 
@@ -8077,7 +8491,6 @@ class AsyncDevice:
             x=x,
             y=y,
             humanize=humanize,
-            stealth=stealth,
             x_device_display_id=x_device_display_id,
             extra_headers=extra_headers,
             extra_query=extra_query,
@@ -8095,7 +8508,6 @@ class AsyncDevice:
         completion_mode: Literal["accepted", "committed"] | Omit = omit,
         error_rate: float | Omit = omit,
         humanize: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         wpm: int | Omit = omit,
         x_device_display_id: int | Omit = omit,
         extra_headers: Headers | None = None,
@@ -8119,8 +8531,6 @@ class AsyncDevice:
 
           humanize: Request human-like input where supported by the device. Defaults to false.
 
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
-
           wpm: Words per minute for humanized typing. 0 uses the device default.
 
           extra_headers: Send extra headers
@@ -8140,7 +8550,6 @@ class AsyncDevice:
             completion_mode=completion_mode,
             error_rate=error_rate,
             humanize=humanize,
-            stealth=stealth,
             wpm=wpm,
             x_device_display_id=x_device_display_id,
             extra_headers=extra_headers,
@@ -8196,7 +8605,6 @@ class AsyncDevice:
         output_schema: builtins.type[_ModelT],
         reasoning: bool | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         subagent_model: str | Omit = omit,
         system_prompt: Optional[str] | Omit = omit,
         temperature: float | Omit = omit,
@@ -8228,7 +8636,6 @@ class AsyncDevice:
         output_schema: Optional[Dict[str, object]] | Omit = omit,
         reasoning: bool | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         subagent_model: str | Omit = omit,
         system_prompt: Optional[str] | Omit = omit,
         temperature: float | Omit = omit,
@@ -8259,7 +8666,6 @@ class AsyncDevice:
         output_schema: Union[Optional[Dict[str, object]], builtins.type[BaseModel]] | Omit = omit,
         reasoning: bool | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         subagent_model: str | Omit = omit,
         system_prompt: Optional[str] | Omit = omit,
         temperature: float | Omit = omit,
@@ -8281,8 +8687,7 @@ class AsyncDevice:
 
           execution_timeout: Maximum agent execution time in seconds (1–2700).
 
-          humanize: Request human-like input where supported by the device. Replaces the deprecated
-              stealth field; both must agree when supplied together.
+          humanize: Request human-like input where supported by the device.
 
           internal: Mark a task started by an agent or worker on the user's behalf. It is listed as
               source='agent' (excluded from source='api' lists) and its events carry
@@ -8295,8 +8700,6 @@ class AsyncDevice:
               default model is used.
 
           recording_enabled: Record device video for the whole task and persist a retrievable reference
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           subagent_model: LLM model used by sub-agent roles: executor, app_opener, structured_output
 
@@ -8332,7 +8735,6 @@ class AsyncDevice:
             output_schema=model_output_schema(output_schema),
             reasoning=reasoning,
             recording_enabled=recording_enabled,
-            stealth=stealth,
             subagent_model=subagent_model,
             system_prompt=system_prompt,
             temperature=temperature,
@@ -8356,7 +8758,6 @@ class AsyncDevice:
         *,
         hold_ms: int | Omit = omit,
         humanize: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         x_device_display_id: int | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -8378,8 +8779,6 @@ class AsyncDevice:
 
           humanize: Request human-like input where supported by the device. Defaults to false.
 
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -8399,7 +8798,6 @@ class AsyncDevice:
             start_y=start_y,
             hold_ms=hold_ms,
             humanize=humanize,
-            stealth=stealth,
             x_device_display_id=x_device_display_id,
             extra_headers=extra_headers,
             extra_query=extra_query,
@@ -9344,6 +9742,7 @@ class _AsyncComputeFunctionVersions:
         source: str,
         api_key: version_create_params.APIKey | Omit = omit,
         manifest: version_create_params.Manifest | Omit = omit,
+        runtime_version: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -9354,6 +9753,9 @@ class _AsyncComputeFunctionVersions:
         Upload a new immutable version
 
         Args:
+          runtime_version: Runtime to pin the new version to; see GET /compute/functions/runtimes. Omit it
+              to use the default runtime.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -9369,6 +9771,7 @@ class _AsyncComputeFunctionVersions:
             source=source,
             api_key=api_key,
             manifest=manifest,
+            runtime_version=runtime_version,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
@@ -9379,7 +9782,7 @@ class _AsyncComputeFunctionVersions:
 
     async def retrieve(
         self,
-        version: int,
+        version: Union[Literal["latest"], int],
         *,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -9491,7 +9894,7 @@ class _AsyncComputeFunctionRuns:
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
-        status: Literal["running", "done", "failed"] | Omit = omit,
+        status: Literal["running", "done", "failed", "cancelled"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -9523,6 +9926,7 @@ class _AsyncComputeFunctionRuns:
         self,
         *,
         input: Dict[str, object],
+        device_id: str | Omit = omit,
         timeout_s: int | Omit = omit,
         version: Union[Literal["latest"], int] | Omit = omit,
         wait_s: int | Omit = omit,
@@ -9557,6 +9961,7 @@ class _AsyncComputeFunctionRuns:
         result = await self.api.compute.functions.runs.create(
             self._owner.id,
             input=input,
+            device_id=device_id,
             timeout_s=timeout_s,
             version=version,
             wait_s=wait_s,
@@ -9719,7 +10124,7 @@ class AsyncComputeFunction:
 
 
 AsyncRunInfo = Union[
-    RunRetrieveResponse,
+    ComputeRunRetrieveResponse,
     RunCreateResponse,
     __types_compute_functions_run_list_response.DataItem,
     __types_compute_run_list_response.DataItem,
@@ -9755,7 +10160,7 @@ class AsyncRun:
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> RunRetrieveResponse:
+    ) -> ComputeRunRetrieveResponse:
         result = await self.api.compute.runs.retrieve(
             self.id,
             wait_s=wait_s,
@@ -9769,10 +10174,11 @@ class AsyncRun:
         return result
 
     @property
-    def status(self) -> Union[Literal["running", "done", "failed"], None]:
+    def status(self) -> Union[Literal["running", "done", "failed", "cancelled"], None]:
         """Reads the last response without making a request."""
         return cast(
-            Union[Literal["running", "done", "failed"], None], record_field(self.info, self._info_root, "status")
+            Union[Literal["running", "done", "failed", "cancelled"], None],
+            record_field(self.info, self._info_root, "status"),
         )
 
     @property
@@ -9810,7 +10216,11 @@ class AsyncRun:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RunLogsResponse:
-        """Get a short-lived download link for the full log of a run"""
+        """Run completion and log readiness are independent.
+
+        Returns 404 logs_not_available
+        until logs are stored, including while logs are pending.
+        """
         result = await self.api.compute.runs.logs(
             self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
         )
@@ -9824,12 +10234,12 @@ class AsyncRun:
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
-    ) -> RunRetrieveResponse:
+    ) -> ComputeRunRetrieveResponse:
         """Wait for the declared success condition; failure raises with the last response."""
 
         poll_api = self.api.with_options(max_retries=0)
 
-        async def poll(remaining: float) -> RunRetrieveResponse:
+        async def poll(remaining: float) -> ComputeRunRetrieveResponse:
             result = await poll_api.compute.runs.retrieve(
                 self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=remaining
             )
@@ -9841,7 +10251,7 @@ class AsyncRun:
             poll,
             lambda status: status.data.status,
             ["done"],
-            ["failed"],
+            ["failed", "cancelled"],
             pending=["running"],
             timeout=timeout,
             poll_interval=poll_interval,
@@ -9857,12 +10267,12 @@ class AsyncRun:
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
-    ) -> RunRetrieveResponse:
+    ) -> ComputeRunRetrieveResponse:
         """Wait for the declared success condition; failure raises with the last response."""
 
         poll_api = self.api.with_options(max_retries=0)
 
-        async def poll(remaining: float) -> RunRetrieveResponse:
+        async def poll(remaining: float) -> ComputeRunRetrieveResponse:
             result = await poll_api.compute.runs.retrieve(
                 self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=remaining
             )
@@ -10918,13 +11328,7 @@ class _AsyncTaskApprovals:
         return result
 
 
-AsyncTaskInfo = Union[
-    TaskRetrieveResponse,
-    TaskGetStatusResponse,
-    TaskRunResponse,
-    __types_devices_task_list_response.Item,
-    __types_task_list_response.Item,
-]
+AsyncTaskInfo = Union[TaskRetrieveResponse, TaskGetStatusResponse, TaskRunResponse, __types_task_list_response.Item]
 
 
 class AsyncTask(Generic[_OutputT]):
@@ -10975,7 +11379,7 @@ class AsyncTask(Generic[_OutputT]):
     ) -> Union[
         Literal["prepared", "queued", "created", "running", "cancelling", "completed", "failed", "cancelled"], None
     ]:
-        """Not available on handles from `device.tasks.list()` until `refresh()`."""
+        """Reads the last response without making a request."""
         return cast(
             Union[
                 Literal["prepared", "queued", "created", "running", "cancelling", "completed", "failed", "cancelled"],
@@ -11304,10 +11708,12 @@ class AsyncTrigger:
         Invoke a custom trigger directly with an arbitrary JSON payload.
 
         Fan-out: a trigger may be referenced by multiple flows (workflows). Firing it
-        enqueues one execution per enabled, non-deleted flow attached to this trigger,
-        each receiving the same payload. The `enqueuedCount` in the response reports how
-        many were enqueued (0 if no flows are attached, or if all matching flows are
-        gated by a cooldown).
+        enqueues executions only for enabled, non-deleted, non-blocked flows attached to
+        this trigger, each receiving the same payload. Blocked routines are excluded
+        before device fan-out and create no skipped run; the optional `blockedFlowCount`
+        counts distinct routines excluded at admission, regardless of their device
+        count. The `enqueuedCount` in the response reports how many were enqueued (0 if
+        no flows are attached, or if all matching flows are gated by a cooldown).
 
         Payload validation:
 
@@ -11416,30 +11822,9 @@ class AsyncCatalogEntry:
         return cast(Union[str, None], record_field(self.info, self._info_root, "name"))
 
     @property
-    def service(
-        self,
-    ) -> Union[
-        Literal[
-            "tasks_api", "devices_api", "agents_api", "webhooks", "integrations_api", "triggers_api", "sandbox_api"
-        ],
-        None,
-    ]:
+    def service(self) -> Union[str, None]:
         """Reads the last response without making a request."""
-        return cast(
-            Union[
-                Literal[
-                    "tasks_api",
-                    "devices_api",
-                    "agents_api",
-                    "webhooks",
-                    "integrations_api",
-                    "triggers_api",
-                    "sandbox_api",
-                ],
-                None,
-            ],
-            record_field(self.info, self._info_root, "service"),
-        )
+        return cast(Union[str, None], record_field(self.info, self._info_root, "service"))
 
     async def __aenter__(self) -> AsyncCatalogEntry:
         return self
@@ -11454,7 +11839,7 @@ class AsyncCatalogEntry:
 
 
 AsyncWorkflowActionInfo = Union[
-    ActionCreateResponse, ActionRetrieveResponse, __types_workflows_action_list_response.Item
+    WorkflowsActionCreateResponse, ActionRetrieveResponse, __types_workflows_action_list_response.Item
 ]
 
 
@@ -11506,30 +11891,9 @@ class AsyncWorkflowAction:
         return cast(Union[str, None], record_field(self.info, self._info_root, "name"))
 
     @property
-    def service(
-        self,
-    ) -> Union[
-        Literal[
-            "tasks_api", "devices_api", "agents_api", "webhooks", "integrations_api", "triggers_api", "sandbox_api"
-        ],
-        None,
-    ]:
+    def service(self) -> Union[str, None]:
         """Reads the last response without making a request."""
-        return cast(
-            Union[
-                Literal[
-                    "tasks_api",
-                    "devices_api",
-                    "agents_api",
-                    "webhooks",
-                    "integrations_api",
-                    "triggers_api",
-                    "sandbox_api",
-                ],
-                None,
-            ],
-            record_field(self.info, self._info_root, "service"),
-        )
+        return cast(Union[str, None], record_field(self.info, self._info_root, "service"))
 
     async def update(
         self,
@@ -11579,7 +11943,7 @@ class AsyncWorkflowAction:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> ActionDeleteResponse:
+    ) -> WorkflowsActionDeleteResponse:
         """Delete an action by its ID. Returns 404 if no action matches."""
         result = await self.api.workflows.actions.delete(
             self.id,
@@ -11603,838 +11967,21 @@ class AsyncWorkflowAction:
         return None
 
 
-class _AsyncFlowActions:
-    def __init__(self, api: AsyncMobilerun, owner: AsyncFlow) -> None:
-        self.api = api
-        self._owner = owner
-
-    @override
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}()"
-
-    async def list(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> FlowsActionListResponse:
-        """
-        Return the ordered list of actions attached to a flow, including any nested
-        child actions. Returns 404 if the flow does not exist.
-        """
-        result = await self.api.workflows.flows.actions.list(
-            self._owner.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-        )
-        return result
-
-    async def add(
-        self,
-        *,
-        action_id: str,
-        position: int,
-        children: Iterable[action_add_params.Child] | Omit = omit,
-        continue_on_error: bool | Omit = omit,
-        key: str | Omit = omit,
-        name_override: str | Omit = omit,
-        overrides: Optional[action_add_params.Overrides] | Omit = omit,
-        parent_flow_action_id: Optional[str] | Omit = omit,
-        recording_enabled: bool | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> ActionAddResponse:
-        """
-        Append a single action to a flow at the given `position`, optionally nesting it
-        under a `parentFlowActionId` or supplying its own `children`. Supports a
-        `nameOverride`, param `overrides`, and `continueOnError`. Returns 404 if the
-        flow does not exist.
-
-        Supports an optional `Idempotency-Key` header (1-255 printable ASCII
-        characters). Replays with the same key and an identical body return the original
-        201; a changed body under the same key returns 422 `idempotency_key_reused`.
-
-        Args:
-          key: Stable identifier used by template resolution v2+ to address this step as
-              {{key.field}}. Omitted keys are derived from the step name whenever a flow is
-              created. For template resolution v3, replacing an existing flow's full action
-              tree requires every step to carry an explicit key — a missing key is rejected
-              there, not derived, so a name change can never silently move a step's key.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.actions.add(
-            self._owner.id,
-            action_id=action_id,
-            position=position,
-            children=children,
-            continue_on_error=continue_on_error,
-            key=key,
-            name_override=name_override,
-            overrides=overrides,
-            parent_flow_action_id=parent_flow_action_id,
-            recording_enabled=recording_enabled,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def remove(
-        self,
-        flow_action_id: str,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> ActionRemoveResponse:
-        """Remove a single action from a flow by its `flowActionId`.
-
-        Returns 404 if the
-        flow or flow action does not exist.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.actions.remove(
-            flow_action_id,
-            flow_id=self._owner.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def replace(
-        self,
-        *,
-        actions: Iterable[action_replace_params.Action],
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> ActionReplaceResponse:
-        """
-        Replace a flow's entire action list with the supplied set (at least one
-        required). Each action references an `actionId` and a unique `position`, and may
-        include nested `children`, a `nameOverride`, param `overrides`, and a
-        `continueOnError` flag. Returns 404 if the flow does not exist.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.actions.replace(
-            self._owner.id,
-            actions=actions,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-
-class _AsyncFlowState:
-    def __init__(self, api: AsyncMobilerun, owner: AsyncFlow) -> None:
-        self.api = api
-        self._owner = owner
-
-    @override
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}()"
-
-    async def list(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> StateListResponse:
-        """
-        List the keys a routine has saved with `state.save`, with the metadata of each
-        key's newest version.
-        """
-        result = await self.api.workflows.flows.state.list(
-            self._owner.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-        )
-        return result
-
-    async def delete(
-        self,
-        key: str,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> StateDeleteResponse:
-        """Delete every version of one state key.
-
-        The next `state.load` of the key reports
-        `found: false`. Deleting an unknown key succeeds.
-
-        Args:
-          key: State key: 1–128 characters of letters, digits, ".", "\\__" or "-".
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.state.delete(
-            key,
-            flow_id=self._owner.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def list_versions(
-        self,
-        key: str,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> StateListVersionsResponse:
-        """
-        Return the retained versions of one state key, newest first, including each
-        saved value. An unknown key returns an empty list.
-
-        Args:
-          key: State key: 1–128 characters of letters, digits, ".", "\\__" or "-".
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        result = await self.api.workflows.flows.state.list_versions(
-            key,
-            flow_id=self._owner.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return result
-
-
-AsyncFlowInfo = Union[
-    FlowCreateResponse, FlowRetrieveResponse, FlowCloneResponse, __types_workflows_flow_list_response.Item
-]
+AsyncFlowInfo = Union[object]
 
 
 class AsyncFlow:
     def __init__(
-        self,
-        api: AsyncMobilerun,
-        id: str,
-        info: Optional[AsyncFlowInfo] = None,
-        *,
-        owned: bool = False,
-        info_root: str = "data",
+        self, api: AsyncMobilerun, id: str, info: Optional[AsyncFlowInfo] = None, *, owned: bool = False
     ) -> None:
         self.api = api
         self.id = id
         self.info: Optional[AsyncFlowInfo] = info
-        self._info_root = info_root
         self._owned = owned
-        owner = self
-        self.scheduled_runs = AsyncScheduledRunManager(api, owner.id)
-        self.actions = _AsyncFlowActions(api, owner)
-        self.state = _AsyncFlowState(api, owner)
 
     @override
     def __repr__(self) -> str:
-        fields = f", name={self.name!r}" if self.info is not None else ""
-        return f"{self.__class__.__name__}(id={self.id!r}{fields})"
-
-    async def refresh(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> FlowRetrieveResponse:
-        result = await self.api.workflows.flows.retrieve(
-            self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-        )
-        self.info = result
-        self._info_root = "data"
-        return result
-
-    @property
-    def name(self) -> Union[str, None]:
-        """Reads the last response without making a request."""
-        return cast(Union[str, None], record_field(self.info, self._info_root, "name"))
-
-    async def update(
-        self,
-        *,
-        cooldown_scope: Literal["flow", "device"] | Omit = omit,
-        cooldown_seconds: Optional[int] | Omit = omit,
-        delivery: Optional[flow_update_params.Delivery] | Omit = omit,
-        description: str | Omit = omit,
-        device_ids: SequenceNotStr[str] | Omit = omit,
-        enabled: bool | Omit = omit,
-        health_monitoring_enabled: bool | Omit = omit,
-        lifecycle_status: Literal["enabled", "disabled"] | Omit = omit,
-        name: str | Omit = omit,
-        notify_on_failure: bool | Omit = omit,
-        notify_on_success: bool | Omit = omit,
-        notify_webhook_id: Optional[str] | Omit = omit,
-        owner_wake: Literal["final", "off"] | Omit = omit,
-        recording_enabled: bool | Omit = omit,
-        recording_policy: flow_update_params.RecordingPolicy | Omit = omit,
-        save_sandbox_logs: bool | Omit = omit,
-        self_healing_enabled: bool | Omit = omit,
-        self_healing_max_attempts: int | Omit = omit,
-        trigger_id: str | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowUpdateResponse:
-        """
-        Partially update a flow's settings — name, trigger binding, enabled state,
-        target devices, cooldown, or notifications; all fields are optional. The owner
-        can enable a routine directly with `enabled: true` or
-        `lifecycleStatus: "enabled"`, without verification; at least one step is
-        required. For the verified path used by agent deploys, use POST
-        /flows/{flowId}/verify then POST /flows/{flowId}/activate instead. Actions are
-        managed through the flow-actions endpoints, not here. Returns 404 if the flow
-        does not exist.
-
-        Args:
-          lifecycle_status: Set the visible agent lifecycle. Archive remains available only through DELETE.
-
-          owner_wake: Defaults to final.
-
-          recording_enabled: Deprecated compatibility field. true maps to recordingPolicy.mode="flow"; false
-              maps to "off".
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.update(
-            self.id,
-            cooldown_scope=cooldown_scope,
-            cooldown_seconds=cooldown_seconds,
-            delivery=delivery,
-            description=description,
-            device_ids=device_ids,
-            enabled=enabled,
-            health_monitoring_enabled=health_monitoring_enabled,
-            lifecycle_status=lifecycle_status,
-            name=name,
-            notify_on_failure=notify_on_failure,
-            notify_on_success=notify_on_success,
-            notify_webhook_id=notify_webhook_id,
-            owner_wake=owner_wake,
-            recording_enabled=recording_enabled,
-            recording_policy=recording_policy,
-            save_sandbox_logs=save_sandbox_logs,
-            self_healing_enabled=self_healing_enabled,
-            self_healing_max_attempts=self_healing_max_attempts,
-            trigger_id=trigger_id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def delete(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowDeleteResponse:
-        """Terminally archive a flow by its ID.
-
-        Archived flows cannot be restored and are
-        hidden from customer reads. Repeating the request is idempotent for the owner.
-        Files saved by its runs are deleted with it.
-        """
-        result = await self.api.workflows.flows.delete(
-            self.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def activate(
-        self,
-        *,
-        verification_execution_id: str,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowActivateResponse:
-        """
-        The verified activation path used by agent deploys: first run POST
-        /flows/{flowId}/verify, then activate the disabled flow only when the supplied
-        verification execution succeeded and the flow graph has not changed since
-        verification. Repeating activation is idempotent for an already-enabled flow.
-        Alternatively, the owner can enable a routine with at least one step directly
-        through PATCH /flows/{flowId} using `enabled: true` or
-        `lifecycleStatus: "enabled"`, without verification.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.activate(
-            self.id,
-            verification_execution_id=verification_execution_id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def delivery_options(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> FlowDeliveryOptionsResponse:
-        """
-        Return the recording/delivery readiness for a flow (recording mode, whether
-        delivery can include the recording, whether a files.upload action exists, the
-        first direct OneDrive/Google Drive upload step if any) plus, per destination,
-        whether the flow owner has an active connection. Returns 404 if the flow does
-        not exist.
-        """
-        result = await self.api.workflows.flows.delivery_options(
-            self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-        )
-        return result
-
-    async def dry_run(
-        self,
-        *,
-        payload: Dict[str, object] | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowDryRunResponse:
-        """
-        Simulate this flow firing without storing events, enqueuing jobs, or consuming
-        cooldown/rate-limit slots.
-
-        Works for every trigger activation type:
-
-        - `event`: validates the payload against the event catalog schema and evaluates
-          the trigger conditions.
-        - `custom`: validates the payload against the custom payload schema (conditions
-          do not apply).
-        - `schedule`: validates the stored trigger payload and its step references, and
-          reports the next fire time; request payload overrides are ignored.
-
-        The response reports `wouldFire` — whether the flow would actually run right now
-        — alongside the gates that decide it (enabled, device attached, blocked,
-        cooldown). `rateLimited` is informational and is not folded into `wouldFire`.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.dry_run(
-            self.id,
-            payload=payload,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def list_repairs(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> FlowListRepairsResponse:
-        """List self-healing repair episodes"""
-        result = await self.api.workflows.flows.list_repairs(
-            self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-        )
-        return result
-
-    async def replace_document(
-        self,
-        *,
-        document: object | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowReplaceDocumentResponse:
-        """Body: {document}.
-
-        Preserves enabled state. Omitted settings preserves all stored
-        settings; present settings replaces them, with absent fields defaulted. Agent
-        routines require a new version deployed through the agent. Omitted description,
-        devices and trigger options clear their values. Shared triggers return
-        trigger_shared and agent-managed routines return routine_agent_managed (409);
-        shared action definitions are never modified. To enable a disabled routine with
-        at least one step, the owner can PATCH /flows/{flowId} with enabled: true or
-        lifecycleStatus: "enabled", without verification. For the verified path used by
-        agent deploys, call POST /flows/{flowId}/verify then POST
-        /flows/{flowId}/activate; activation requires a successful verification of the
-        current graph.
-
-        Args:
-          document: Routine document; format at GET /flows/document-schema
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.replace_document(
-            self.id,
-            document=document,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def retrieve_document(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> FlowRetrieveDocumentResponse:
-        """
-        Returns the canonical routine document, including delivery, recording, health,
-        cooldown, owner wake and scheduled inputs. Unsupported stored behavior returns
-        document_unsupported with JSON Pointer paths.
-        """
-        result = await self.api.workflows.flows.retrieve_document(
-            self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-        )
-        return result
-
-    async def retrieve_repair(
-        self,
-        episode_id: str,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> FlowRetrieveRepairResponse:
-        """
-        Get a self-healing repair episode
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        result = await self.api.workflows.flows.retrieve_repair(
-            episode_id,
-            flow_id=self.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return result
-
-    async def run(
-        self,
-        *,
-        capture_screenshots: bool | Omit = omit,
-        payload: Dict[str, object] | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowRunResponse:
-        """
-        Immediately enqueue one live execution on every device bound to the flow,
-        regardless of whether its trigger is event-based, custom, or scheduled. A
-        routine without steps is refused with 409 `flow_has_no_steps`.
-
-        Supports an optional `Idempotency-Key` header (1-255 printable ASCII
-        characters). The run identity is derived from the key, so a retry never starts a
-        second run. Replays with the same key and an identical body return the original
-        status and the original `executionIds`; a changed body under the same key
-        returns 422 `idempotency_key_reused`.
-
-        Args:
-          capture_screenshots: Record and keep this run's scripts.run screenshots
-              (device.screenshot(save=True)) even without flow delivery. Used for a one-off
-              proof run.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.run(
-            self.id,
-            capture_screenshots=capture_screenshots,
-            payload=payload,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def unblock(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> FlowUnblockResponse:
-        """Clear a flow's blocked status after fixing the underlying issue.
-
-        Idempotent —
-        safe to call on already-healthy flows.
-        """
-        result = await self.api.workflows.flows.unblock(
-            self.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def clone(
-        self,
-        *,
-        device_ids: SequenceNotStr[str] | Omit = omit,
-        name: str | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> AsyncFlow:
-        """Create a copy of an existing flow, including its actions and settings.
-
-        The
-        optional body can override the new flow's `name` and target `deviceIds`. Returns
-        404 if the source flow does not exist.
-
-        Supports an optional `Idempotency-Key` header (1-255 printable ASCII
-        characters). Replays with the same key and an identical body return the original
-        201; a changed body under the same key returns 422 `idempotency_key_reused`.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.clone(
-            self.id,
-            device_ids=device_ids,
-            name=name,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return AsyncFlow(self.api, result.data.id, result, info_root="data")
-
-    async def verify(
-        self,
-        *,
-        invocation_id: str,
-        device_id: str | Omit = omit,
-        payload: Dict[str, object] | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> AsyncExecution:
-        """Performs a real verification run on a device.
-
-
-        Run a bound, deduplicated **verification** of this flow on exactly one device as
-        a real run.
-
-        Unlike a normal trigger firing, verification:
-
-        - runs a flow that is `enabled` OR `disabled` (an archived flow returns 404);
-        - refuses routines without steps with 409 `flow_has_no_steps`;
-        - targets one device (`deviceId`, or the single bound device);
-        - is idempotent per `invocationId`: a repeat returns the existing run
-          (`deduplicated: true`, HTTP 200) instead of enqueuing another (HTTP 202);
-        - never mutates flow health, `lastTriggeredAt`, or the repair loop.
-
-        Per-activation payload gate:
-
-        - `custom`: validates the payload against the custom payload schema (422 on
-          failure).
-        - `event`: validates the payload against the event catalog schema and evaluates
-          the trigger conditions; a failing gate returns 409 `conditions_not_met` with
-          the dry-run report.
-        - `schedule`: uses the stored trigger payload as event.payload; request payload
-          overrides are ignored.
-
-        Args:
-          invocation_id: Client-supplied idempotency key. A repeat request for the same (flow,
-              invocationId) returns the existing verification run (`deduplicated: true`,
-              HTTP 200) instead of enqueuing another.
-
-          device_id: Device to run the verification on. Must be one the flow is bound to. Optional
-              only when the flow is bound to exactly one device (that device is used);
-              otherwise required.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.workflows.flows.verify(
-            self.id,
-            invocation_id=invocation_id,
-            device_id=device_id,
-            payload=payload,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return AsyncExecution(self.api, result.data.execution_id, result, info_root="data")
+        return f"{self.__class__.__name__}(id={self.id!r})"
 
     async def __aenter__(self) -> AsyncFlow:
         return self
@@ -12448,207 +11995,21 @@ class AsyncFlow:
         return None
 
 
-AsyncScheduledRunInfo = Union[ScheduledRunCreateResponse, __types_workflows_flows_scheduled_run_list_response.Item]
-
-
-class AsyncScheduledRun:
-    def __init__(
-        self,
-        api: AsyncMobilerun,
-        flow_id: str,
-        id: str,
-        info: Optional[AsyncScheduledRunInfo] = None,
-        *,
-        owned: bool = False,
-        info_root: str = "data",
-    ) -> None:
-        self.api = api
-        self.id = id
-        self._flow_id = flow_id
-        self.info: Optional[AsyncScheduledRunInfo] = info
-        self._info_root = info_root
-        self._owned = owned
-
-    @override
-    def __repr__(self) -> str:
-        fields = f", status={self.status!r}, run_at={self.run_at!r}" if self.info is not None else ""
-        return f"{self.__class__.__name__}(id={self.id!r}{fields})"
-
-    @property
-    def flow_id(self) -> str:
-        return self._flow_id
-
-    @property
-    def status(self) -> Union[Literal["scheduled", "started", "skipped", "failed", "missed", "cancelled"], None]:
-        """Reads only the last create/list snapshot without making a request; fromId/from_id handles have no data."""
-        return cast(
-            Union[Literal["scheduled", "started", "skipped", "failed", "missed", "cancelled"], None],
-            record_field(self.info, self._info_root, "status"),
-        )
-
-    @property
-    def run_at(self) -> Union[datetime, None]:
-        """Reads only the last create/list snapshot without making a request; fromId/from_id handles have no data."""
-        return cast(Union[datetime, None], record_field(self.info, self._info_root, "runAt"))
-
-    async def cancel(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> ScheduledRunCancelResponse:
-        """Cancel a planned flow run"""
-        result = await self.api.workflows.flows.scheduled_runs.cancel(
-            self.id,
-            flow_id=self.flow_id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def __aenter__(self) -> AsyncScheduledRun:
-        return self
-
-    async def __aexit__(
-        self,
-        exc_type: Optional[builtins.type[BaseException]],
-        exc: Optional[BaseException],
-        traceback: Optional[TracebackType],
-    ) -> None:
-        return None
-
-
-class _AsyncExecutionScreenshots:
-    def __init__(self, api: AsyncMobilerun, owner: AsyncExecution) -> None:
-        self.api = api
-        self._owner = owner
-
-    @override
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}()"
-
-    async def retrieve(
-        self,
-        screenshot_id: str,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Redirects (302) to a freshly signed, time-limited image URL for a screenshot
-        captured during this execution. Owner-gated: 404 if the execution or the
-        screenshot does not belong to the caller.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        await self.api.workflows.executions.screenshots.retrieve(
-            screenshot_id,
-            execution_id=self._owner.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return None
-
-
-AsyncExecutionInfo = Union[
-    ExecutionRetrieveResponse, FlowVerifyResponse, __types_workflows_execution_list_response.Item
-]
+AsyncExecutionInfo = Union[object]
 
 
 class AsyncExecution:
     def __init__(
-        self,
-        api: AsyncMobilerun,
-        id: str,
-        info: Optional[AsyncExecutionInfo] = None,
-        *,
-        owned: bool = False,
-        info_root: str = "data",
+        self, api: AsyncMobilerun, id: str, info: Optional[AsyncExecutionInfo] = None, *, owned: bool = False
     ) -> None:
         self.api = api
         self.id = id
         self.info: Optional[AsyncExecutionInfo] = info
-        self._info_root = info_root
         self._owned = owned
-        owner = self
-        self.screenshots = _AsyncExecutionScreenshots(api, owner)
 
     @override
     def __repr__(self) -> str:
-        fields = f", status={self.status!r}" if self.info is not None else ""
-        return f"{self.__class__.__name__}(id={self.id!r}{fields})"
-
-    async def refresh(
-        self,
-        *,
-        include: Literal["input"] | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ExecutionRetrieveResponse:
-        result = await self.api.workflows.executions.retrieve(
-            self.id,
-            include=include,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        self.info = result
-        self._info_root = "data"
-        return result
-
-    @property
-    def status(
-        self,
-    ) -> Union[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"], None]:
-        """Reads the last response without making a request."""
-        return cast(
-            Union[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"], None],
-            record_field(self.info, self._info_root, "status"),
-        )
-
-    async def abort(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> ExecutionAbortResponse:
-        """Stops the execution between steps and marks it cancelled.
-
-        Idempotent-ish:
-        already-terminal executions return 409.
-        """
-        result = await self.api.workflows.executions.abort(
-            self.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
+        return f"{self.__class__.__name__}(id={self.id!r})"
 
     async def __aenter__(self) -> AsyncExecution:
         return self
@@ -13484,55 +12845,156 @@ class AsyncRoutineFile:
         return None
 
 
-AsyncAgentFileInfo = Union[FileConfirmResponse, __types_file_list_response.File, __types_agents_file_list_response.File]
-
-
-class AsyncAgentFile:
-    def __init__(
-        self,
-        api: AsyncMobilerun,
-        id: str,
-        info: Optional[AsyncAgentFileInfo] = None,
-        *,
-        owned: bool = False,
-        info_root: str = "",
-    ) -> None:
+class _AsyncRoutineRuns:
+    def __init__(self, api: AsyncMobilerun, owner: AsyncRoutine) -> None:
         self.api = api
-        self.id = id
-        self.info: Optional[AsyncAgentFileInfo] = info
-        self._info_root = info_root
-        self._owned = owned
+        self._owner = owner
 
     @override
     def __repr__(self) -> str:
-        fields = f", filename={self.filename!r}, display_name={self.display_name!r}" if self.info is not None else ""
-        return f"{self.__class__.__name__}(id={self.id!r}{fields})"
+        return f"{self.__class__.__name__}()"
 
-    @property
-    def filename(self) -> Union[str, None]:
-        """Reads only the last create/list snapshot without making a request; fromId/from_id handles have no data."""
-        return cast(Union[str, None], record_field(self.info, self._info_root, "filename"))
-
-    @property
-    def display_name(self) -> Union[str, None]:
-        """Reads only the last create/list snapshot without making a request; fromId/from_id handles have no data."""
-        return cast(Union[str, None], record_field(self.info, self._info_root, "displayName"))
-
-    async def update(
+    async def metrics(
         self,
         *,
-        display_name: Optional[str] | Omit = omit,
-        enabled: bool | Omit = omit,
+        from_: Union[str, datetime, None] | Omit = omit,
+        to: Union[str, datetime, None] | Omit = omit,
+        trigger_id: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> RunMetricsResponse:
+        """
+        Return aggregate execution metrics — total count, counts by status, average
+        duration, and the last execution time. Can be scoped by `flowId` (one or more
+        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.routines.runs.metrics(
+            flow_id=self._owner.id,
+            from_=from_,
+            to=to,
+            trigger_id=trigger_id,
+            extra_headers=extra_headers,
+            extra_query=bound_extra(extra_query, {"flowId": self._owner.id}, headers=False),
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+
+class _AsyncRoutineScheduledRuns:
+    def __init__(self, api: AsyncMobilerun, owner: AsyncRoutine) -> None:
+        self.api = api
+        self._owner = owner
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    async def create(
+        self,
+        *,
+        run_at: Union[str, datetime],
+        payload: Dict[str, object] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> FileUpdateResponse:
-        """Partial update of `displayName` and/or `enabled`.
+    ) -> ScheduledRunCreateResponse:
+        """
+        Plan Run now for a future time, using the same devices, payload rules and
+        admission at fire time. A flow can have at most 100 scheduled runs. Supports an
+        optional Idempotency-Key; a replay returns the current scheduled run with the
+        original 201 status.
 
-        Only files with `zone=skills`
-        are mutable; other zones return 422 `unsupported_zone`.
+        Args:
+          run_at: RFC 3339 time with an offset; between one minute and 365 days from now.
+
+          payload: For schedule flows, payload fields override stored inputs for this run only.
+              Other stored fields are kept.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.scheduled_runs.create(
+            self._owner.id,
+            run_at=run_at,
+            payload=payload,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def list(
+        self,
+        *,
+        page: int | Omit = omit,
+        page_size: int | Omit = omit,
+        status: Literal["scheduled", "all"] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ScheduledRunListResponse:
+        """Lists upcoming runs by default, including claimed runs awaiting dispatch.
+
+        Set
+        status=all to include terminal rows. Ordered by runAt ascending.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.routines.scheduled_runs.list(
+            self._owner.id,
+            page=page,
+            page_size=page_size,
+            status=status,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+    async def cancel(
+        self,
+        scheduled_run_id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ScheduledRunCancelResponse:
+        """
+        Cancel a planned routine run
 
         Args:
           extra_headers: Send extra headers
@@ -13545,10 +13007,665 @@ class AsyncAgentFile:
 
           idempotency_key: Specify a custom idempotency key for this request
         """
-        result = await self.api.files.update(
+        result = await self.api.routines.scheduled_runs.cancel(
+            scheduled_run_id,
+            flow_id=self._owner.id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+
+class _AsyncRoutineState:
+    def __init__(self, api: AsyncMobilerun, owner: AsyncRoutine) -> None:
+        self.api = api
+        self._owner = owner
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    async def list(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> StateListResponse:
+        """
+        List the keys a routine has saved with `state.save`, with the metadata of each
+        key's newest version.
+        """
+        result = await self.api.routines.state.list(
+            self._owner.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
+    async def delete(
+        self,
+        key: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> StateDeleteResponse:
+        """Delete every version of one state key.
+
+        The next `state.load` of the key reports
+        `found: false`. Deleting an unknown key succeeds.
+
+        Args:
+          key: State key: 1–128 characters of letters, digits, ".", "\\__" or "-".
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.state.delete(
+            key,
+            flow_id=self._owner.id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def list_versions(
+        self,
+        key: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> StateListVersionsResponse:
+        """
+        Return the retained versions of one state key, newest first, including each
+        saved value. An unknown key returns an empty list.
+
+        Args:
+          key: State key: 1–128 characters of letters, digits, ".", "\\__" or "-".
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.routines.state.list_versions(
+            key,
+            flow_id=self._owner.id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+
+class _AsyncRoutineActions:
+    def __init__(self, api: AsyncMobilerun, owner: AsyncRoutine) -> None:
+        self.api = api
+        self._owner = owner
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    async def create(
+        self,
+        *,
+        action_id: str,
+        position: int,
+        children: Iterable[action_create_params.Child] | Omit = omit,
+        continue_on_error: bool | Omit = omit,
+        key: str | Omit = omit,
+        name_override: str | Omit = omit,
+        overrides: Optional[action_create_params.Overrides] | Omit = omit,
+        parent_flow_action_id: Optional[str] | Omit = omit,
+        recording_enabled: bool | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> RoutinesActionCreateResponse:
+        """
+        Append a single action to a flow at the given `position`, optionally nesting it
+        under a `parentFlowActionId` or supplying its own `children`. Supports a
+        `nameOverride`, param `overrides`, and `continueOnError`. Returns 404 if the
+        flow does not exist.
+
+        Supports an optional `Idempotency-Key` header (1-255 printable ASCII
+        characters). Replays with the same key and an identical body return the original
+        201; a changed body under the same key returns 422 `idempotency_key_reused`.
+
+        Args:
+          key: Stable identifier used by template resolution v2+ to address this step as
+              {{key.field}}. Omitted keys are derived from the step name whenever a flow is
+              created. For template resolution v3, replacing an existing flow's full action
+              tree requires every step to carry an explicit key — a missing key is rejected
+              there, not derived, so a name change can never silently move a step's key.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.actions.create(
+            self._owner.id,
+            action_id=action_id,
+            position=position,
+            children=children,
+            continue_on_error=continue_on_error,
+            key=key,
+            name_override=name_override,
+            overrides=overrides,
+            parent_flow_action_id=parent_flow_action_id,
+            recording_enabled=recording_enabled,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def list(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> RoutinesActionListResponse:
+        """
+        Return the ordered list of actions attached to a flow, including any nested
+        child actions. Returns 404 if the flow does not exist.
+        """
+        result = await self.api.routines.actions.list(
+            self._owner.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
+    async def delete(
+        self,
+        flow_action_id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> RoutinesActionDeleteResponse:
+        """Remove a single action from a flow by its `flowActionId`.
+
+        Returns 404 if the
+        flow or flow action does not exist.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.actions.delete(
+            flow_action_id,
+            flow_id=self._owner.id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def replace(
+        self,
+        *,
+        actions: Iterable[action_replace_params.Action],
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ActionReplaceResponse:
+        """
+        Replace a flow's entire action list with the supplied set (at least one
+        required). Each action references an `actionId` and a unique `position`, and may
+        include nested `children`, a `nameOverride`, param `overrides`, and a
+        `continueOnError` flag. Returns 404 if the flow does not exist.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.actions.replace(
+            self._owner.id,
+            actions=actions,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+
+class _AsyncRoutineDelivery:
+    def __init__(self, api: AsyncMobilerun, owner: AsyncRoutine) -> None:
+        self.api = api
+        self._owner = owner
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    async def retrieve(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DeliveryRetrieveResponse:
+        """
+        Return the routine's global run rule: where a run delivers its artifacts, which
+        kinds (output, screenshot, recording, log), their formats, storage and
+        retention. `data` is null when the routine delivers nothing. The allowed values
+        are listed by GET /flows/{flowId}/delivery-options. Returns 404 if the flow does
+        not exist.
+        """
+        result = await self.api.routines.delivery.retrieve(
+            self._owner.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
+    async def update(
+        self,
+        *,
+        destination: Optional[Literal["mobilerun", "one_drive", "google_drive"]] | Omit = omit,
+        folder: Optional[str] | Omit = omit,
+        formats: List[Literal["files", "zip"]] | Omit = omit,
+        include: List[Literal["output", "screenshot", "recording", "log"]] | Omit = omit,
+        recording_filename: Optional[str] | Omit = omit,
+        retention: delivery_update_params.Retention | Omit = omit,
+        storage: Literal["copy", "link"] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> DeliveryUpdateResponse:
+        """
+        Partially update the routine's global run rule; omitted fields keep their value
+        and arrays are replaced as a whole. `destination` is required while delivery is
+        off, and `destination: null` switches delivery off, including the run log.
+        Values the destination does not accept (see GET
+        /flows/{flowId}/delivery-options) are refused with `delivery_invalid`, like the
+        `delivery` field of PATCH /flows/{flowId}, which maps onto the same rule.
+        Returns 404 if the flow does not exist.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.delivery.update(
+            self._owner.id,
+            destination=destination,
+            folder=folder,
+            formats=formats,
+            include=include,
+            recording_filename=recording_filename,
+            retention=retention,
+            storage=storage,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def options(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DeliveryOptionsResponse:
+        """
+        Return the recording/delivery readiness for a flow (recording mode, whether
+        delivery can include the recording, whether a files.upload action exists, the
+        first direct OneDrive/Google Drive upload step if any) plus, per destination,
+        whether the flow owner has an active connection. Returns 404 if the flow does
+        not exist.
+        """
+        result = await self.api.routines.delivery.options(
+            self._owner.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
+
+class _AsyncRoutineRepairs:
+    def __init__(self, api: AsyncMobilerun, owner: AsyncRoutine) -> None:
+        self.api = api
+        self._owner = owner
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    async def retrieve(
+        self,
+        episode_id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> RepairRetrieveResponse:
+        """
+        Get a self-healing repair episode
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.routines.repairs.retrieve(
+            episode_id,
+            flow_id=self._owner.id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+    async def list(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> RepairListResponse:
+        """List self-healing repair episodes"""
+        result = await self.api.routines.repairs.list(
+            self._owner.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
+
+class _AsyncRoutineDocument:
+    def __init__(self, api: AsyncMobilerun, owner: AsyncRoutine) -> None:
+        self.api = api
+        self._owner = owner
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    async def retrieve(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DocumentRetrieveResponse:
+        """
+        Returns the canonical routine document, including delivery, recording, health,
+        cooldown, owner wake and scheduled inputs. Unsupported stored behavior returns
+        document_unsupported with JSON Pointer paths.
+        """
+        result = await self.api.routines.document.retrieve(
+            self._owner.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
+    async def replace(
+        self,
+        *,
+        document: object | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> DocumentReplaceResponse:
+        """Body: {document}.
+
+        Preserves enabled state. Omitted settings preserves all stored
+        settings; present settings replaces them, with absent fields defaulted. Agent
+        routines require a new version deployed through the agent. Omitted description,
+        devices and trigger options clear their values. Shared triggers return
+        trigger_shared and agent-managed routines return routine_agent_managed (409);
+        shared action definitions are never modified. To enable a disabled routine with
+        at least one step, the owner can PATCH /flows/{flowId} with enabled: true or
+        lifecycleStatus: "enabled", without verification. For the verified path used by
+        agent deploys, call POST /flows/{flowId}/verify then POST
+        /flows/{flowId}/activate; activation requires a successful verification of the
+        current graph.
+
+        Args:
+          document: Routine document; format at GET /flows/document-schema
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.document.replace(
+            self._owner.id,
+            document=document,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+
+AsyncRoutineInfo = Union[
+    TypesRoutineCreateResponse, RoutineRetrieveResponse, TypesRoutineCloneResponse, __types_routine_list_response.Item
+]
+
+
+class AsyncRoutine:
+    def __init__(
+        self,
+        api: AsyncMobilerun,
+        id: str,
+        info: Optional[AsyncRoutineInfo] = None,
+        *,
+        owned: bool = False,
+        info_root: str = "data",
+    ) -> None:
+        self.api = api
+        self.id = id
+        self.info: Optional[AsyncRoutineInfo] = info
+        self._info_root = info_root
+        self._owned = owned
+        owner = self
+        self.runs = _AsyncRoutineRuns(api, owner)
+        self.batches = AsyncRoutineBatchManager(api, owner.id)
+        self.scheduled_runs = _AsyncRoutineScheduledRuns(api, owner)
+        self.state = _AsyncRoutineState(api, owner)
+        self.actions = _AsyncRoutineActions(api, owner)
+        self.delivery = _AsyncRoutineDelivery(api, owner)
+        self.repairs = _AsyncRoutineRepairs(api, owner)
+        self.document = _AsyncRoutineDocument(api, owner)
+
+    @override
+    def __repr__(self) -> str:
+        fields = f", name={self.name!r}" if self.info is not None else ""
+        return f"{self.__class__.__name__}(id={self.id!r}{fields})"
+
+    async def refresh(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> RoutineRetrieveResponse:
+        result = await self.api.routines.retrieve(
+            self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        self.info = result
+        self._info_root = "data"
+        return result
+
+    @property
+    def name(self) -> Union[str, None]:
+        """Reads the last response without making a request."""
+        return cast(Union[str, None], record_field(self.info, self._info_root, "name"))
+
+    async def update(
+        self,
+        *,
+        actions: Iterable[routine_update_params.Action] | Omit = omit,
+        cooldown_scope: Literal["flow", "device"] | Omit = omit,
+        cooldown_seconds: Optional[int] | Omit = omit,
+        delivery: Optional[routine_update_params.Delivery] | Omit = omit,
+        description: str | Omit = omit,
+        device_ids: SequenceNotStr[str] | Omit = omit,
+        enabled: bool | Omit = omit,
+        health_monitoring_enabled: bool | Omit = omit,
+        lifecycle_status: Literal["enabled", "disabled"] | Omit = omit,
+        name: str | Omit = omit,
+        notify_on_failure: bool | Omit = omit,
+        notify_on_success: bool | Omit = omit,
+        notify_webhook_id: Optional[str] | Omit = omit,
+        owner_wake: Literal["final", "off"] | Omit = omit,
+        recording_enabled: bool | Omit = omit,
+        recording_policy: routine_update_params.RecordingPolicy | Omit = omit,
+        save_sandbox_logs: bool | Omit = omit,
+        self_healing_enabled: bool | Omit = omit,
+        self_healing_max_attempts: int | Omit = omit,
+        trigger: routine_update_params.Trigger | Omit = omit,
+        trigger_id: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> RoutineUpdateResponse:
+        """
+        Partially update a flow's settings — name, trigger binding, enabled state,
+        target devices, cooldown, or notifications; all fields are optional. `trigger`
+        (same rules as PATCH /triggers/{triggerId}) and `actions` (same rules as PUT
+        /flows/{flowId}/actions) save the whole routine in one request: everything is
+        applied in one transaction, so a rejected part leaves the flow, trigger and
+        steps unchanged. A trigger shared with another routine is copied for this
+        routine before it is edited; the response `triggerId` is then the new trigger.
+        `trigger` and `triggerId` are mutually exclusive. The owner can enable a routine
+        directly with `enabled: true` or `lifecycleStatus: "enabled"`, without
+        verification; at least one step is required. For the verified path used by agent
+        deploys, use POST /flows/{flowId}/verify then POST /flows/{flowId}/activate
+        instead. Returns 404 if the flow does not exist.
+
+        Args:
+          actions: Replaces the whole step list in the same transaction (same rules as PUT
+              /flows/{flowId}/actions). Omit to leave the steps untouched.
+
+          lifecycle_status: Set the visible agent lifecycle. Archive remains available only through DELETE.
+
+          owner_wake: Defaults to final.
+
+          recording_enabled: Deprecated compatibility field. true maps to recordingPolicy.mode="flow"; false
+              maps to "off".
+
+          trigger: Trigger edits applied in the same transaction as the flow fields and `actions`.
+              Same rules as PATCH /triggers/{triggerId}. A trigger shared with another routine
+              is copied for this routine first. Mutually exclusive with `triggerId`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.update(
             self.id,
-            display_name=display_name,
+            actions=actions,
+            cooldown_scope=cooldown_scope,
+            cooldown_seconds=cooldown_seconds,
+            delivery=delivery,
+            description=description,
+            device_ids=device_ids,
             enabled=enabled,
+            health_monitoring_enabled=health_monitoring_enabled,
+            lifecycle_status=lifecycle_status,
+            name=name,
+            notify_on_failure=notify_on_failure,
+            notify_on_success=notify_on_success,
+            notify_webhook_id=notify_webhook_id,
+            owner_wake=owner_wake,
+            recording_enabled=recording_enabled,
+            recording_policy=recording_policy,
+            save_sandbox_logs=save_sandbox_logs,
+            self_healing_enabled=self_healing_enabled,
+            self_healing_max_attempts=self_healing_max_attempts,
+            trigger=trigger,
+            trigger_id=trigger_id,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
@@ -13565,9 +13682,16 @@ class AsyncAgentFile:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> FileDeleteResponse:
-        """Hard-delete a file."""
-        result = await self.api.files.delete(
+    ) -> RoutineDeleteResponse:
+        """Archives the routine.
+
+        Terminally archive a flow by its ID.
+
+        Archived flows cannot be restored and are
+        hidden from customer reads. Repeating the request is idempotent for the owner.
+        Files saved by its runs are deleted with it.
+        """
+        result = await self.api.routines.delete(
             self.id,
             extra_headers=extra_headers,
             extra_query=extra_query,
@@ -13577,7 +13701,158 @@ class AsyncAgentFile:
         )
         return result
 
-    async def cancel_pending(
+    async def activate(
+        self,
+        *,
+        verification_execution_id: str,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> RoutineActivateResponse:
+        """
+        The verified activation path used by agent deploys: first run POST
+        /flows/{flowId}/verify, then activate the disabled flow only when the supplied
+        verification execution succeeded and the flow graph has not changed since
+        verification. A fresh successful verification also clears an existing block
+        atomically with activation after all bound devices pass the same existence check
+        as unblock. An unavailable device returns 400 still_broken and preserves the
+        block. A block or graph edit after verification began makes it stale. Repeating
+        activation is idempotent for an already-enabled healthy flow. Alternatively, the
+        owner can enable a routine with at least one step directly through PATCH
+        /flows/{flowId} using `enabled: true` or `lifecycleStatus: "enabled"`, without
+        verification.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.activate(
+            self.id,
+            verification_execution_id=verification_execution_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def dry_run(
+        self,
+        *,
+        payload: Dict[str, object] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> RoutineDryRunResponse:
+        """
+        Simulate this flow firing without storing events, enqueuing jobs, or consuming
+        cooldown/rate-limit slots.
+
+        Checks referenced Serverless Functions for owner access and version usability. A
+        missing or not-ready function makes validation invalid and the manual test not
+        ready. A transient function-check dependency failure returns 503
+        service_unavailable.
+
+        Works for every trigger activation type:
+
+        - `event`: validates the payload against the event catalog schema and evaluates
+          the trigger conditions.
+        - `custom`: validates the payload against the custom payload schema (conditions
+          do not apply).
+        - `schedule`: overlays request payload fields onto stored trigger inputs,
+          validates the result and its step references, and reports the next fire time.
+
+        The response reports `wouldFire` — whether the flow would actually run right now
+        — alongside the gates that decide it (enabled, device attached, blocked,
+        cooldown). `rateLimited` is informational and is not folded into `wouldFire`.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.dry_run(
+            self.id,
+            payload=payload,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def run(
+        self,
+        *,
+        capture_screenshots: bool | Omit = omit,
+        payload: Dict[str, object] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> RoutineRunResponse:
+        """
+        Immediately enqueue one live execution on every device bound to the flow,
+        regardless of whether its trigger is event-based, custom, or scheduled. A
+        routine without steps is refused with 409 `flow_has_no_steps`.
+
+        Supports an optional `Idempotency-Key` header (1-255 printable ASCII
+        characters). The run identity is derived from the key, so a retry never starts a
+        second run. Replays with the same key and an identical body return the original
+        status and the original `executionIds`; a changed body under the same key
+        returns 422 `idempotency_key_reused`.
+
+        Args:
+          capture_screenshots: Record and keep this run's scripts.run screenshots
+              (device.screenshot(save=True)) even without flow delivery. Used for a one-off
+              proof run.
+
+          payload: For schedule flows, payload fields override stored inputs for this run only.
+              Other stored fields are kept.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.run(
+            self.id,
+            capture_screenshots=capture_screenshots,
+            payload=payload,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def unblock(
         self,
         *,
         extra_headers: Headers | None = None,
@@ -13585,14 +13860,14 @@ class AsyncAgentFile:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> FileCancelPendingResponse:
+    ) -> RoutineUnblockResponse:
+        """Clear a flow's blocked status after fixing the underlying issue.
+
+        Idempotent: a
+        non-blocked flow is returned unchanged, preserving failure evidence and
+        timestamps without function or device preflight.
         """
-        Soft-cancels an in-flight upload before confirm, transitioning it to expired and
-        deleting the underlying object. Only acts on `pending` uploads — refuses to
-        touch `ready` files, so confirmed files are never removed. Idempotent:
-        `{ cancelled: false }` if the file exists but is no longer pending.
-        """
-        result = await self.api.files.cancel_pending(
+        result = await self.api.routines.unblock(
             self.id,
             extra_headers=extra_headers,
             extra_query=extra_query,
@@ -13602,7 +13877,225 @@ class AsyncAgentFile:
         )
         return result
 
-    async def confirm(
+    async def clone(
+        self,
+        *,
+        device_ids: SequenceNotStr[str] | Omit = omit,
+        name: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> AsyncRoutine:
+        """Create a copy of an existing flow, including its actions and settings.
+
+        The copy
+        gets its own copy of the trigger (same activation, schedule, timezone, event
+        type, conditions, payload schema and payload) with a new trigger id, so editing
+        one flow's trigger never changes the other. The optional body can override the
+        new flow's `name` and target `deviceIds`. Returns 404 if the source flow does
+        not exist.
+
+        Supports an optional `Idempotency-Key` header (1-255 printable ASCII
+        characters). Replays with the same key and an identical body return the original
+        201; a changed body under the same key returns 422 `idempotency_key_reused`.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.clone(
+            self.id,
+            device_ids=device_ids,
+            name=name,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return AsyncRoutine(self.api, result.data.id, result, info_root="data")
+
+    async def verify(
+        self,
+        *,
+        invocation_id: str,
+        device_id: str | Omit = omit,
+        payload: Dict[str, object] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> AsyncRoutineRun:
+        """Performs a real verification run on a device.
+
+
+        Run a bound, deduplicated **verification** of this flow on exactly one device as
+        a real run.
+
+        Unlike a normal trigger firing, verification:
+
+        - runs a flow that is `enabled` OR `disabled` (an archived flow returns 404);
+        - refuses routines without steps with 409 `flow_has_no_steps`;
+        - targets one device (`deviceId`, or the single bound device);
+        - is idempotent per `invocationId`: a repeat returns the existing run
+          (`deduplicated: true`, HTTP 200) instead of enqueuing another (HTTP 202);
+        - never mutates flow health, `lastTriggeredAt`, or the repair loop.
+
+        Per-activation payload gate:
+
+        - `custom`: validates the payload against the custom payload schema (422 on
+          failure).
+        - `event`: validates the payload against the event catalog schema and evaluates
+          the trigger conditions; a failing gate returns 409 `conditions_not_met` with
+          the dry-run report.
+        - `schedule`: overlays request payload fields onto stored trigger inputs as
+          event.payload for this run only.
+
+        Args:
+          invocation_id: Client-supplied idempotency key. A repeat request for the same (flow,
+              invocationId) returns the existing verification run (`deduplicated: true`,
+              HTTP 200) instead of enqueuing another.
+
+          device_id: Device to run the verification on. Must be one the flow is bound to. Optional
+              only when the flow is bound to exactly one device (that device is used);
+              otherwise required.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.verify(
+            self.id,
+            invocation_id=invocation_id,
+            device_id=device_id,
+            payload=payload,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return AsyncRoutineRun(self.api, result.data.execution_id, result, info_root="data")
+
+    async def __aenter__(self) -> AsyncRoutine:
+        return self
+
+    async def __aexit__(
+        self,
+        exc_type: Optional[builtins.type[BaseException]],
+        exc: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
+        return None
+
+
+AsyncRoutineRunInfo = Union[
+    RoutinesRunRetrieveResponse, RoutineVerifyResponse, RunAbortResponse, __types_routines_run_list_response.Item
+]
+
+
+class AsyncRoutineRun:
+    def __init__(
+        self,
+        api: AsyncMobilerun,
+        id: str,
+        info: Optional[AsyncRoutineRunInfo] = None,
+        *,
+        owned: bool = False,
+        info_root: str = "data",
+    ) -> None:
+        self.api = api
+        self.id = id
+        self.info: Optional[AsyncRoutineRunInfo] = info
+        self._info_root = info_root
+        self._owned = owned
+
+    @override
+    def __repr__(self) -> str:
+        fields = f", status={self.status!r}" if self.info is not None else ""
+        return f"{self.__class__.__name__}(id={self.id!r}{fields})"
+
+    async def refresh(
+        self,
+        *,
+        include: Literal["input"] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> RoutinesRunRetrieveResponse:
+        result = await self.api.routines.runs.retrieve(
+            self.id,
+            include=include,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        self.info = result
+        self._info_root = "data"
+        return result
+
+    @property
+    def status(
+        self,
+    ) -> Union[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"], None]:
+        """Reads the last response without making a request."""
+        return cast(
+            Union[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"], None],
+            record_field(self.info, self._info_root, "status"),
+        )
+
+    async def screenshot(
+        self,
+        screenshot_id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Redirects (302) to a freshly signed, time-limited image URL for a screenshot
+        captured during this execution. Owner-gated: 404 if the execution or the
+        screenshot does not belong to the caller.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        await self.api.routines.runs.screenshot(
+            screenshot_id,
+            execution_id=self.id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return None
+
+    async def abort(
         self,
         *,
         extra_headers: Headers | None = None,
@@ -13610,13 +14103,123 @@ class AsyncAgentFile:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> FileConfirmResponse:
+    ) -> AsyncRoutineRun:
+        """Stops the execution between steps and marks it cancelled.
+
+        Idempotent-ish:
+        already-terminal executions return 409.
         """
-        Confirm a file upload after validating the stored object with a server-side HEAD
-        request.
-        """
-        result = await self.api.files.confirm(
+        result = await self.api.routines.runs.abort(
             self.id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return AsyncRoutineRun(self.api, result.data.id, result, info_root="data")
+
+    async def __aenter__(self) -> AsyncRoutineRun:
+        return self
+
+    async def __aexit__(
+        self,
+        exc_type: Optional[builtins.type[BaseException]],
+        exc: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
+        return None
+
+
+AsyncRoutineBatchInfo = Union[BatchCreateResponse, BatchRetrieveResponse, __types_routines_batch.Batch]
+
+
+class AsyncRoutineBatch:
+    def __init__(
+        self,
+        api: AsyncMobilerun,
+        flow_id: str,
+        id: str,
+        info: Optional[AsyncRoutineBatchInfo] = None,
+        *,
+        owned: bool = False,
+        info_root: str = "data",
+    ) -> None:
+        self.api = api
+        self.id = id
+        self._flow_id = flow_id
+        self.info: Optional[AsyncRoutineBatchInfo] = info
+        self._info_root = info_root
+        self._owned = owned
+
+    @override
+    def __repr__(self) -> str:
+        fields = f", status={self.status!r}" if self.info is not None else ""
+        return f"{self.__class__.__name__}(id={self.id!r}{fields})"
+
+    @property
+    def flow_id(self) -> str:
+        return self._flow_id
+
+    async def refresh(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BatchRetrieveResponse:
+        result = await self.api.routines.batches.retrieve(
+            self.id,
+            flow_id=self.flow_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        self.info = result
+        self._info_root = "data"
+        return result
+
+    @property
+    def status(self) -> Union[Literal["pending", "running", "suspended", "succeeded", "failed", "cancelled"], None]:
+        """Reads the last response without making a request."""
+        return cast(
+            Union[Literal["pending", "running", "suspended", "succeeded", "failed", "cancelled"], None],
+            record_field(self.info, self._info_root, "status"),
+        )
+
+    async def update(
+        self,
+        *,
+        suspend: bool,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> BatchUpdateResponse:
+        """
+        Suspending stops new items and cancels the running attempts without using a
+        retry; resuming continues and restarts the deadline clock.
+
+        Args:
+          suspend: true suspends the batch, false resumes it.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = await self.api.routines.batches.update(
+            self.id,
+            flow_id=self.flow_id,
+            suspend=suspend,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
@@ -13625,7 +14228,226 @@ class AsyncAgentFile:
         )
         return result
 
-    async def download(
+    async def cancel(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> BatchCancelResponse:
+        """Cancels the pending items and the running attempts.
+
+        Cancelling an already
+        cancelled batch returns it unchanged.
+        """
+        result = await self.api.routines.batches.cancel(
+            self.id,
+            flow_id=self.flow_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    async def results(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncJSONLDecoder[BatchItemWithResult]:
+        """
+        Streams one JSON object per item in index order, including unfinished items with
+        `result: null`. Only the current attempt is included. Step bodies above 256 KiB
+        use a response-cap marker; results above 1 MiB replace every step body with that
+        marker and set `result.truncated: true`. If file metadata is unavailable after
+        the response has started, the stream ends with an error; retry from the last
+        cursor. Results remain available while the batch exists.
+        """
+        result = await self.api.routines.batches.results(
+            self.id,
+            flow_id=self.flow_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+    async def items(
+        self,
+        *,
+        include: Literal["result"] | Omit = omit,
+        page: int | Omit = omit,
+        page_size: int | Omit = omit,
+        status: Literal["pending", "active", "succeeded", "failed", "cancelled"] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BatchListItemsResponse:
+        """Ordered by item index.
+
+        Filter with `status`; add current attempt results with
+        `include=result`.
+
+        Args:
+          include: Add the finished current attempt’s steps and files as `result`; null for
+              unfinished items.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.routines.batches.list_items(
+            self.id,
+            flow_id=self.flow_id,
+            include=include,
+            page=page,
+            page_size=page_size,
+            status=status,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+    async def wait(
+        self,
+        *,
+        timeout: float = 600,
+        poll_interval: float = 1,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+    ) -> BatchRetrieveResponse:
+        """Wait for the declared success condition; failure raises with the last response."""
+
+        poll_api = self.api.with_options(max_retries=0)
+
+        async def poll(remaining: float) -> BatchRetrieveResponse:
+            result = await poll_api.routines.batches.retrieve(
+                self.id,
+                flow_id=self.flow_id,
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=remaining,
+            )
+            self.info = result
+            self._info_root = "data"
+            return result
+
+        result = await wait_async(
+            poll,
+            lambda status: status.data.status,
+            ["succeeded"],
+            ["failed", "cancelled"],
+            pending=["pending", "running", "suspended"],
+            timeout=timeout,
+            poll_interval=poll_interval,
+            poll_request_timeout=30,
+        )
+        return result
+
+    async def __aenter__(self) -> AsyncRoutineBatch:
+        return self
+
+    async def __aexit__(
+        self,
+        exc_type: Optional[builtins.type[BaseException]],
+        exc: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
+        return None
+
+
+AsyncFileObjectInfo = Union[FileRetrieveResponse, __types_file_list_response.DataItem]
+
+
+class AsyncFileObject:
+    def __init__(
+        self,
+        api: AsyncMobilerun,
+        id: str,
+        info: Optional[AsyncFileObjectInfo] = None,
+        *,
+        owned: bool = False,
+        info_root: str = "data",
+    ) -> None:
+        self.api = api
+        self.id = id
+        self.info: Optional[AsyncFileObjectInfo] = info
+        self._info_root = info_root
+        self._owned = owned
+
+    @override
+    def __repr__(self) -> str:
+        fields = f", filename={self.filename!r}, status={self.status!r}" if self.info is not None else ""
+        return f"{self.__class__.__name__}(id={self.id!r}{fields})"
+
+    async def refresh(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FileRetrieveResponse:
+        result = await self.api.files.retrieve(
+            self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        self.info = result
+        self._info_root = "data"
+        return result
+
+    @property
+    def filename(self) -> Union[str, None]:
+        """Reads the last response without making a request."""
+        return cast(Union[str, None], record_field(self.info, self._info_root, "filename"))
+
+    @property
+    def status(self) -> Union[Literal["pending", "ready", "deleting", "deleted"], None]:
+        """Reads the last response without making a request."""
+        return cast(
+            Union[Literal["pending", "ready", "deleting", "deleted"], None],
+            record_field(self.info, self._info_root, "status"),
+        )
+
+    async def delete(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> None:
+        """
+        Idempotent deletion of one file the owner may delete (see `deletable`);
+        repeating returns 204. Object bytes are removed eventually.
+        """
+        await self.api.files.delete(
+            self.id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return None
+
+    async def contents(
         self,
         *,
         extra_headers: Headers | None = None,
@@ -13633,13 +14455,13 @@ class AsyncAgentFile:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> bytes:
-        async with self.api.files.with_streaming_response.download(
+        async with self.api.files.with_streaming_response.contents(
             self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
         ) as response:
             data = await response.read()
             return data
 
-    async def __aenter__(self) -> AsyncAgentFile:
+    async def __aenter__(self) -> AsyncFileObject:
         return self
 
     async def __aexit__(
@@ -13660,7 +14482,7 @@ class _AsyncAgentFiles:
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}()"
 
-    def list(
+    async def list(
         self,
         *,
         zone: Literal["user", "agent", "workflow", "skills"] | Omit = omit,
@@ -13668,21 +14490,28 @@ class _AsyncAgentFiles:
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncObjectPager[AsyncAgentFile, AgentsFileListResponse]:
-        async def load() -> AsyncObjectPage[AsyncAgentFile, AgentsFileListResponse]:
-            __page = await self.api.agents.files.list(
-                self._owner.id,
-                zone=zone,
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-            )
-            return AsyncObjectPage(
-                [AsyncAgentFile(self.api, item.file_id, item, info_root="") for item in (__page.files or [])], __page
-            )
+    ) -> AgentsFileListResponse:
+        """
+        List the ready files of one agent, optionally filtered by zone.
 
-        return AsyncObjectPager(load)
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.agents.files.list(
+            self._owner.id,
+            zone=zone,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
 
 
 class _AsyncAgentConversations:
@@ -13821,12 +14650,12 @@ class _AsyncAgentRoutines:
     async def create(
         self,
         *,
-        actions: Iterable[routine_create_params.Action],
+        actions: Iterable[agents_routine_create_params.Action],
         name: str,
         trigger_id: str,
         cooldown_scope: Literal["flow", "device"] | Omit = omit,
         cooldown_seconds: Optional[int] | Omit = omit,
-        delivery: routine_create_params.Delivery | Omit = omit,
+        delivery: agents_routine_create_params.Delivery | Omit = omit,
         description: str | Omit = omit,
         device_ids: SequenceNotStr[str] | Omit = omit,
         enabled: bool | Omit = omit,
@@ -13835,7 +14664,7 @@ class _AsyncAgentRoutines:
         notify_on_success: bool | Omit = omit,
         notify_webhook_id: Optional[str] | Omit = omit,
         recording_enabled: bool | Omit = omit,
-        recording_policy: routine_create_params.RecordingPolicy | Omit = omit,
+        recording_policy: agents_routine_create_params.RecordingPolicy | Omit = omit,
         self_healing_enabled: bool | Omit = omit,
         self_healing_max_attempts: int | Omit = omit,
         extra_headers: Headers | None = None,
@@ -13843,7 +14672,7 @@ class _AsyncAgentRoutines:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> RoutineCreateResponse:
+    ) -> AgentsRoutineCreateResponse:
         """
         Forwards the scheduler CreateFlowBody unchanged and assigns the Agent selected
         in the path. Requires Idempotency-Key; reuse it after a transient failure.
@@ -13897,7 +14726,7 @@ class _AsyncAgentRoutines:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> RoutineCloneResponse:
+    ) -> AgentsRoutineCloneResponse:
         """
         The source must belong to the authenticated owner and be assigned to the same
         Agent or unassigned. The target is the Agent in the path. Requires
@@ -14259,6 +15088,32 @@ class _AsyncPhoneNumberMessages:
 
         return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
 
+    async def delete(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> MessageDeleteResponse:
+        """Deletes one of the caller's messages.
+
+        Inbound messages received on a BYO phone
+        are also removed from that phone; this takes one to three minutes, so the call
+        returns 202 and `deletion.state` shows the progress. A deleted message is no
+        longer returned by any read. The sender's own phone is never affected.
+        """
+        result = await self.api.numbers.messages.delete(
+            self._owner.id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
 
 AsyncPhoneNumberInfo = Union[NumberCreateResponse, TypesNumberRetrieveResponse, __types_number_list_response.Item]
 
@@ -14502,19 +15357,19 @@ AsyncRunListPage = AsyncObjectPage[AsyncRun, ComputeRunListResponse]
 AsyncSandboxListPage = AsyncObjectPage[AsyncSandbox, SandboxListResponse]
 AsyncConnectProxyListPage = AsyncObjectPage[AsyncConnectProxy, ConnectProxyListResponse]
 AsyncConnectUserListPage = AsyncObjectPage[AsyncConnectUser, UserListResponse]
-AsyncTaskListPage = AsyncObjectPage[AsyncTask, TypesTaskListResponse]
+AsyncTaskListPage = AsyncObjectPage[AsyncTask, TaskListResponse]
 AsyncTriggerListPage = AsyncObjectPage[AsyncTrigger, TriggerListResponse]
 AsyncCatalogEntryListPage = AsyncObjectPage[AsyncCatalogEntry, ActionCatalogListResponse]
 AsyncWorkflowActionListPage = AsyncObjectPage[AsyncWorkflowAction, WorkflowsActionListResponse]
-AsyncFlowListPage = AsyncObjectPage[AsyncFlow, FlowListResponse]
-AsyncScheduledRunListPage = AsyncObjectPage[AsyncScheduledRun, ScheduledRunListResponse]
-AsyncExecutionListPage = AsyncObjectPage[AsyncExecution, ExecutionListResponse]
 AsyncWebhookListPage = AsyncObjectPage[AsyncWebhook, WebhookListResponse]
 AsyncWebhookDeliveryListPage = AsyncObjectPage[AsyncWebhookDelivery, DeliveryListForWebhookResponse]
 AsyncMailboxListPage = AsyncObjectPage[AsyncMailbox, MailboxListResponse]
 AsyncMailboxMessageListPage = AsyncObjectPage[AsyncMailboxMessage, MailboxesMessageListResponse]
 AsyncRoutineFileListPage = AsyncObjectPage[AsyncRoutineFile, RoutineFileListResponse]
-AsyncAgentFileListPage = ObjectPage[AsyncAgentFile, TypesFileListResponse]
+AsyncRoutineListPage = AsyncObjectPage[AsyncRoutine, RoutineListResponse]
+AsyncRoutineRunListPage = AsyncObjectPage[AsyncRoutineRun, RoutinesRunListResponse]
+AsyncRoutineBatchListPage = AsyncObjectPage[AsyncRoutineBatch, BatchListResponse]
+AsyncFileObjectListPage = AsyncObjectPage[AsyncFileObject, TypesFileListResponse]
 AsyncAgentListPage = ObjectPage[AsyncAgent, AgentListResponse]
 AsyncAgentRequestListPage = ObjectPage[AsyncAgentRequest, RequestListResponse]
 AsyncNumberMessageListPage = AsyncObjectPage[AsyncNumberMessage, TypesMessageListResponse]

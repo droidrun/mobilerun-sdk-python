@@ -50,6 +50,7 @@ from ....types.compute.function_create_response import FunctionCreateResponse
 from ....types.compute.function_source_response import FunctionSourceResponse
 from ....types.compute.function_update_response import FunctionUpdateResponse
 from ....types.compute.function_retrieve_response import FunctionRetrieveResponse
+from ....types.compute.function_runtimes_response import FunctionRuntimesResponse
 
 __all__ = ["FunctionsResource", "AsyncFunctionsResource"]
 
@@ -94,6 +95,7 @@ class FunctionsResource(SyncAPIResource):
         api_key: function_create_params.APIKey | Omit = omit,
         description: str | Omit = omit,
         manifest: function_create_params.Manifest | Omit = omit,
+        runtime_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -106,6 +108,9 @@ class FunctionsResource(SyncAPIResource):
         Create a function with its first immutable version
 
         Args:
+          runtime_version: Runtime to pin the new version to; see GET /compute/functions/runtimes. Omit it
+              to use the default runtime.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -125,6 +130,7 @@ class FunctionsResource(SyncAPIResource):
                     "api_key": api_key,
                     "description": description,
                     "manifest": manifest,
+                    "runtime_version": runtime_version,
                 },
                 function_create_params.FunctionCreateParams,
             ),
@@ -307,6 +313,25 @@ class FunctionsResource(SyncAPIResource):
             cast_to=NoneType,
         )
 
+    def runtimes(
+        self,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionRuntimesResponse:
+        """List the runtimes a function version can run on"""
+        return self._get(
+            "/compute/functions/runtimes",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=FunctionRuntimesResponse,
+        )
+
     def source(
         self,
         function_id: str,
@@ -386,6 +411,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
         api_key: function_create_params.APIKey | Omit = omit,
         description: str | Omit = omit,
         manifest: function_create_params.Manifest | Omit = omit,
+        runtime_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -398,6 +424,9 @@ class AsyncFunctionsResource(AsyncAPIResource):
         Create a function with its first immutable version
 
         Args:
+          runtime_version: Runtime to pin the new version to; see GET /compute/functions/runtimes. Omit it
+              to use the default runtime.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -417,6 +446,7 @@ class AsyncFunctionsResource(AsyncAPIResource):
                     "api_key": api_key,
                     "description": description,
                     "manifest": manifest,
+                    "runtime_version": runtime_version,
                 },
                 function_create_params.FunctionCreateParams,
             ),
@@ -599,6 +629,25 @@ class AsyncFunctionsResource(AsyncAPIResource):
             cast_to=NoneType,
         )
 
+    async def runtimes(
+        self,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FunctionRuntimesResponse:
+        """List the runtimes a function version can run on"""
+        return await self._get(
+            "/compute/functions/runtimes",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=FunctionRuntimesResponse,
+        )
+
     async def source(
         self,
         function_id: str,
@@ -657,6 +706,9 @@ class FunctionsResourceWithRawResponse:
         self.delete = to_raw_response_wrapper(
             functions.delete,
         )
+        self.runtimes = to_raw_response_wrapper(
+            functions.runtimes,
+        )
         self.source = to_raw_response_wrapper(
             functions.source,
         )
@@ -692,6 +744,9 @@ class AsyncFunctionsResourceWithRawResponse:
         )
         self.delete = async_to_raw_response_wrapper(
             functions.delete,
+        )
+        self.runtimes = async_to_raw_response_wrapper(
+            functions.runtimes,
         )
         self.source = async_to_raw_response_wrapper(
             functions.source,
@@ -729,6 +784,9 @@ class FunctionsResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             functions.delete,
         )
+        self.runtimes = to_streamed_response_wrapper(
+            functions.runtimes,
+        )
         self.source = to_streamed_response_wrapper(
             functions.source,
         )
@@ -764,6 +822,9 @@ class AsyncFunctionsResourceWithStreamingResponse:
         )
         self.delete = async_to_streamed_response_wrapper(
             functions.delete,
+        )
+        self.runtimes = async_to_streamed_response_wrapper(
+            functions.runtimes,
         )
         self.source = async_to_streamed_response_wrapper(
             functions.source,
