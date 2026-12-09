@@ -61,8 +61,6 @@ def compute(sdk: MobilerunSDK, name: str) -> tuple[RunRetrieveResponse, RunLogsR
         )
         fn.source()
         uploaded = fn.versions.create(source=SOURCE)
-        if uploaded.data is None:
-            raise RuntimeError("Missing uploaded version")
         uploaded_version = uploaded.data.version
         version = uploaded_version
         inspect(
