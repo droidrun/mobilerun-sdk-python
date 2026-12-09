@@ -714,7 +714,7 @@ class AsyncAppManager:
         confirmed = False
         confirming = False
         try:
-            urls = upload_urls(
+            targets = upload_urls(
                 issued,
                 prepared,
                 {
@@ -733,8 +733,8 @@ class AsyncAppManager:
                     "get_id_path": "appId",
                 },
             )
-            for prepared_file, url in zip(prepared, urls, strict=True):
-                await put_upload_async(self.api, prepared_file, url, timeout=timeout)
+            for prepared_file, (url, headers) in zip(prepared, targets, strict=True):
+                await put_upload_async(self.api, prepared_file, url, headers, timeout=timeout)
             confirming = True
             await self.api.apps.confirm_upload(
                 issued.version_id,
@@ -4438,7 +4438,7 @@ class AsyncAgentFileManager:
         confirmed = False
         confirming = False
         try:
-            urls = upload_urls(
+            targets = upload_urls(
                 issued,
                 prepared,
                 {
@@ -4453,8 +4453,8 @@ class AsyncAgentFileManager:
                     "returns": "AgentFile",
                 },
             )
-            for prepared_file, url in zip(prepared, urls, strict=True):
-                await put_upload_async(self.api, prepared_file, url, timeout=timeout)
+            for prepared_file, (url, headers) in zip(prepared, targets, strict=True):
+                await put_upload_async(self.api, prepared_file, url, headers, timeout=timeout)
             confirming = True
             info = await self.api.files.confirm(
                 issued.file_id,

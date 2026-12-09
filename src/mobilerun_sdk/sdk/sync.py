@@ -699,7 +699,7 @@ class AppManager:
         confirmed = False
         confirming = False
         try:
-            urls = upload_urls(
+            targets = upload_urls(
                 issued,
                 prepared,
                 {
@@ -718,8 +718,8 @@ class AppManager:
                     "get_id_path": "appId",
                 },
             )
-            for prepared_file, url in zip(prepared, urls, strict=True):
-                put_upload_sync(self.api, prepared_file, url, timeout=timeout)
+            for prepared_file, (url, headers) in zip(prepared, targets, strict=True):
+                put_upload_sync(self.api, prepared_file, url, headers, timeout=timeout)
             confirming = True
             self.api.apps.confirm_upload(
                 issued.version_id,
@@ -4415,7 +4415,7 @@ class AgentFileManager:
         confirmed = False
         confirming = False
         try:
-            urls = upload_urls(
+            targets = upload_urls(
                 issued,
                 prepared,
                 {
@@ -4430,8 +4430,8 @@ class AgentFileManager:
                     "returns": "AgentFile",
                 },
             )
-            for prepared_file, url in zip(prepared, urls, strict=True):
-                put_upload_sync(self.api, prepared_file, url, timeout=timeout)
+            for prepared_file, (url, headers) in zip(prepared, targets, strict=True):
+                put_upload_sync(self.api, prepared_file, url, headers, timeout=timeout)
             confirming = True
             info = self.api.files.confirm(
                 issued.file_id,
