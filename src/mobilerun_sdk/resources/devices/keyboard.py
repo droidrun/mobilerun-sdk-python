@@ -149,7 +149,6 @@ class KeyboardResource(SyncAPIResource):
         completion_mode: Literal["accepted", "committed"] | Omit = omit,
         error_rate: float | Omit = omit,
         humanize: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         wpm: int | Omit = omit,
         x_device_display_id: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -174,8 +173,6 @@ class KeyboardResource(SyncAPIResource):
           error_rate: Per-character mistake rate for humanized typing. -1 uses server default.
 
           humanize: Request human-like input where supported by the device. Defaults to false.
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           wpm: Words per minute for humanized typing. 0 uses the device default.
 
@@ -207,7 +204,6 @@ class KeyboardResource(SyncAPIResource):
                     "completion_mode": completion_mode,
                     "error_rate": error_rate,
                     "humanize": humanize,
-                    "stealth": stealth,
                     "wpm": wpm,
                 },
                 keyboard_write_params.KeyboardWriteParams,
@@ -350,7 +346,6 @@ class AsyncKeyboardResource(AsyncAPIResource):
         completion_mode: Literal["accepted", "committed"] | Omit = omit,
         error_rate: float | Omit = omit,
         humanize: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         wpm: int | Omit = omit,
         x_device_display_id: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -375,8 +370,6 @@ class AsyncKeyboardResource(AsyncAPIResource):
           error_rate: Per-character mistake rate for humanized typing. -1 uses server default.
 
           humanize: Request human-like input where supported by the device. Defaults to false.
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           wpm: Words per minute for humanized typing. 0 uses the device default.
 
@@ -408,7 +401,6 @@ class AsyncKeyboardResource(AsyncAPIResource):
                     "completion_mode": completion_mode,
                     "error_rate": error_rate,
                     "humanize": humanize,
-                    "stealth": stealth,
                     "wpm": wpm,
                 },
                 keyboard_write_params.KeyboardWriteParams,
