@@ -2,16 +2,35 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Dict, Iterable, Optional
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
 from ..._types import SequenceNotStr
 from ..._utils import PropertyInfo
 
-__all__ = ["FlowUpdateParams", "Delivery", "DeliveryRecording", "RecordingPolicy"]
+__all__ = [
+    "FlowUpdateParams",
+    "Action",
+    "ActionChild",
+    "ActionChildOverrides",
+    "ActionOverrides",
+    "Delivery",
+    "DeliveryRecording",
+    "RecordingPolicy",
+    "Trigger",
+    "TriggerConditions",
+    "TriggerScheduleRule",
+    "TriggerScheduleRuleJitter",
+]
 
 
 class FlowUpdateParams(TypedDict, total=False):
+    actions: Iterable[Action]
+    """
+    Replaces the whole step list in the same transaction (same rules as PUT
+    /flows/{flowId}/actions). Omit to leave the steps untouched.
+    """
+
     cooldown_scope: Annotated[Literal["flow", "device"], PropertyInfo(alias="cooldownScope")]
 
     cooldown_seconds: Annotated[Optional[int], PropertyInfo(alias="cooldownSeconds")]
@@ -54,7 +73,70 @@ class FlowUpdateParams(TypedDict, total=False):
 
     self_healing_max_attempts: Annotated[int, PropertyInfo(alias="selfHealingMaxAttempts")]
 
+    trigger: Trigger
+    """Trigger edits applied in the same transaction as the flow fields and `actions`.
+
+    Same rules as PATCH /triggers/{triggerId}. A trigger shared with another routine
+    is copied for this routine first. Mutually exclusive with `triggerId`.
+    """
+
     trigger_id: Annotated[str, PropertyInfo(alias="triggerId")]
+
+
+class ActionChildOverrides(TypedDict, total=False):
+    params: Dict[str, object]
+
+
+class ActionChild(TypedDict, total=False):
+    action_id: Required[Annotated[str, PropertyInfo(alias="actionId")]]
+
+    position: Required[int]
+
+    continue_on_error: Annotated[bool, PropertyInfo(alias="continueOnError")]
+
+    key: str
+    """
+    Stable identifier used by template resolution v2+ to address this step as
+    {{key.field}}. Omitted keys are derived from the step name whenever a flow is
+    created. For template resolution v3, replacing an existing flow's full action
+    tree requires every step to carry an explicit key — a missing key is rejected
+    there, not derived, so a name change can never silently move a step's key.
+    """
+
+    name_override: Annotated[str, PropertyInfo(alias="nameOverride")]
+
+    overrides: Optional[ActionChildOverrides]
+
+    recording_enabled: Annotated[bool, PropertyInfo(alias="recordingEnabled")]
+
+
+class ActionOverrides(TypedDict, total=False):
+    params: Dict[str, object]
+
+
+class Action(TypedDict, total=False):
+    action_id: Required[Annotated[str, PropertyInfo(alias="actionId")]]
+
+    position: Required[int]
+
+    children: Iterable[ActionChild]
+
+    continue_on_error: Annotated[bool, PropertyInfo(alias="continueOnError")]
+
+    key: str
+    """
+    Stable identifier used by template resolution v2+ to address this step as
+    {{key.field}}. Omitted keys are derived from the step name whenever a flow is
+    created. For template resolution v3, replacing an existing flow's full action
+    tree requires every step to carry an explicit key — a missing key is rejected
+    there, not derived, so a name change can never silently move a step's key.
+    """
+
+    name_override: Annotated[str, PropertyInfo(alias="nameOverride")]
+
+    overrides: Optional[ActionOverrides]
+
+    recording_enabled: Annotated[bool, PropertyInfo(alias="recordingEnabled")]
 
 
 class DeliveryRecording(TypedDict, total=False):
@@ -87,3 +169,63 @@ class Delivery(TypedDict, total=False):
 
 class RecordingPolicy(TypedDict, total=False):
     mode: Required[Literal["off", "flow", "selected_steps"]]
+
+
+class TriggerConditions(TypedDict, total=False):
+    all: Iterable[object]
+
+    any: Iterable[object]
+
+
+class TriggerScheduleRuleJitter(TypedDict, total=False):
+    """Optional per-occurrence random window around the nominal schedule time"""
+
+    after_minutes: Annotated[int, PropertyInfo(alias="afterMinutes")]
+
+    before_minutes: Annotated[int, PropertyInfo(alias="beforeMinutes")]
+
+
+class TriggerScheduleRule(TypedDict, total=False):
+    type: Required[Literal["once", "cron", "recurring"]]
+
+    date_time: Annotated[str, PropertyInfo(alias="dateTime")]
+    """ISO 8601 datetime (for type=once)"""
+
+    expression: str
+    """Cron expression (for type=cron)"""
+
+    jitter: TriggerScheduleRuleJitter
+    """Optional per-occurrence random window around the nominal schedule time"""
+
+    rrule: str
+    """RRULE string (for type=recurring)"""
+
+
+class Trigger(TypedDict, total=False):
+    """Trigger edits applied in the same transaction as the flow fields and `actions`.
+
+    Same rules as PATCH /triggers/{triggerId}. A trigger shared with another routine is copied for this routine first. Mutually exclusive with `triggerId`.
+    """
+
+    activation: Literal["event", "schedule", "custom"]
+
+    conditions: Optional[TriggerConditions]
+
+    custom_payload_schema: Annotated[Optional[Dict[str, object]], PropertyInfo(alias="customPayloadSchema")]
+    """Optional JSON Schema for validating payloads for custom or schedule triggers"""
+
+    description: str
+
+    event_type: Annotated[str, PropertyInfo(alias="eventType")]
+
+    name: str
+
+    payload: Optional[Dict[str, object]]
+    """Stored schedule input values (maximum 1 MiB of JSON); null clears them.
+
+    Requires customPayloadSchema.
+    """
+
+    schedule_rule: Annotated[Optional[TriggerScheduleRule], PropertyInfo(alias="scheduleRule")]
+
+    timezone: Optional[str]

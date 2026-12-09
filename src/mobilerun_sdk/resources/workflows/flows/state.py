@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import typing_extensions
+
 import httpx
 
 from ...._types import Body, Query, Headers, NotGiven, not_given
@@ -42,6 +44,7 @@ class StateResource(SyncAPIResource):
         """
         return StateResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     def list(
         self,
         flow_id: str,
@@ -76,6 +79,7 @@ class StateResource(SyncAPIResource):
             cast_to=StateListResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def delete(
         self,
         key: str,
@@ -123,6 +127,7 @@ class StateResource(SyncAPIResource):
             cast_to=StateDeleteResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def list_versions(
         self,
         key: str,
@@ -183,6 +188,7 @@ class AsyncStateResource(AsyncAPIResource):
         """
         return AsyncStateResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     async def list(
         self,
         flow_id: str,
@@ -217,6 +223,7 @@ class AsyncStateResource(AsyncAPIResource):
             cast_to=StateListResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def delete(
         self,
         key: str,
@@ -264,6 +271,7 @@ class AsyncStateResource(AsyncAPIResource):
             cast_to=StateDeleteResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def list_versions(
         self,
         key: str,
@@ -308,14 +316,20 @@ class StateResourceWithRawResponse:
     def __init__(self, state: StateResource) -> None:
         self._state = state
 
-        self.list = to_raw_response_wrapper(
-            state.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                state.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.delete = to_raw_response_wrapper(
-            state.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                state.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list_versions = to_raw_response_wrapper(
-            state.list_versions,
+        self.list_versions = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                state.list_versions,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -323,14 +337,20 @@ class AsyncStateResourceWithRawResponse:
     def __init__(self, state: AsyncStateResource) -> None:
         self._state = state
 
-        self.list = async_to_raw_response_wrapper(
-            state.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                state.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.delete = async_to_raw_response_wrapper(
-            state.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                state.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list_versions = async_to_raw_response_wrapper(
-            state.list_versions,
+        self.list_versions = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                state.list_versions,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -338,14 +358,20 @@ class StateResourceWithStreamingResponse:
     def __init__(self, state: StateResource) -> None:
         self._state = state
 
-        self.list = to_streamed_response_wrapper(
-            state.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                state.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.delete = to_streamed_response_wrapper(
-            state.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                state.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list_versions = to_streamed_response_wrapper(
-            state.list_versions,
+        self.list_versions = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                state.list_versions,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -353,12 +379,18 @@ class AsyncStateResourceWithStreamingResponse:
     def __init__(self, state: AsyncStateResource) -> None:
         self._state = state
 
-        self.list = async_to_streamed_response_wrapper(
-            state.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                state.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.delete = async_to_streamed_response_wrapper(
-            state.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                state.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list_versions = async_to_streamed_response_wrapper(
-            state.list_versions,
+        self.list_versions = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                state.list_versions,  # pyright: ignore[reportDeprecated],
+            )
         )

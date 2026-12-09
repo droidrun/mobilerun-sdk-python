@@ -15,12 +15,10 @@ from mobilerun_sdk import (
     AsyncDevice,
     RoutineFile,
     MobilerunSDK,
-    ScheduledRun,
     BadRequestError,
     ComputeFunction,
     WaitFailureError,
     AsyncMobilerunSDK,
-    AsyncScheduledRun,
 )
 from examples.compute import compute
 from examples.stream_token import stream_token
@@ -41,6 +39,10 @@ VERSION: dict[str, Any] = {
     "outputKind": "value",
     "manifest": {"hosts": [], "credentials": [], "scopes": []},
     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "contractSha256": None,
+    "file": None,
+    "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "requires": None,
     "sizeBytes": 12,
     "runtimeVersion": "r1",
     "createdAt": "2026-11-23T00:00:00Z",
@@ -60,10 +62,20 @@ FUNCTION: dict[str, Any] = {
         "outputKind": "value",
         "manifest": {"hosts": [], "credentials": [], "scopes": []},
         "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "contractSha256": None,
+        "file": None,
+        "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "requires": None,
         "sizeBytes": 12,
         "runtimeVersion": "r1",
         "createdAt": "2026-11-23T00:00:00Z",
     },
+    "agentReleasable": False,
+    "effectiveVersion": 2,
+    "managedBy": "owner",
+    "releasedVersion": 2,
+    "releaseMode": "automatic",
+    "releaseRevision": 1,
     "latestReadyVersion": 2,
     "versionCount": 2,
     "createdAt": "2026-11-23T00:00:00Z",
@@ -86,6 +98,10 @@ RUNNING: dict[str, Any] = {
     "stdout": "",
     "stderr": "",
     "truncated": False,
+    "artifacts": [],
+    "deviceId": None,
+    "logFile": None,
+    "marketplace": False,
 }
 DONE: dict[str, Any] = {
     "id": "run-1",
@@ -104,6 +120,10 @@ DONE: dict[str, Any] = {
     "stdout": "",
     "stderr": "",
     "truncated": False,
+    "artifacts": [],
+    "deviceId": None,
+    "logFile": None,
+    "marketplace": False,
 }
 SANDBOX: dict[str, Any] = {
     "id": "box-1",
@@ -143,6 +163,7 @@ FILE: dict[str, Any] = {
     "flowDeleted": False,
     "executionId": "exec-1",
     "createdAt": None,
+    "file": None,
 }
 PAGE: dict[str, Any] = {"page": 1, "pages": 1, "hasNext": False, "pageSize": 1, "total": 1}
 PAGE_MORE = {"page": 1, "pages": 2, "hasNext": True, "pageSize": 1, "total": 2}
@@ -349,35 +370,22 @@ def test_only_create_owned_sandboxes_dispose() -> None:
     assert [r.method for r in requests] == ["POST", "GET", "GET", "DELETE"]
 
 
-def test_scheduled_example_and_from_id_cancel_preserve_both_ids() -> None:
+def test_scheduled_example_creates_lists_and_cancels_through_raw_api() -> None:
     sdk, requests = transport(
         [
             response({"data": SCHEDULE}),
             response({"items": [SCHEDULE], "pagination": PAGE}),
             response({"data": {**SCHEDULE, "status": "cancelled"}}),
             response({"items": [{**SCHEDULE, "status": "cancelled"}], "pagination": PAGE}),
-            response({"data": {**SCHEDULE, "status": "cancelled"}}),
         ]
     )
-    assert isinstance(scheduled_runs(sdk, "flow-1"), ScheduledRun)
-    child = sdk.workflows.flows.from_id("flow-1").scheduled_runs.from_id("schedule-1")
-    child.cancel(extra_body={"flowId": "wrong", "scheduledRunId": "wrong"})
-    assert not hasattr(child, "refresh")
-    assert not hasattr(sdk.workflows.flows.from_id("flow-1").scheduled_runs, "get")
-    assert requests[4].url.path == "/v1/flows/flow-1/scheduled-runs/schedule-1/cancel"
-
-
-def test_root_scheduled_pages_keep_flow_and_status() -> None:
-    sdk, requests = transport(
-        [
-            response({"items": [SCHEDULE], "pagination": PAGE_MORE}),
-            response({"items": [SCHEDULE], "pagination": PAGE_LAST}),
-        ]
-    )
-    page = sdk.workflows.flows.from_id("flow-1").scheduled_runs.list(status="all", page_size=1)
-    assert isinstance(page.get_next_page().items[0], ScheduledRun)
-    assert [r.url.params["page"] for r in requests] == ["1", "2"]
-    assert [r.url.params["status"] for r in requests] == ["all", "all"]
+    assert scheduled_runs(sdk, "flow-1").status == "cancelled"
+    assert [r.url.path for r in requests] == [
+        "/v1/routines/flow-1/scheduled-runs",
+        "/v1/routines/flow-1/scheduled-runs",
+        "/v1/routines/flow-1/scheduled-runs/schedule-1/cancel",
+        "/v1/routines/flow-1/scheduled-runs",
+    ]
 
 
 def test_routine_pages_snapshot_and_manager_delete_surfaces() -> None:
@@ -468,11 +476,10 @@ def test_examples_propagate_native_http_failure(scenario: str, tmp_path: Path) -
 
 
 @pytest.mark.asyncio
-async def test_async_global_run_wait_and_scheduled_parent_binding() -> None:
+async def test_async_global_run_wait() -> None:
     replies = [
         response({"data": RUNNING}),
         response({"data": DONE}),
-        response({"data": {**SCHEDULE, "status": "cancelled"}}),
     ]
     requests: list[httpx.Request] = []
 
@@ -490,13 +497,9 @@ async def test_async_global_run_wait_and_scheduled_parent_binding() -> None:
         run = await sdk.compute.functions.from_id("fn-1").runs.create(input={}, wait_s=0)
         assert isinstance(run, AsyncRun)
         assert (await run.wait(timeout=1)).data.status == "done"
-        child = sdk.workflows.flows.from_id("flow-1").scheduled_runs.from_id("schedule-1")
-        assert isinstance(child, AsyncScheduledRun)
-        await child.cancel(extra_body={"flowId": "wrong"})
     assert [r.url.path for r in requests] == [
         "/v1/compute/functions/fn-1/runs",
         "/v1/compute/runs/run-1",
-        "/v1/flows/flow-1/scheduled-runs/schedule-1/cancel",
     ]
 
 

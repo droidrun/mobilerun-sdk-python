@@ -27,3 +27,4 @@ from .function_source_response import FunctionSourceResponse as FunctionSourceRe
 from .function_update_response import FunctionUpdateResponse as FunctionUpdateResponse
 from .sandbox_retrieve_response import SandboxRetrieveResponse as SandboxRetrieveResponse
 from .function_retrieve_response import FunctionRetrieveResponse as FunctionRetrieveResponse
+from .function_runtimes_response import FunctionRuntimesResponse as FunctionRuntimesResponse
