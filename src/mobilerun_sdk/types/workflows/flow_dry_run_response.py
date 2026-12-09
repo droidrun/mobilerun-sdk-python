@@ -11,6 +11,7 @@ __all__ = [
     "FlowDryRunResponse",
     "Data",
     "DataAction",
+    "DataFireBlocker",
     "DataGates",
     "DataTestRun",
     "DataTestRunBlocker",
@@ -33,9 +34,7 @@ class DataAction(BaseModel):
 
     recording_enabled: bool = FieldInfo(alias="recordingEnabled")
 
-    service: Literal[
-        "tasks_api", "devices_api", "agents_api", "webhooks", "integrations_api", "triggers_api", "sandbox_api"
-    ]
+    service: str
     """Deprecated: use uses."""
 
     uses: Optional[str] = None
@@ -51,6 +50,18 @@ class DataAction(BaseModel):
     """
 
     params: Optional[Dict[str, object]] = None
+
+
+class DataFireBlocker(BaseModel):
+    code: Literal[
+        "flow_disabled",
+        "no_device",
+        "flow_blocked",
+        "cooldown_active",
+        "conditions_not_met",
+        "no_next_run",
+        "validation",
+    ]
 
 
 class DataGates(BaseModel):
@@ -112,6 +123,9 @@ class Data(BaseModel):
     activation: Literal["event", "schedule", "custom"]
 
     conditions_passed: Optional[bool] = FieldInfo(alias="conditionsPassed", default=None)
+
+    fire_blockers: List[DataFireBlocker] = FieldInfo(alias="fireBlockers")
+    """Every reason the flow would not fire right now; empty when wouldFire is true."""
 
     gates: DataGates
 

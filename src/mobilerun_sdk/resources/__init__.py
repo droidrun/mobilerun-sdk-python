@@ -1,5 +1,13 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
+from .ai import (
+    AIResource,
+    AsyncAIResource,
+    AIResourceWithRawResponse,
+    AsyncAIResourceWithRawResponse,
+    AIResourceWithStreamingResponse,
+    AsyncAIResourceWithStreamingResponse,
+)
 from .apps import (
     AppsResource,
     AsyncAppsResource,
@@ -104,6 +112,14 @@ from .messages import (
     MessagesResourceWithStreamingResponse,
     AsyncMessagesResourceWithStreamingResponse,
 )
+from .routines import (
+    RoutinesResource,
+    AsyncRoutinesResource,
+    RoutinesResourceWithRawResponse,
+    AsyncRoutinesResourceWithRawResponse,
+    RoutinesResourceWithStreamingResponse,
+    AsyncRoutinesResourceWithStreamingResponse,
+)
 from .webhooks import (
     WebhooksResource,
     AsyncWebhooksResource,
@@ -144,6 +160,14 @@ from .credentials import (
     CredentialsResourceWithStreamingResponse,
     AsyncCredentialsResourceWithStreamingResponse,
 )
+from .marketplace import (
+    MarketplaceResource,
+    AsyncMarketplaceResource,
+    MarketplaceResourceWithRawResponse,
+    AsyncMarketplaceResourceWithRawResponse,
+    MarketplaceResourceWithStreamingResponse,
+    AsyncMarketplaceResourceWithStreamingResponse,
+)
 from .routine_files import (
     RoutineFilesResource,
     AsyncRoutineFilesResource,
@@ -162,6 +186,12 @@ from .stream_tokens import (
 )
 
 __all__ = [
+    "AIResource",
+    "AsyncAIResource",
+    "AIResourceWithRawResponse",
+    "AsyncAIResourceWithRawResponse",
+    "AIResourceWithStreamingResponse",
+    "AsyncAIResourceWithStreamingResponse",
     "AppsResource",
     "AsyncAppsResource",
     "AppsResourceWithRawResponse",
@@ -246,12 +276,24 @@ __all__ = [
     "AsyncRoutineFilesResourceWithRawResponse",
     "RoutineFilesResourceWithStreamingResponse",
     "AsyncRoutineFilesResourceWithStreamingResponse",
+    "RoutinesResource",
+    "AsyncRoutinesResource",
+    "RoutinesResourceWithRawResponse",
+    "AsyncRoutinesResourceWithRawResponse",
+    "RoutinesResourceWithStreamingResponse",
+    "AsyncRoutinesResourceWithStreamingResponse",
     "FilesResource",
     "AsyncFilesResource",
     "FilesResourceWithRawResponse",
     "AsyncFilesResourceWithRawResponse",
     "FilesResourceWithStreamingResponse",
     "AsyncFilesResourceWithStreamingResponse",
+    "MarketplaceResource",
+    "AsyncMarketplaceResource",
+    "MarketplaceResourceWithRawResponse",
+    "AsyncMarketplaceResourceWithRawResponse",
+    "MarketplaceResourceWithStreamingResponse",
+    "AsyncMarketplaceResourceWithStreamingResponse",
     "AgentsResource",
     "AsyncAgentsResource",
     "AgentsResourceWithRawResponse",
