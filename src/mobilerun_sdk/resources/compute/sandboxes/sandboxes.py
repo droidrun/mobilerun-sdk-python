@@ -172,8 +172,10 @@ class SandboxesResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SandboxListResponse:
-        """
-        List sandboxes
+        """Lists active sandboxes by default.
+
+        Use status=stopped to list retained history;
+        stopped sandboxes remain readable by ID.
 
         Args:
           extra_headers: Send extra headers
@@ -427,8 +429,10 @@ class AsyncSandboxesResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SandboxListResponse:
-        """
-        List sandboxes
+        """Lists active sandboxes by default.
+
+        Use status=stopped to list retained history;
+        stopped sandboxes remain readable by ID.
 
         Args:
           extra_headers: Send extra headers

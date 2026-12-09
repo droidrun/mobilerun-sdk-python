@@ -9,6 +9,8 @@ import pytest
 
 from mobilerun_sdk import Mobilerun, AsyncMobilerun
 
+# pyright: reportDeprecated=false
+
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
 
@@ -18,19 +20,22 @@ class TestScreenshots:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_method_retrieve(self, client: Mobilerun) -> None:
-        screenshot = client.workflows.executions.screenshots.retrieve(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
+        with pytest.warns(DeprecationWarning):
+            screenshot = client.workflows.executions.screenshots.retrieve(
+                screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            )
+
         assert screenshot is None
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_retrieve(self, client: Mobilerun) -> None:
-        response = client.workflows.executions.screenshots.with_raw_response.retrieve(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
+        with pytest.warns(DeprecationWarning):
+            response = client.workflows.executions.screenshots.with_raw_response.retrieve(
+                screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -40,32 +45,34 @@ class TestScreenshots:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_streaming_response_retrieve(self, client: Mobilerun) -> None:
-        with client.workflows.executions.screenshots.with_streaming_response.retrieve(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        with pytest.warns(DeprecationWarning):
+            with client.workflows.executions.screenshots.with_streaming_response.retrieve(
+                screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ) as response:
+                assert not response.is_closed
+                assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
-            screenshot = response.parse()
-            assert screenshot is None
+                screenshot = response.parse()
+                assert screenshot is None
 
         assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_path_params_retrieve(self, client: Mobilerun) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `execution_id` but received ''"):
-            client.workflows.executions.screenshots.with_raw_response.retrieve(
-                screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                execution_id="",
-            )
+        with pytest.warns(DeprecationWarning):
+            with pytest.raises(ValueError, match=r"Expected a non-empty value for `execution_id` but received ''"):
+                client.workflows.executions.screenshots.with_raw_response.retrieve(
+                    screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    execution_id="",
+                )
 
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `screenshot_id` but received ''"):
-            client.workflows.executions.screenshots.with_raw_response.retrieve(
-                screenshot_id="",
-                execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            )
+            with pytest.raises(ValueError, match=r"Expected a non-empty value for `screenshot_id` but received ''"):
+                client.workflows.executions.screenshots.with_raw_response.retrieve(
+                    screenshot_id="",
+                    execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                )
 
 
 class TestAsyncScreenshots:
@@ -76,19 +83,22 @@ class TestAsyncScreenshots:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_method_retrieve(self, async_client: AsyncMobilerun) -> None:
-        screenshot = await async_client.workflows.executions.screenshots.retrieve(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
+        with pytest.warns(DeprecationWarning):
+            screenshot = await async_client.workflows.executions.screenshots.retrieve(
+                screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            )
+
         assert screenshot is None
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncMobilerun) -> None:
-        response = await async_client.workflows.executions.screenshots.with_raw_response.retrieve(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
+        with pytest.warns(DeprecationWarning):
+            response = await async_client.workflows.executions.screenshots.with_raw_response.retrieve(
+                screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -98,29 +108,31 @@ class TestAsyncScreenshots:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_streaming_response_retrieve(self, async_client: AsyncMobilerun) -> None:
-        async with async_client.workflows.executions.screenshots.with_streaming_response.retrieve(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        with pytest.warns(DeprecationWarning):
+            async with async_client.workflows.executions.screenshots.with_streaming_response.retrieve(
+                screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            ) as response:
+                assert not response.is_closed
+                assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
-            screenshot = await response.parse()
-            assert screenshot is None
+                screenshot = await response.parse()
+                assert screenshot is None
 
         assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_path_params_retrieve(self, async_client: AsyncMobilerun) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `execution_id` but received ''"):
-            await async_client.workflows.executions.screenshots.with_raw_response.retrieve(
-                screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                execution_id="",
-            )
+        with pytest.warns(DeprecationWarning):
+            with pytest.raises(ValueError, match=r"Expected a non-empty value for `execution_id` but received ''"):
+                await async_client.workflows.executions.screenshots.with_raw_response.retrieve(
+                    screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    execution_id="",
+                )
 
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `screenshot_id` but received ''"):
-            await async_client.workflows.executions.screenshots.with_raw_response.retrieve(
-                screenshot_id="",
-                execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            )
+            with pytest.raises(ValueError, match=r"Expected a non-empty value for `screenshot_id` but received ''"):
+                await async_client.workflows.executions.screenshots.with_raw_response.retrieve(
+                    screenshot_id="",
+                    execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                )
