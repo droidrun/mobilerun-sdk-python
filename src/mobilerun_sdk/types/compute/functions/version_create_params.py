@@ -18,6 +18,12 @@ class VersionCreateParams(TypedDict, total=False):
 
     manifest: Manifest
 
+    runtime_version: Annotated[str, PropertyInfo(alias="runtimeVersion")]
+    """Runtime to pin the new version to; see GET /compute/functions/runtimes.
+
+    Omit it to use the default runtime.
+    """
+
 
 class APIKeyPermissions(TypedDict, total=False):
     permissions: Required[Dict[str, SequenceNotStr[str]]]

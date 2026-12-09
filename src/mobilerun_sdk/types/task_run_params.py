@@ -34,10 +34,7 @@ class TaskRunParams(TypedDict, total=False):
     files: SequenceNotStr[str]
 
     humanize: bool
-    """Request human-like input where supported by the device.
-
-    Replaces the deprecated stealth field; both must agree when supplied together.
-    """
+    """Request human-like input where supported by the device."""
 
     internal: bool
     """Mark a task started by an agent or worker on the user's behalf.
@@ -63,9 +60,6 @@ class TaskRunParams(TypedDict, total=False):
 
     recording_enabled: Annotated[bool, PropertyInfo(alias="recordingEnabled")]
     """Record device video for the whole task and persist a retrievable reference"""
-
-    stealth: bool
-    """Deprecated: use humanize. Both names must agree when supplied together."""
 
     subagent_model: Annotated[str, PropertyInfo(alias="subagentModel")]
     """LLM model used by sub-agent roles: executor, app_opener, structured_output"""
