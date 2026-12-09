@@ -93,7 +93,7 @@ class RunsResource(SyncAPIResource):
         function_id: str | Omit = omit,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
-        status: Literal["running", "done", "failed"] | Omit = omit,
+        status: Literal["running", "done", "failed", "cancelled"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -105,6 +105,9 @@ class RunsResource(SyncAPIResource):
         List the runs started on the public routes, newest first
 
         Args:
+          status: Cancellation is terminal only once confirmed; a cancellation request alone
+              remains running.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -184,8 +187,10 @@ class RunsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RunLogsResponse:
-        """
-        Get a short-lived download link for the full log of a run
+        """Run completion and log readiness are independent.
+
+        Returns 404 logs_not_available
+        until logs are stored, including while logs are pending.
 
         Args:
           extra_headers: Send extra headers
@@ -273,7 +278,7 @@ class AsyncRunsResource(AsyncAPIResource):
         function_id: str | Omit = omit,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
-        status: Literal["running", "done", "failed"] | Omit = omit,
+        status: Literal["running", "done", "failed", "cancelled"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -285,6 +290,9 @@ class AsyncRunsResource(AsyncAPIResource):
         List the runs started on the public routes, newest first
 
         Args:
+          status: Cancellation is terminal only once confirmed; a cancellation request alone
+              remains running.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -364,8 +372,10 @@ class AsyncRunsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RunLogsResponse:
-        """
-        Get a short-lived download link for the full log of a run
+        """Run completion and log readiness are independent.
+
+        Returns 404 logs_not_available
+        until logs are stored, including while logs are pending.
 
         Args:
           extra_headers: Send extra headers

@@ -253,14 +253,16 @@ class AppsResource(SyncAPIResource):
         `Idempotent-Replayed: true`, and never creates a second version. An
         Idempotency-Key is honoured for 7 days; after that it behaves like a fresh
         request. A replay whose version was deleted is a 404; a replay whose version
-        already left the queued state is a 409 `idempotency_key_consumed`; a replay that
-        cannot get the version lock within 5 s is a 409
+        already left the queued state is a 409 `idempotency_key_consumed`; a request for
+        a version code that is already available is a 409 and leaves that version
+        unchanged; a replay that cannot get the version lock within 5 s is a 409
         `idempotency_request_in_progress`. Every response produced by a replay,
         including those 404/409 errors, carries `Idempotent-Replayed: true`. A same-key
         request still in flight after a 5 s wait is a 409
-        `idempotency_request_in_progress` (retry after `Retry-After`). If signing fails,
-        nothing is persisted (with or without a key) and the same request, key included,
-        can be retried.
+        `idempotency_request_in_progress` (retry after `Retry-After`). With Files
+        enabled, every member requires measured sizeBytes (400 if missing). Returns
+        canonical uploads; legacy mints return r2UploadUrls. Files identities persist
+        across target failures so the same key can resume the same members.
 
         Args:
           country: Country code for Search Results
@@ -349,8 +351,10 @@ class AppsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppMarkFailedResponse:
-        """
-        Sets the app status to failed.
+        """Sets a queued app version to failed.
+
+        Already-failed versions return success; any
+        other status (for example available) is a 409 and stays unchanged.
 
         Args:
           extra_headers: Send extra headers
@@ -624,14 +628,16 @@ class AsyncAppsResource(AsyncAPIResource):
         `Idempotent-Replayed: true`, and never creates a second version. An
         Idempotency-Key is honoured for 7 days; after that it behaves like a fresh
         request. A replay whose version was deleted is a 404; a replay whose version
-        already left the queued state is a 409 `idempotency_key_consumed`; a replay that
-        cannot get the version lock within 5 s is a 409
+        already left the queued state is a 409 `idempotency_key_consumed`; a request for
+        a version code that is already available is a 409 and leaves that version
+        unchanged; a replay that cannot get the version lock within 5 s is a 409
         `idempotency_request_in_progress`. Every response produced by a replay,
         including those 404/409 errors, carries `Idempotent-Replayed: true`. A same-key
         request still in flight after a 5 s wait is a 409
-        `idempotency_request_in_progress` (retry after `Retry-After`). If signing fails,
-        nothing is persisted (with or without a key) and the same request, key included,
-        can be retried.
+        `idempotency_request_in_progress` (retry after `Retry-After`). With Files
+        enabled, every member requires measured sizeBytes (400 if missing). Returns
+        canonical uploads; legacy mints return r2UploadUrls. Files identities persist
+        across target failures so the same key can resume the same members.
 
         Args:
           country: Country code for Search Results
@@ -720,8 +726,10 @@ class AsyncAppsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppMarkFailedResponse:
-        """
-        Sets the app status to failed.
+        """Sets a queued app version to failed.
+
+        Already-failed versions return success; any
+        other status (for example available) is a 409 and stays unchanged.
 
         Args:
           extra_headers: Send extra headers

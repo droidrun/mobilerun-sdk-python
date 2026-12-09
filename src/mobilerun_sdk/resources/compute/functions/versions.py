@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from typing import Union
+from typing_extensions import Literal
+
 import httpx
 
 from ...._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
@@ -50,6 +53,7 @@ class VersionsResource(SyncAPIResource):
         source: str,
         api_key: version_create_params.APIKey | Omit = omit,
         manifest: version_create_params.Manifest | Omit = omit,
+        runtime_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -62,6 +66,9 @@ class VersionsResource(SyncAPIResource):
         Upload a new immutable version
 
         Args:
+          runtime_version: Runtime to pin the new version to; see GET /compute/functions/runtimes. Omit it
+              to use the default runtime.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -81,6 +88,7 @@ class VersionsResource(SyncAPIResource):
                     "source": source,
                     "api_key": api_key,
                     "manifest": manifest,
+                    "runtime_version": runtime_version,
                 },
                 version_create_params.VersionCreateParams,
             ),
@@ -96,7 +104,7 @@ class VersionsResource(SyncAPIResource):
 
     def retrieve(
         self,
-        version: int,
+        version: Union[Literal["latest"], int],
         *,
         function_id: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -247,6 +255,7 @@ class AsyncVersionsResource(AsyncAPIResource):
         source: str,
         api_key: version_create_params.APIKey | Omit = omit,
         manifest: version_create_params.Manifest | Omit = omit,
+        runtime_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -259,6 +268,9 @@ class AsyncVersionsResource(AsyncAPIResource):
         Upload a new immutable version
 
         Args:
+          runtime_version: Runtime to pin the new version to; see GET /compute/functions/runtimes. Omit it
+              to use the default runtime.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -278,6 +290,7 @@ class AsyncVersionsResource(AsyncAPIResource):
                     "source": source,
                     "api_key": api_key,
                     "manifest": manifest,
+                    "runtime_version": runtime_version,
                 },
                 version_create_params.VersionCreateParams,
             ),
@@ -293,7 +306,7 @@ class AsyncVersionsResource(AsyncAPIResource):
 
     async def retrieve(
         self,
-        version: int,
+        version: Union[Literal["latest"], int],
         *,
         function_id: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
