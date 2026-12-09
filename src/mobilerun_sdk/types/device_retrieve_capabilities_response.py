@@ -35,7 +35,7 @@ class Capabilities(BaseModel):
 
     geo: bool
 
-    human_touch: bool = FieldInfo(alias="humanTouch")
+    humanize: bool
 
     identity_reset: bool = FieldInfo(alias="identityReset")
 
@@ -55,13 +55,13 @@ class Capabilities(BaseModel):
 
     reset_preserve: List[Literal["proxy", "location", "locale", "timezone"]] = FieldInfo(alias="resetPreserve")
 
+    set_fingerprint: bool = FieldInfo(alias="setFingerprint")
+
     set_geo: bool = FieldInfo(alias="setGeo")
 
     set_time: bool = FieldInfo(alias="setTime")
 
     shell: bool
-
-    spoofing: bool
 
     stop: bool
 
