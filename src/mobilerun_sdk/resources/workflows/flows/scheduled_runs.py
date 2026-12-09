@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import typing_extensions
 from typing import Dict, Union
 from datetime import datetime
 from typing_extensions import Literal
@@ -47,6 +48,7 @@ class ScheduledRunsResource(SyncAPIResource):
         """
         return ScheduledRunsResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     def create(
         self,
         flow_id: str,
@@ -69,6 +71,9 @@ class ScheduledRunsResource(SyncAPIResource):
 
         Args:
           run_at: RFC 3339 time with an offset; between one minute and 365 days from now.
+
+          payload: For schedule flows, payload fields override stored inputs for this run only.
+              Other stored fields are kept.
 
           extra_headers: Send extra headers
 
@@ -101,6 +106,7 @@ class ScheduledRunsResource(SyncAPIResource):
             cast_to=ScheduledRunCreateResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def list(
         self,
         flow_id: str,
@@ -150,6 +156,7 @@ class ScheduledRunsResource(SyncAPIResource):
             cast_to=ScheduledRunListResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def cancel(
         self,
         scheduled_run_id: str,
@@ -218,6 +225,7 @@ class AsyncScheduledRunsResource(AsyncAPIResource):
         """
         return AsyncScheduledRunsResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     async def create(
         self,
         flow_id: str,
@@ -240,6 +248,9 @@ class AsyncScheduledRunsResource(AsyncAPIResource):
 
         Args:
           run_at: RFC 3339 time with an offset; between one minute and 365 days from now.
+
+          payload: For schedule flows, payload fields override stored inputs for this run only.
+              Other stored fields are kept.
 
           extra_headers: Send extra headers
 
@@ -272,6 +283,7 @@ class AsyncScheduledRunsResource(AsyncAPIResource):
             cast_to=ScheduledRunCreateResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def list(
         self,
         flow_id: str,
@@ -321,6 +333,7 @@ class AsyncScheduledRunsResource(AsyncAPIResource):
             cast_to=ScheduledRunListResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def cancel(
         self,
         scheduled_run_id: str,
@@ -373,14 +386,20 @@ class ScheduledRunsResourceWithRawResponse:
     def __init__(self, scheduled_runs: ScheduledRunsResource) -> None:
         self._scheduled_runs = scheduled_runs
 
-        self.create = to_raw_response_wrapper(
-            scheduled_runs.create,
+        self.create = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                scheduled_runs.create,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = to_raw_response_wrapper(
-            scheduled_runs.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                scheduled_runs.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.cancel = to_raw_response_wrapper(
-            scheduled_runs.cancel,
+        self.cancel = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                scheduled_runs.cancel,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -388,14 +407,20 @@ class AsyncScheduledRunsResourceWithRawResponse:
     def __init__(self, scheduled_runs: AsyncScheduledRunsResource) -> None:
         self._scheduled_runs = scheduled_runs
 
-        self.create = async_to_raw_response_wrapper(
-            scheduled_runs.create,
+        self.create = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                scheduled_runs.create,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = async_to_raw_response_wrapper(
-            scheduled_runs.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                scheduled_runs.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.cancel = async_to_raw_response_wrapper(
-            scheduled_runs.cancel,
+        self.cancel = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                scheduled_runs.cancel,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -403,14 +428,20 @@ class ScheduledRunsResourceWithStreamingResponse:
     def __init__(self, scheduled_runs: ScheduledRunsResource) -> None:
         self._scheduled_runs = scheduled_runs
 
-        self.create = to_streamed_response_wrapper(
-            scheduled_runs.create,
+        self.create = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                scheduled_runs.create,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = to_streamed_response_wrapper(
-            scheduled_runs.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                scheduled_runs.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.cancel = to_streamed_response_wrapper(
-            scheduled_runs.cancel,
+        self.cancel = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                scheduled_runs.cancel,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -418,12 +449,18 @@ class AsyncScheduledRunsResourceWithStreamingResponse:
     def __init__(self, scheduled_runs: AsyncScheduledRunsResource) -> None:
         self._scheduled_runs = scheduled_runs
 
-        self.create = async_to_streamed_response_wrapper(
-            scheduled_runs.create,
+        self.create = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                scheduled_runs.create,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = async_to_streamed_response_wrapper(
-            scheduled_runs.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                scheduled_runs.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.cancel = async_to_streamed_response_wrapper(
-            scheduled_runs.cancel,
+        self.cancel = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                scheduled_runs.cancel,  # pyright: ignore[reportDeprecated],
+            )
         )

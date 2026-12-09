@@ -22,6 +22,12 @@ class ValidationCreateParams(TypedDict, total=False):
 
     manifest: Manifest
 
+    runtime_version: Annotated[str, PropertyInfo(alias="runtimeVersion")]
+    """Runtime to pin the new version to; see GET /compute/functions/runtimes.
+
+    Omit it to use the default runtime.
+    """
+
 
 class ManifestCredential(TypedDict, total=False):
     name: Required[str]

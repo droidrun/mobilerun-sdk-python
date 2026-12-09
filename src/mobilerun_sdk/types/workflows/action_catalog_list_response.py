@@ -33,9 +33,7 @@ class Item(BaseModel):
 
     provider: Literal["mobilerun", "oneDrive", "googleDrive"]
 
-    service: Literal[
-        "tasks_api", "devices_api", "agents_api", "webhooks", "integrations_api", "triggers_api", "sandbox_api"
-    ]
+    service: str
     """Deprecated: use stepName."""
 
     step_name: str = FieldInfo(alias="stepName")
