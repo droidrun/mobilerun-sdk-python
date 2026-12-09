@@ -101,6 +101,8 @@ DataLink: TypeAlias = Union[DataLinkUnionMember0, DataLinkUnionMember1]
 
 
 class Data(BaseModel):
+    id: str
+
     created_by: Optional[str] = FieldInfo(alias="createdBy", default=None)
 
     credential_name: str = FieldInfo(alias="credentialName")
@@ -112,6 +114,7 @@ class Data(BaseModel):
     package_name: str = FieldInfo(alias="packageName")
 
     secret_path: str = FieldInfo(alias="secretPath")
+    """Opaque legacy pair reference; not a physical storage address."""
 
     user_id: Optional[str] = FieldInfo(alias="userId", default=None)
     """Deprecated: use createdBy (same value — the creating actor).
@@ -127,8 +130,8 @@ class Data(BaseModel):
 
 
 class FieldDeleteResponse(BaseModel):
-    data: Data
-
     message: str
 
     success: Literal[True]
+
+    data: Optional[Data] = None

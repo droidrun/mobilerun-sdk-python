@@ -15,8 +15,14 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ..._base_client import make_request_options
-from ...types.devices import screenshot_list_params, screenshot_capture_params, screenshot_list_all_params
+from ...types.devices import (
+    screenshot_list_params,
+    screenshot_save_params,
+    screenshot_capture_params,
+    screenshot_list_all_params,
+)
 from ...types.devices.screenshot_list_response import ScreenshotListResponse
+from ...types.devices.screenshot_save_response import ScreenshotSaveResponse
 from ...types.devices.screenshot_list_all_response import ScreenshotListAllResponse
 
 __all__ = ["ScreenshotsResource", "AsyncScreenshotsResource"]
@@ -283,6 +289,61 @@ class ScreenshotsResource(SyncAPIResource):
             cast_to=ScreenshotListAllResponse,
         )
 
+    def save(
+        self,
+        device_id: str,
+        *,
+        retention_days: int | Omit = omit,
+        x_device_display_id: int | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ScreenshotSaveResponse:
+        """Captures a PNG and returns a confirmed File.
+
+        Idempotency-Key is required. Size
+        and retention limits are enforced by the files service. Device or recording
+        deletion does not delete this File. A retry returns the same File. If an
+        unuploaded capture has changed, use a new key to save the new screen.
+
+        Args:
+          retention_days: Passed to Files, which decides retention.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not device_id:
+            raise ValueError(f"Expected a non-empty value for `device_id` but received {device_id!r}")
+        extra_headers = {
+            **strip_not_given(
+                {"X-Device-Display-ID": str(x_device_display_id) if is_given(x_device_display_id) else not_given}
+            ),
+            **(extra_headers or {}),
+        }
+        return self._post(
+            path_template("/devices/{device_id}/screenshots/save", device_id=device_id),
+            body=maybe_transform({"retention_days": retention_days}, screenshot_save_params.ScreenshotSaveParams),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=ScreenshotSaveResponse,
+        )
+
 
 class AsyncScreenshotsResource(AsyncAPIResource):
     @cached_property
@@ -545,6 +606,63 @@ class AsyncScreenshotsResource(AsyncAPIResource):
             cast_to=ScreenshotListAllResponse,
         )
 
+    async def save(
+        self,
+        device_id: str,
+        *,
+        retention_days: int | Omit = omit,
+        x_device_display_id: int | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ScreenshotSaveResponse:
+        """Captures a PNG and returns a confirmed File.
+
+        Idempotency-Key is required. Size
+        and retention limits are enforced by the files service. Device or recording
+        deletion does not delete this File. A retry returns the same File. If an
+        unuploaded capture has changed, use a new key to save the new screen.
+
+        Args:
+          retention_days: Passed to Files, which decides retention.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not device_id:
+            raise ValueError(f"Expected a non-empty value for `device_id` but received {device_id!r}")
+        extra_headers = {
+            **strip_not_given(
+                {"X-Device-Display-ID": str(x_device_display_id) if is_given(x_device_display_id) else not_given}
+            ),
+            **(extra_headers or {}),
+        }
+        return await self._post(
+            path_template("/devices/{device_id}/screenshots/save", device_id=device_id),
+            body=await async_maybe_transform(
+                {"retention_days": retention_days}, screenshot_save_params.ScreenshotSaveParams
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=ScreenshotSaveResponse,
+        )
+
 
 class ScreenshotsResourceWithRawResponse:
     def __init__(self, screenshots: ScreenshotsResource) -> None:
@@ -564,6 +682,9 @@ class ScreenshotsResourceWithRawResponse:
         )
         self.list_all = to_raw_response_wrapper(
             screenshots.list_all,
+        )
+        self.save = to_raw_response_wrapper(
+            screenshots.save,
         )
 
 
@@ -586,6 +707,9 @@ class AsyncScreenshotsResourceWithRawResponse:
         self.list_all = async_to_raw_response_wrapper(
             screenshots.list_all,
         )
+        self.save = async_to_raw_response_wrapper(
+            screenshots.save,
+        )
 
 
 class ScreenshotsResourceWithStreamingResponse:
@@ -607,6 +731,9 @@ class ScreenshotsResourceWithStreamingResponse:
         self.list_all = to_streamed_response_wrapper(
             screenshots.list_all,
         )
+        self.save = to_streamed_response_wrapper(
+            screenshots.save,
+        )
 
 
 class AsyncScreenshotsResourceWithStreamingResponse:
@@ -627,4 +754,7 @@ class AsyncScreenshotsResourceWithStreamingResponse:
         )
         self.list_all = async_to_streamed_response_wrapper(
             screenshots.list_all,
+        )
+        self.save = async_to_streamed_response_wrapper(
+            screenshots.save,
         )

@@ -15,6 +15,7 @@ from mobilerun_sdk.types.compute import (
     FunctionSourceResponse,
     FunctionUpdateResponse,
     FunctionRetrieveResponse,
+    FunctionRuntimesResponse,
 )
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -50,6 +51,7 @@ class TestFunctions:
                 "hosts": ["string"],
                 "scopes": ["_lk___klzn__.____uu"],
             },
+            runtime_version="runtimeVersion",
         )
         assert_matches_type(FunctionCreateResponse, function, path=["response"])
 
@@ -257,6 +259,34 @@ class TestFunctions:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_runtimes(self, client: Mobilerun) -> None:
+        function = client.compute.functions.runtimes()
+        assert_matches_type(FunctionRuntimesResponse, function, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_runtimes(self, client: Mobilerun) -> None:
+        response = client.compute.functions.with_raw_response.runtimes()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        function = response.parse()
+        assert_matches_type(FunctionRuntimesResponse, function, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_runtimes(self, client: Mobilerun) -> None:
+        with client.compute.functions.with_streaming_response.runtimes() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            function = response.parse()
+            assert_matches_type(FunctionRuntimesResponse, function, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_method_source(self, client: Mobilerun) -> None:
         function = client.compute.functions.source(
             function_id="550e8400-e29b-41d4-a716-446655440000",
@@ -339,6 +369,7 @@ class TestAsyncFunctions:
                 "hosts": ["string"],
                 "scopes": ["_lk___klzn__.____uu"],
             },
+            runtime_version="runtimeVersion",
         )
         assert_matches_type(FunctionCreateResponse, function, path=["response"])
 
@@ -543,6 +574,34 @@ class TestAsyncFunctions:
             await async_client.compute.functions.with_raw_response.delete(
                 "",
             )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_runtimes(self, async_client: AsyncMobilerun) -> None:
+        function = await async_client.compute.functions.runtimes()
+        assert_matches_type(FunctionRuntimesResponse, function, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_runtimes(self, async_client: AsyncMobilerun) -> None:
+        response = await async_client.compute.functions.with_raw_response.runtimes()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        function = await response.parse()
+        assert_matches_type(FunctionRuntimesResponse, function, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_runtimes(self, async_client: AsyncMobilerun) -> None:
+        async with async_client.compute.functions.with_streaming_response.runtimes() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            function = await response.parse()
+            assert_matches_type(FunctionRuntimesResponse, function, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
