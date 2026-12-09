@@ -16,3 +16,7 @@ class ScheduledRunCreateParams(TypedDict, total=False):
     """RFC 3339 time with an offset; between one minute and 365 days from now."""
 
     payload: Dict[str, object]
+    """For schedule flows, payload fields override stored inputs for this run only.
+
+    Other stored fields are kept.
+    """

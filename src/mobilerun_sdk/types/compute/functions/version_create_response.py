@@ -14,11 +14,14 @@ __all__ = [
     "DataAPIKey",
     "DataAPIKeyPermissions",
     "DataAPIKeyFull",
+    "DataFile",
+    "DataFileAttachedTo",
     "DataInspectError",
     "DataInspectErrorError",
     "DataInspectErrorErrorRepair",
     "DataManifest",
     "DataManifestCredential",
+    "DataRequires",
 ]
 
 
@@ -31,6 +34,56 @@ class DataAPIKeyFull(BaseModel):
 
 
 DataAPIKey: TypeAlias = Union[DataAPIKeyPermissions, DataAPIKeyFull]
+
+
+class DataFileAttachedTo(BaseModel):
+    id: str
+
+    type: str
+
+
+class DataFile(BaseModel):
+    """
+    The stored source of this version, as files-api describes it; null when there is none.
+    """
+
+    id: str
+
+    attached_to: Optional[DataFileAttachedTo] = FieldInfo(alias="attachedTo", default=None)
+
+    billed: bool
+
+    created_at: datetime = FieldInfo(alias="createdAt")
+
+    created_by: Optional[str] = FieldInfo(alias="createdBy", default=None)
+
+    deletable: bool
+    """Whether the owner may delete this File through DELETE /files/{id}"""
+
+    deleted_at: Optional[datetime] = FieldInfo(alias="deletedAt", default=None)
+
+    delete_reason: Optional[Literal["expired", "user", "resource", "abandoned"]] = FieldInfo(
+        alias="deleteReason", default=None
+    )
+
+    expires_at: Optional[datetime] = FieldInfo(alias="expiresAt", default=None)
+
+    filename: str
+
+    md5: Optional[str] = None
+
+    mime_type: str = FieldInfo(alias="mimeType")
+
+    purpose: str
+    """Purpose name, see the purposes list."""
+
+    size_bytes: float = FieldInfo(alias="sizeBytes")
+
+    source: Literal["user", "agent", "workflow", "system"]
+
+    status: Literal["pending", "ready", "deleting", "deleted"]
+
+    url: str
 
 
 class DataInspectErrorErrorRepair(BaseModel):
@@ -71,10 +124,52 @@ class DataManifest(BaseModel):
     scopes: Optional[List[str]] = None
 
 
+class DataRequires(BaseModel):
+    """
+    What the function declares it needs; null for a version inspected by an older runtime.
+    """
+
+    credentials: List[str]
+    """Package names of the vault credentials the function reads, sorted and unique."""
+
+    device: bool
+    """The function needs a device; a run without one is refused."""
+
+    mailbox: bool
+    """The function uses a mailbox."""
+
+    proxy: bool
+    """The function uses a proxy."""
+
+    tasks: bool
+    """The function starts tasks."""
+
+    ai: Optional[bool] = None
+    """The function calls the platform AI; usage is billed to the run organization."""
+
+    mailbox_label: Optional[str] = FieldInfo(alias="mailboxLabel", default=None)
+    """
+    Label of the mailbox the function binds with binding(label=...); absent when it
+    takes the owner's only mailbox or uses none.
+    """
+
+
 class Data(BaseModel):
     api_key: DataAPIKey = FieldInfo(alias="apiKey")
 
+    contract_sha256: Optional[str] = FieldInfo(alias="contractSha256", default=None)
+    """
+    SHA-256 of the RFC 8785 contract (apiKey, datasetKey, inputSchema, manifest,
+    outputKind, outputSchema, requires); null until the version is ready.
+    """
+
     created_at: datetime = FieldInfo(alias="createdAt")
+
+    file: Optional[DataFile] = None
+    """
+    The stored source of this version, as files-api describes it; null when there is
+    none.
+    """
 
     function_id: str = FieldInfo(alias="functionId")
 
@@ -84,15 +179,29 @@ class Data(BaseModel):
 
     manifest: DataManifest
 
+    manifest_sha256: str = FieldInfo(alias="manifestSha256")
+    """SHA-256 of the manifest in A1 v2 canonical bytes (code-point key order, ASCII)."""
+
     output_kind: Optional[str] = FieldInfo(alias="outputKind", default=None)
 
     output_schema: Optional[Dict[str, object]] = FieldInfo(alias="outputSchema", default=None)
 
+    requires: Optional[DataRequires] = None
+    """
+    What the function declares it needs; null for a version inspected by an older
+    runtime.
+    """
+
     runtime_version: Optional[str] = FieldInfo(alias="runtimeVersion", default=None)
+    """
+    The runtime this version is pinned to; null for a version created before
+    pinning.
+    """
 
     sha256: str
 
     size_bytes: int = FieldInfo(alias="sizeBytes")
+    """Deprecated: use file.sizeBytes."""
 
     status: Literal["pending_inspection", "ready", "rejected"]
 
@@ -100,4 +209,4 @@ class Data(BaseModel):
 
 
 class VersionCreateResponse(BaseModel):
-    data: Optional[Data] = None
+    data: Data

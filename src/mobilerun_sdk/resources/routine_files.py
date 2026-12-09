@@ -200,7 +200,10 @@ class RoutineFilesResource(SyncAPIResource):
     ) -> None:
         """
         Redirects (302) to a time-limited (at most 5 minutes) download URL for the file.
-        404 when the file does not exist or belongs to someone else.
+        404 `file_not_found` when the file does not exist or belongs to someone else;
+        410 `file_gone` when it existed and is no longer available; 503
+        `storage_unavailable` (with `Retry-After`) when storage cannot answer now,
+        `storage_not_configured` (no `Retry-After`) when storage is not set up.
 
         Args:
           extra_headers: Send extra headers
@@ -446,7 +449,10 @@ class AsyncRoutineFilesResource(AsyncAPIResource):
     ) -> None:
         """
         Redirects (302) to a time-limited (at most 5 minutes) download URL for the file.
-        404 when the file does not exist or belongs to someone else.
+        404 `file_not_found` when the file does not exist or belongs to someone else;
+        410 `file_gone` when it existed and is no longer available; 503
+        `storage_unavailable` (with `Retry-After`) when storage cannot answer now,
+        `storage_not_configured` (no `Retry-After`) when storage is not set up.
 
         Args:
           extra_headers: Send extra headers

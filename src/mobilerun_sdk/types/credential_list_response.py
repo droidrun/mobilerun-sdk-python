@@ -102,6 +102,8 @@ ItemLink: TypeAlias = Union[ItemLinkUnionMember0, ItemLinkUnionMember1]
 
 
 class Item(BaseModel):
+    id: str
+
     created_by: Optional[str] = FieldInfo(alias="createdBy", default=None)
 
     credential_name: str = FieldInfo(alias="credentialName")
@@ -113,6 +115,7 @@ class Item(BaseModel):
     package_name: str = FieldInfo(alias="packageName")
 
     secret_path: str = FieldInfo(alias="secretPath")
+    """Opaque legacy pair reference; not a physical storage address."""
 
     user_id: Optional[str] = FieldInfo(alias="userId", default=None)
     """Deprecated: use createdBy (same value — the creating actor).
