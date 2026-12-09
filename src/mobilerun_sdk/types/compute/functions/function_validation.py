@@ -8,7 +8,7 @@ from pydantic import Field as FieldInfo
 
 from ...._models import BaseModel
 
-__all__ = ["FunctionValidation", "Error", "ErrorRepair", "Warning", "WarningRepair"]
+__all__ = ["FunctionValidation", "Error", "ErrorRepair", "Warning", "WarningRepair", "Requires"]
 
 
 class ErrorRepair(BaseModel):
@@ -43,6 +43,34 @@ class Warning(BaseModel):
     repair: Optional[WarningRepair] = None
 
 
+class Requires(BaseModel):
+    """What the function declares it needs; null for an older runtime."""
+
+    credentials: List[str]
+    """Package names of the vault credentials the function reads, sorted and unique."""
+
+    device: bool
+    """The function needs a device; a run without one is refused."""
+
+    mailbox: bool
+    """The function uses a mailbox."""
+
+    proxy: bool
+    """The function uses a proxy."""
+
+    tasks: bool
+    """The function starts tasks."""
+
+    ai: Optional[bool] = None
+    """The function calls the platform AI; usage is billed to the run organization."""
+
+    mailbox_label: Optional[str] = FieldInfo(alias="mailboxLabel", default=None)
+    """
+    Label of the mailbox the function binds with binding(label=...); absent when it
+    takes the owner's only mailbox or uses none.
+    """
+
+
 class FunctionValidation(BaseModel):
     id: str
 
@@ -63,6 +91,9 @@ class FunctionValidation(BaseModel):
     output_kind: Optional[Literal["value", "dataset", "none"]] = FieldInfo(alias="outputKind", default=None)
 
     output_schema: Optional[Dict[str, object]] = FieldInfo(alias="outputSchema", default=None)
+
+    requires: Optional[Requires] = None
+    """What the function declares it needs; null for an older runtime."""
 
     runtime_version: Optional[str] = FieldInfo(alias="runtimeVersion", default=None)
 
