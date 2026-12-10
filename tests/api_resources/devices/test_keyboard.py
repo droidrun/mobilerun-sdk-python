@@ -141,7 +141,6 @@ class TestKeyboard:
             completion_mode="accepted",
             error_rate=0,
             humanize=True,
-            stealth=True,
             wpm=0,
             x_device_display_id=0,
         )
@@ -316,7 +315,6 @@ class TestAsyncKeyboard:
             completion_mode="accepted",
             error_rate=0,
             humanize=True,
-            stealth=True,
             wpm=0,
             x_device_display_id=0,
         )
