@@ -84,7 +84,7 @@ class TestActionCatalog:
             page=1,
             page_size=1,
             profile="agent_routine",
-            service="tasks_api",
+            service="service",
         )
         assert_matches_type(ActionCatalogListResponse, action_catalog, path=["response"])
 
@@ -180,7 +180,7 @@ class TestAsyncActionCatalog:
             page=1,
             page_size=1,
             profile="agent_routine",
-            service="tasks_api",
+            service="service",
         )
         assert_matches_type(ActionCatalogListResponse, action_catalog, path=["response"])
 

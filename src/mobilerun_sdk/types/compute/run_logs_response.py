@@ -13,6 +13,7 @@ class Data(BaseModel):
     expires_at: datetime = FieldInfo(alias="expiresAt")
 
     size_bytes: int = FieldInfo(alias="sizeBytes")
+    """Deprecated: use FunctionRun.logFile.sizeBytes."""
 
     url: str
 

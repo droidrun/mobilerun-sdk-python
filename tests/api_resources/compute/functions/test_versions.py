@@ -47,6 +47,7 @@ class TestVersions:
                 "hosts": ["string"],
                 "scopes": ["_lk___klzn__.____uu"],
             },
+            runtime_version="runtimeVersion",
         )
         assert_matches_type(VersionCreateResponse, version, path=["response"])
 
@@ -91,7 +92,7 @@ class TestVersions:
     @parametrize
     def test_method_retrieve(self, client: Mobilerun) -> None:
         version = client.compute.functions.versions.retrieve(
-            version=1,
+            version="latest",
             function_id="550e8400-e29b-41d4-a716-446655440000",
         )
         assert_matches_type(VersionRetrieveResponse, version, path=["response"])
@@ -100,7 +101,7 @@ class TestVersions:
     @parametrize
     def test_raw_response_retrieve(self, client: Mobilerun) -> None:
         response = client.compute.functions.versions.with_raw_response.retrieve(
-            version=1,
+            version="latest",
             function_id="550e8400-e29b-41d4-a716-446655440000",
         )
 
@@ -113,7 +114,7 @@ class TestVersions:
     @parametrize
     def test_streaming_response_retrieve(self, client: Mobilerun) -> None:
         with client.compute.functions.versions.with_streaming_response.retrieve(
-            version=1,
+            version="latest",
             function_id="550e8400-e29b-41d4-a716-446655440000",
         ) as response:
             assert not response.is_closed
@@ -129,7 +130,7 @@ class TestVersions:
     def test_path_params_retrieve(self, client: Mobilerun) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `function_id` but received ''"):
             client.compute.functions.versions.with_raw_response.retrieve(
-                version=1,
+                version="latest",
                 function_id="",
             )
 
@@ -263,6 +264,7 @@ class TestAsyncVersions:
                 "hosts": ["string"],
                 "scopes": ["_lk___klzn__.____uu"],
             },
+            runtime_version="runtimeVersion",
         )
         assert_matches_type(VersionCreateResponse, version, path=["response"])
 
@@ -307,7 +309,7 @@ class TestAsyncVersions:
     @parametrize
     async def test_method_retrieve(self, async_client: AsyncMobilerun) -> None:
         version = await async_client.compute.functions.versions.retrieve(
-            version=1,
+            version="latest",
             function_id="550e8400-e29b-41d4-a716-446655440000",
         )
         assert_matches_type(VersionRetrieveResponse, version, path=["response"])
@@ -316,7 +318,7 @@ class TestAsyncVersions:
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncMobilerun) -> None:
         response = await async_client.compute.functions.versions.with_raw_response.retrieve(
-            version=1,
+            version="latest",
             function_id="550e8400-e29b-41d4-a716-446655440000",
         )
 
@@ -329,7 +331,7 @@ class TestAsyncVersions:
     @parametrize
     async def test_streaming_response_retrieve(self, async_client: AsyncMobilerun) -> None:
         async with async_client.compute.functions.versions.with_streaming_response.retrieve(
-            version=1,
+            version="latest",
             function_id="550e8400-e29b-41d4-a716-446655440000",
         ) as response:
             assert not response.is_closed
@@ -345,7 +347,7 @@ class TestAsyncVersions:
     async def test_path_params_retrieve(self, async_client: AsyncMobilerun) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `function_id` but received ''"):
             await async_client.compute.functions.versions.with_raw_response.retrieve(
-                version=1,
+                version="latest",
                 function_id="",
             )
 

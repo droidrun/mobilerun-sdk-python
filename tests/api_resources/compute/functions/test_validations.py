@@ -44,6 +44,7 @@ class TestValidations:
                 "hosts": ["string"],
                 "scopes": ["_lk___klzn__.____uu"],
             },
+            runtime_version="runtimeVersion",
         )
         assert_matches_type(ValidationCreateResponse, validation, path=["response"])
 
@@ -154,6 +155,7 @@ class TestAsyncValidations:
                 "hosts": ["string"],
                 "scopes": ["_lk___klzn__.____uu"],
             },
+            runtime_version="runtimeVersion",
         )
         assert_matches_type(ValidationCreateResponse, validation, path=["response"])
 
