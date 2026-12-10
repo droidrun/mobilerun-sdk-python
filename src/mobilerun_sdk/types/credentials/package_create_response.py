@@ -1,7 +1,5 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing_extensions import Literal
-
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
@@ -15,7 +13,3 @@ class Data(BaseModel):
 
 class PackageCreateResponse(BaseModel):
     data: Data
-
-    message: str
-
-    success: Literal[True]
