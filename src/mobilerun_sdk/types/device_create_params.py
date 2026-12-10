@@ -11,7 +11,7 @@ from .shared_params.location import Location
 from .shared_params.device_carrier import DeviceCarrier
 from .shared_params.device_identifiers import DeviceIdentifiers
 
-__all__ = ["DeviceCreateParams", "Proxy", "ProxyConnect", "ProxySocks5"]
+__all__ = ["DeviceCreateParams", "Proxy", "ProxyByo", "ProxyConnect", "ProxySocks5"]
 
 
 class DeviceCreateParams(TypedDict, total=False):
@@ -47,11 +47,12 @@ class DeviceCreateParams(TypedDict, total=False):
     template: str
     """Optional device template, e.g.
 
-    onboarding. The device gets the template's Android version and preinstalled apps
-    and is ready in seconds when a prepared phone is available; otherwise it boots
-    with the same setup. Country, name and proxy still come from this request.
-    Cannot be combined with profileId, apps or androidVersion. Omit it to create
-    from the request alone.
+    onboarding. The device gets the template's Android version, preinstalled apps
+    and, if the template sets one, its country, and is ready in seconds when a
+    prepared phone is available; otherwise it boots with the same setup. Name and
+    proxy still come from this request, and a country in the request body overrides
+    the template's. Cannot be combined with profileId, apps or androidVersion. Omit
+    it to create from the request alone.
     """
 
     android_version: Annotated[int, PropertyInfo(alias="androidVersion")]
@@ -77,6 +78,14 @@ class DeviceCreateParams(TypedDict, total=False):
     timezone: str
 
 
+class ProxyByo(TypedDict, total=False):
+    id: Required[str]
+    """
+    Id of a BYO proxy saved in your account (GET /proxies); its credentials are
+    fetched server-side.
+    """
+
+
 class ProxyConnect(TypedDict, total=False):
     id: str
     """Existing Mobilerun Connect proxy id; its credentials are fetched server-side."""
@@ -99,6 +108,8 @@ class ProxySocks5(TypedDict, total=False):
 
 
 class Proxy(TypedDict, total=False):
+    byo: ProxyByo
+
     connect: ProxyConnect
 
     name: str

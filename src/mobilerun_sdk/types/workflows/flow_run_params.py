@@ -19,3 +19,7 @@ class FlowRunParams(TypedDict, total=False):
     """
 
     payload: Dict[str, object]
+    """For schedule flows, payload fields override stored inputs for this run only.
+
+    Other stored fields are kept.
+    """
