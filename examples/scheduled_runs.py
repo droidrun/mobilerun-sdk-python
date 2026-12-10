@@ -2,7 +2,7 @@
 import sys
 from datetime import datetime, timezone, timedelta
 
-from mobilerun_sdk import MobilerunSDK
+from mobilerun_sdk import MobilerunSDK, omit
 from mobilerun_sdk.types.routines.scheduled_run_list_response import Item
 
 
@@ -11,7 +11,7 @@ def find_schedule(sdk: MobilerunSDK, flow_id: str, schedule_id: str, *, cancelle
     runs = sdk.api.routines.scheduled_runs
     page = 1
     while True:
-        result = runs.list(flow_id, page=page, status="all") if cancelled else runs.list(flow_id, page=page)
+        result = runs.list(flow_id, page=page, status="all" if cancelled else omit)
         for item in result.items:
             if item.id == schedule_id and (not cancelled or item.status == "cancelled"):
                 return item
