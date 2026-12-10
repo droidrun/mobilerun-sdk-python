@@ -37,6 +37,7 @@ from ._base_client import (
 
 if TYPE_CHECKING:
     from .resources import (
+        ai,
         apps,
         files,
         store,
@@ -50,15 +51,18 @@ if TYPE_CHECKING:
         proxies,
         identity,
         messages,
+        routines,
         webhooks,
         assistant,
         mailboxes,
         workflows,
         credentials,
+        marketplace,
         routine_files,
         stream_tokens,
     )
     from .resources.apps import AppsResource, AsyncAppsResource
+    from .resources.ai.ai import AIResource, AsyncAIResource
     from .resources.files import FilesResource, AsyncFilesResource
     from .resources.models import ModelsResource, AsyncModelsResource
     from .resources.proxies import ProxiesResource, AsyncProxiesResource
@@ -73,11 +77,13 @@ if TYPE_CHECKING:
     from .resources.devices.devices import DevicesResource, AsyncDevicesResource
     from .resources.numbers.numbers import NumbersResource, AsyncNumbersResource
     from .resources.messages.messages import MessagesResource, AsyncMessagesResource
+    from .resources.routines.routines import RoutinesResource, AsyncRoutinesResource
     from .resources.webhooks.webhooks import WebhooksResource, AsyncWebhooksResource
     from .resources.assistant.assistant import AssistantResource, AsyncAssistantResource
     from .resources.mailboxes.mailboxes import MailboxesResource, AsyncMailboxesResource
     from .resources.workflows.workflows import WorkflowsResource, AsyncWorkflowsResource
     from .resources.credentials.credentials import CredentialsResource, AsyncCredentialsResource
+    from .resources.marketplace.marketplace import MarketplaceResource, AsyncMarketplaceResource
 
 __all__ = [
     "Timeout",
@@ -152,6 +158,12 @@ class Mobilerun(SyncAPIClient):
         )
 
         self._idempotency_header = "Idempotency-Key"
+
+    @cached_property
+    def ai(self) -> AIResource:
+        from .resources.ai import AIResource
+
+        return AIResource(self)
 
     @cached_property
     def apps(self) -> AppsResource:
@@ -239,10 +251,22 @@ class Mobilerun(SyncAPIClient):
         return RoutineFilesResource(self)
 
     @cached_property
+    def routines(self) -> RoutinesResource:
+        from .resources.routines import RoutinesResource
+
+        return RoutinesResource(self)
+
+    @cached_property
     def files(self) -> FilesResource:
         from .resources.files import FilesResource
 
         return FilesResource(self)
+
+    @cached_property
+    def marketplace(self) -> MarketplaceResource:
+        from .resources.marketplace import MarketplaceResource
+
+        return MarketplaceResource(self)
 
     @cached_property
     def agents(self) -> AgentsResource:
@@ -461,6 +485,12 @@ class AsyncMobilerun(AsyncAPIClient):
         self._idempotency_header = "Idempotency-Key"
 
     @cached_property
+    def ai(self) -> AsyncAIResource:
+        from .resources.ai import AsyncAIResource
+
+        return AsyncAIResource(self)
+
+    @cached_property
     def apps(self) -> AsyncAppsResource:
         from .resources.apps import AsyncAppsResource
 
@@ -546,10 +576,22 @@ class AsyncMobilerun(AsyncAPIClient):
         return AsyncRoutineFilesResource(self)
 
     @cached_property
+    def routines(self) -> AsyncRoutinesResource:
+        from .resources.routines import AsyncRoutinesResource
+
+        return AsyncRoutinesResource(self)
+
+    @cached_property
     def files(self) -> AsyncFilesResource:
         from .resources.files import AsyncFilesResource
 
         return AsyncFilesResource(self)
+
+    @cached_property
+    def marketplace(self) -> AsyncMarketplaceResource:
+        from .resources.marketplace import AsyncMarketplaceResource
+
+        return AsyncMarketplaceResource(self)
 
     @cached_property
     def agents(self) -> AsyncAgentsResource:
@@ -712,6 +754,12 @@ class MobilerunWithRawResponse:
         self._client = client
 
     @cached_property
+    def ai(self) -> ai.AIResourceWithRawResponse:
+        from .resources.ai import AIResourceWithRawResponse
+
+        return AIResourceWithRawResponse(self._client.ai)
+
+    @cached_property
     def apps(self) -> apps.AppsResourceWithRawResponse:
         from .resources.apps import AppsResourceWithRawResponse
 
@@ -797,10 +845,22 @@ class MobilerunWithRawResponse:
         return RoutineFilesResourceWithRawResponse(self._client.routine_files)
 
     @cached_property
+    def routines(self) -> routines.RoutinesResourceWithRawResponse:
+        from .resources.routines import RoutinesResourceWithRawResponse
+
+        return RoutinesResourceWithRawResponse(self._client.routines)
+
+    @cached_property
     def files(self) -> files.FilesResourceWithRawResponse:
         from .resources.files import FilesResourceWithRawResponse
 
         return FilesResourceWithRawResponse(self._client.files)
+
+    @cached_property
+    def marketplace(self) -> marketplace.MarketplaceResourceWithRawResponse:
+        from .resources.marketplace import MarketplaceResourceWithRawResponse
+
+        return MarketplaceResourceWithRawResponse(self._client.marketplace)
 
     @cached_property
     def agents(self) -> agents.AgentsResourceWithRawResponse:
@@ -838,6 +898,12 @@ class AsyncMobilerunWithRawResponse:
 
     def __init__(self, client: AsyncMobilerun) -> None:
         self._client = client
+
+    @cached_property
+    def ai(self) -> ai.AsyncAIResourceWithRawResponse:
+        from .resources.ai import AsyncAIResourceWithRawResponse
+
+        return AsyncAIResourceWithRawResponse(self._client.ai)
 
     @cached_property
     def apps(self) -> apps.AsyncAppsResourceWithRawResponse:
@@ -925,10 +991,22 @@ class AsyncMobilerunWithRawResponse:
         return AsyncRoutineFilesResourceWithRawResponse(self._client.routine_files)
 
     @cached_property
+    def routines(self) -> routines.AsyncRoutinesResourceWithRawResponse:
+        from .resources.routines import AsyncRoutinesResourceWithRawResponse
+
+        return AsyncRoutinesResourceWithRawResponse(self._client.routines)
+
+    @cached_property
     def files(self) -> files.AsyncFilesResourceWithRawResponse:
         from .resources.files import AsyncFilesResourceWithRawResponse
 
         return AsyncFilesResourceWithRawResponse(self._client.files)
+
+    @cached_property
+    def marketplace(self) -> marketplace.AsyncMarketplaceResourceWithRawResponse:
+        from .resources.marketplace import AsyncMarketplaceResourceWithRawResponse
+
+        return AsyncMarketplaceResourceWithRawResponse(self._client.marketplace)
 
     @cached_property
     def agents(self) -> agents.AsyncAgentsResourceWithRawResponse:
@@ -966,6 +1044,12 @@ class MobilerunWithStreamedResponse:
 
     def __init__(self, client: Mobilerun) -> None:
         self._client = client
+
+    @cached_property
+    def ai(self) -> ai.AIResourceWithStreamingResponse:
+        from .resources.ai import AIResourceWithStreamingResponse
+
+        return AIResourceWithStreamingResponse(self._client.ai)
 
     @cached_property
     def apps(self) -> apps.AppsResourceWithStreamingResponse:
@@ -1053,10 +1137,22 @@ class MobilerunWithStreamedResponse:
         return RoutineFilesResourceWithStreamingResponse(self._client.routine_files)
 
     @cached_property
+    def routines(self) -> routines.RoutinesResourceWithStreamingResponse:
+        from .resources.routines import RoutinesResourceWithStreamingResponse
+
+        return RoutinesResourceWithStreamingResponse(self._client.routines)
+
+    @cached_property
     def files(self) -> files.FilesResourceWithStreamingResponse:
         from .resources.files import FilesResourceWithStreamingResponse
 
         return FilesResourceWithStreamingResponse(self._client.files)
+
+    @cached_property
+    def marketplace(self) -> marketplace.MarketplaceResourceWithStreamingResponse:
+        from .resources.marketplace import MarketplaceResourceWithStreamingResponse
+
+        return MarketplaceResourceWithStreamingResponse(self._client.marketplace)
 
     @cached_property
     def agents(self) -> agents.AgentsResourceWithStreamingResponse:
@@ -1094,6 +1190,12 @@ class AsyncMobilerunWithStreamedResponse:
 
     def __init__(self, client: AsyncMobilerun) -> None:
         self._client = client
+
+    @cached_property
+    def ai(self) -> ai.AsyncAIResourceWithStreamingResponse:
+        from .resources.ai import AsyncAIResourceWithStreamingResponse
+
+        return AsyncAIResourceWithStreamingResponse(self._client.ai)
 
     @cached_property
     def apps(self) -> apps.AsyncAppsResourceWithStreamingResponse:
@@ -1181,10 +1283,22 @@ class AsyncMobilerunWithStreamedResponse:
         return AsyncRoutineFilesResourceWithStreamingResponse(self._client.routine_files)
 
     @cached_property
+    def routines(self) -> routines.AsyncRoutinesResourceWithStreamingResponse:
+        from .resources.routines import AsyncRoutinesResourceWithStreamingResponse
+
+        return AsyncRoutinesResourceWithStreamingResponse(self._client.routines)
+
+    @cached_property
     def files(self) -> files.AsyncFilesResourceWithStreamingResponse:
         from .resources.files import AsyncFilesResourceWithStreamingResponse
 
         return AsyncFilesResourceWithStreamingResponse(self._client.files)
+
+    @cached_property
+    def marketplace(self) -> marketplace.AsyncMarketplaceResourceWithStreamingResponse:
+        from .resources.marketplace import AsyncMarketplaceResourceWithStreamingResponse
+
+        return AsyncMarketplaceResourceWithStreamingResponse(self._client.marketplace)
 
     @cached_property
     def agents(self) -> agents.AsyncAgentsResourceWithStreamingResponse:

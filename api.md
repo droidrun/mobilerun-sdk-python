@@ -14,6 +14,34 @@ from mobilerun_sdk.types import (
 )
 ```
 
+# AI
+
+## Models
+
+Types:
+
+```python
+from mobilerun_sdk.types.ai import ModelListResponse
+```
+
+Methods:
+
+- <code title="get /ai/models">client.ai.models.<a href="./src/mobilerun_sdk/resources/ai/models.py">list</a>() -> <a href="./src/mobilerun_sdk/types/ai/model_list_response.py">ModelListResponse</a></code>
+
+## Chat
+
+### Completions
+
+Types:
+
+```python
+from mobilerun_sdk.types.ai.chat import LlmProxyRequest, LlmProxyResponse
+```
+
+Methods:
+
+- <code title="post /ai/chat/completions">client.ai.chat.completions.<a href="./src/mobilerun_sdk/resources/ai/chat/completions.py">create</a>(\*\*<a href="src/mobilerun_sdk/types/ai/chat/completion_create_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/ai/chat/llm_proxy_response.py">LlmProxyResponse</a></code>
+
 # Apps
 
 Types:
@@ -201,6 +229,19 @@ Methods:
 - <code title="put /devices/{deviceId}/idle-timeout">client.devices.<a href="./src/mobilerun_sdk/resources/devices/devices.py">update_idle_timeout</a>(device_id, \*\*<a href="src/mobilerun_sdk/types/device_update_idle_timeout_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/device_update_idle_timeout_response.py">DeviceUpdateIdleTimeoutResponse</a></code>
 - <code title="get /devices/{deviceId}/wait">client.devices.<a href="./src/mobilerun_sdk/resources/devices/devices.py">wait_ready</a>(device_id) -> <a href="./src/mobilerun_sdk/types/device_wait_ready_response.py">DeviceWaitReadyResponse</a></code>
 
+## IdleTimeout
+
+Types:
+
+```python
+from mobilerun_sdk.types.devices import IdleTimeoutRetrieveResponse, IdleTimeoutUpdateResponse
+```
+
+Methods:
+
+- <code title="get /devices/idle-timeout">client.devices.idle_timeout.<a href="./src/mobilerun_sdk/resources/devices/idle_timeout.py">retrieve</a>() -> <a href="./src/mobilerun_sdk/types/devices/idle_timeout_retrieve_response.py">IdleTimeoutRetrieveResponse</a></code>
+- <code title="put /devices/idle-timeout">client.devices.idle_timeout.<a href="./src/mobilerun_sdk/resources/devices/idle_timeout.py">update</a>(\*\*<a href="src/mobilerun_sdk/types/devices/idle_timeout_update_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/devices/idle_timeout_update_response.py">IdleTimeoutUpdateResponse</a></code>
+
 ## Actions
 
 Types:
@@ -339,6 +380,7 @@ from mobilerun_sdk.types.devices import (
     ScreenshotListResponse,
     ScreenshotCaptureResponse,
     ScreenshotListAllResponse,
+    ScreenshotSaveResponse,
 )
 ```
 
@@ -349,6 +391,7 @@ Methods:
 - <code title="post /devices/{deviceId}/screenshots">client.devices.screenshots.<a href="./src/mobilerun_sdk/resources/devices/screenshots.py">capture</a>(device_id, \*\*<a href="src/mobilerun_sdk/types/devices/screenshot_capture_params.py">params</a>) -> str</code>
 - <code title="get /devices/{deviceId}/screenshots/{screenshotId}/image">client.devices.screenshots.<a href="./src/mobilerun_sdk/resources/devices/screenshots.py">image</a>(screenshot_id, \*, device_id) -> None</code>
 - <code title="get /devices/screenshots">client.devices.screenshots.<a href="./src/mobilerun_sdk/resources/devices/screenshots.py">list_all</a>(\*\*<a href="src/mobilerun_sdk/types/devices/screenshot_list_all_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/devices/screenshot_list_all_response.py">ScreenshotListAllResponse</a></code>
+- <code title="post /devices/{deviceId}/screenshots/save">client.devices.screenshots.<a href="./src/mobilerun_sdk/resources/devices/screenshots.py">save</a>(device_id, \*\*<a href="src/mobilerun_sdk/types/devices/screenshot_save_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/devices/screenshot_save_response.py">ScreenshotSaveResponse</a></code>
 
 ## State
 
@@ -599,6 +642,7 @@ from mobilerun_sdk.types.compute import (
     FunctionRetrieveResponse,
     FunctionUpdateResponse,
     FunctionListResponse,
+    FunctionRuntimesResponse,
     FunctionSourceResponse,
 )
 ```
@@ -610,6 +654,7 @@ Methods:
 - <code title="patch /compute/functions/{functionId}">client.compute.functions.<a href="./src/mobilerun_sdk/resources/compute/functions/functions.py">update</a>(function_id, \*\*<a href="src/mobilerun_sdk/types/compute/function_update_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/compute/function_update_response.py">FunctionUpdateResponse</a></code>
 - <code title="get /compute/functions">client.compute.functions.<a href="./src/mobilerun_sdk/resources/compute/functions/functions.py">list</a>(\*\*<a href="src/mobilerun_sdk/types/compute/function_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/compute/function_list_response.py">FunctionListResponse</a></code>
 - <code title="delete /compute/functions/{functionId}">client.compute.functions.<a href="./src/mobilerun_sdk/resources/compute/functions/functions.py">delete</a>(function_id) -> None</code>
+- <code title="get /compute/functions/runtimes">client.compute.functions.<a href="./src/mobilerun_sdk/resources/compute/functions/functions.py">runtimes</a>() -> <a href="./src/mobilerun_sdk/types/compute/function_runtimes_response.py">FunctionRuntimesResponse</a></code>
 - <code title="get /compute/functions/{functionId}/source">client.compute.functions.<a href="./src/mobilerun_sdk/resources/compute/functions/functions.py">source</a>(function_id, \*\*<a href="src/mobilerun_sdk/types/compute/function_source_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/compute/function_source_response.py">FunctionSourceResponse</a></code>
 
 ### Validations
@@ -1230,30 +1275,254 @@ Methods:
 - <code title="get /routine-files/{fileId}/download">client.routine_files.<a href="./src/mobilerun_sdk/resources/routine_files.py">download</a>(file_id) -> None</code>
 - <code title="get /routine-files/folders">client.routine_files.<a href="./src/mobilerun_sdk/resources/routine_files.py">list_folders</a>(\*\*<a href="src/mobilerun_sdk/types/routine_file_list_folders_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_file_list_folders_response.py">RoutineFileListFoldersResponse</a></code>
 
-# Files
+# Routines
 
 Types:
 
 ```python
 from mobilerun_sdk.types import (
-    FileUpdateResponse,
-    FileListResponse,
-    FileDeleteResponse,
-    FileCancelPendingResponse,
-    FileConfirmResponse,
-    FileUploadURLResponse,
+    RoutineCreateResponse,
+    RoutineRetrieveResponse,
+    RoutineUpdateResponse,
+    RoutineListResponse,
+    RoutineDeleteResponse,
+    RoutineActivateResponse,
+    RoutineCapacityResponse,
+    RoutineCloneResponse,
+    RoutineDryRunResponse,
+    RoutineRunResponse,
+    RoutineTemplateContextResponse,
+    RoutineUnblockResponse,
+    RoutineValidateResponse,
+    RoutineVerifyResponse,
 )
 ```
 
 Methods:
 
-- <code title="patch /agents/files/{fileId}">client.files.<a href="./src/mobilerun_sdk/resources/files.py">update</a>(file_id, \*\*<a href="src/mobilerun_sdk/types/file_update_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/file_update_response.py">FileUpdateResponse</a></code>
-- <code title="get /agents/files">client.files.<a href="./src/mobilerun_sdk/resources/files.py">list</a>(\*\*<a href="src/mobilerun_sdk/types/file_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/file_list_response.py">FileListResponse</a></code>
-- <code title="delete /agents/files/{fileId}">client.files.<a href="./src/mobilerun_sdk/resources/files.py">delete</a>(file_id) -> <a href="./src/mobilerun_sdk/types/file_delete_response.py">FileDeleteResponse</a></code>
-- <code title="delete /agents/files/{fileId}/pending">client.files.<a href="./src/mobilerun_sdk/resources/files.py">cancel_pending</a>(file_id) -> <a href="./src/mobilerun_sdk/types/file_cancel_pending_response.py">FileCancelPendingResponse</a></code>
-- <code title="post /agents/files/{fileId}/confirm">client.files.<a href="./src/mobilerun_sdk/resources/files.py">confirm</a>(file_id) -> <a href="./src/mobilerun_sdk/types/file_confirm_response.py">FileConfirmResponse</a></code>
-- <code title="get /agents/files/{fileId}/download">client.files.<a href="./src/mobilerun_sdk/resources/files.py">download</a>(file_id) -> None</code>
-- <code title="post /agents/files/upload-url">client.files.<a href="./src/mobilerun_sdk/resources/files.py">upload_url</a>(\*\*<a href="src/mobilerun_sdk/types/file_upload_url_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/file_upload_url_response.py">FileUploadURLResponse</a></code>
+- <code title="post /routines">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">create</a>(\*\*<a href="src/mobilerun_sdk/types/routine_create_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_create_response.py">RoutineCreateResponse</a></code>
+- <code title="get /routines/{flowId}">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">retrieve</a>(flow_id) -> <a href="./src/mobilerun_sdk/types/routine_retrieve_response.py">RoutineRetrieveResponse</a></code>
+- <code title="patch /routines/{flowId}">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">update</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routine_update_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_update_response.py">RoutineUpdateResponse</a></code>
+- <code title="get /routines">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">list</a>(\*\*<a href="src/mobilerun_sdk/types/routine_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_list_response.py">RoutineListResponse</a></code>
+- <code title="delete /routines/{flowId}">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">delete</a>(flow_id) -> <a href="./src/mobilerun_sdk/types/routine_delete_response.py">RoutineDeleteResponse</a></code>
+- <code title="post /routines/{flowId}/activate">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">activate</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routine_activate_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_activate_response.py">RoutineActivateResponse</a></code>
+- <code title="get /routines/capacity">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">capacity</a>(\*\*<a href="src/mobilerun_sdk/types/routine_capacity_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_capacity_response.py">RoutineCapacityResponse</a></code>
+- <code title="post /routines/{flowId}/clone">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">clone</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routine_clone_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_clone_response.py">RoutineCloneResponse</a></code>
+- <code title="post /routines/{flowId}/dry-run">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">dry_run</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routine_dry_run_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_dry_run_response.py">RoutineDryRunResponse</a></code>
+- <code title="post /routines/{flowId}/run">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">run</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routine_run_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_run_response.py">RoutineRunResponse</a></code>
+- <code title="get /routines/template-context">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">template_context</a>(\*\*<a href="src/mobilerun_sdk/types/routine_template_context_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_template_context_response.py">RoutineTemplateContextResponse</a></code>
+- <code title="post /routines/{flowId}/unblock">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">unblock</a>(flow_id) -> <a href="./src/mobilerun_sdk/types/routine_unblock_response.py">RoutineUnblockResponse</a></code>
+- <code title="post /routines/validate">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">validate</a>(\*\*<a href="src/mobilerun_sdk/types/routine_validate_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_validate_response.py">RoutineValidateResponse</a></code>
+- <code title="post /routines/{flowId}/verify">client.routines.<a href="./src/mobilerun_sdk/resources/routines/routines.py">verify</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routine_verify_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routine_verify_response.py">RoutineVerifyResponse</a></code>
+
+## Runs
+
+Types:
+
+```python
+from mobilerun_sdk.types.routines import (
+    RunRetrieveResponse,
+    RunListResponse,
+    RunAbortResponse,
+    RunMetricsResponse,
+)
+```
+
+Methods:
+
+- <code title="get /routines/runs/{executionId}">client.routines.runs.<a href="./src/mobilerun_sdk/resources/routines/runs.py">retrieve</a>(execution_id, \*\*<a href="src/mobilerun_sdk/types/routines/run_retrieve_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/run_retrieve_response.py">RunRetrieveResponse</a></code>
+- <code title="get /routines/runs">client.routines.runs.<a href="./src/mobilerun_sdk/resources/routines/runs.py">list</a>(\*\*<a href="src/mobilerun_sdk/types/routines/run_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/run_list_response.py">RunListResponse</a></code>
+- <code title="post /routines/runs/{executionId}/abort">client.routines.runs.<a href="./src/mobilerun_sdk/resources/routines/runs.py">abort</a>(execution_id) -> <a href="./src/mobilerun_sdk/types/routines/run_abort_response.py">RunAbortResponse</a></code>
+- <code title="get /routines/runs/metrics">client.routines.runs.<a href="./src/mobilerun_sdk/resources/routines/runs.py">metrics</a>(\*\*<a href="src/mobilerun_sdk/types/routines/run_metrics_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/run_metrics_response.py">RunMetricsResponse</a></code>
+- <code title="get /routines/runs/{executionId}/screenshots/{screenshotId}">client.routines.runs.<a href="./src/mobilerun_sdk/resources/routines/runs.py">screenshot</a>(screenshot_id, \*, execution_id) -> None</code>
+
+## Batches
+
+Types:
+
+```python
+from mobilerun_sdk.types.routines import (
+    Batch,
+    BatchCondition,
+    BatchCounts,
+    BatchItem,
+    BatchItemResult,
+    BatchItemWithResult,
+    BatchCreateResponse,
+    BatchRetrieveResponse,
+    BatchUpdateResponse,
+    BatchListResponse,
+    BatchCancelResponse,
+    BatchListItemsResponse,
+)
+```
+
+Methods:
+
+- <code title="post /routines/{flowId}/batches">client.routines.batches.<a href="./src/mobilerun_sdk/resources/routines/batches.py">create</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/batch_create_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/batch_create_response.py">BatchCreateResponse</a></code>
+- <code title="get /routines/{flowId}/batches/{batchId}">client.routines.batches.<a href="./src/mobilerun_sdk/resources/routines/batches.py">retrieve</a>(batch_id, \*, flow_id) -> <a href="./src/mobilerun_sdk/types/routines/batch_retrieve_response.py">BatchRetrieveResponse</a></code>
+- <code title="patch /routines/{flowId}/batches/{batchId}">client.routines.batches.<a href="./src/mobilerun_sdk/resources/routines/batches.py">update</a>(batch_id, \*, flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/batch_update_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/batch_update_response.py">BatchUpdateResponse</a></code>
+- <code title="get /routines/{flowId}/batches">client.routines.batches.<a href="./src/mobilerun_sdk/resources/routines/batches.py">list</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/batch_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/batch_list_response.py">BatchListResponse</a></code>
+- <code title="post /routines/{flowId}/batches/{batchId}/cancel">client.routines.batches.<a href="./src/mobilerun_sdk/resources/routines/batches.py">cancel</a>(batch_id, \*, flow_id) -> <a href="./src/mobilerun_sdk/types/routines/batch_cancel_response.py">BatchCancelResponse</a></code>
+- <code title="get /routines/{flowId}/batches/{batchId}/items">client.routines.batches.<a href="./src/mobilerun_sdk/resources/routines/batches.py">list_items</a>(batch_id, \*, flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/batch_list_items_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/batch_list_items_response.py">BatchListItemsResponse</a></code>
+- <code title="get /routines/{flowId}/batches/{batchId}/results">client.routines.batches.<a href="./src/mobilerun_sdk/resources/routines/batches.py">results</a>(batch_id, \*, flow_id) -> <a href="./src/mobilerun_sdk/types/routines/batch_item_with_result.py">JSONLDecoder[BatchItemWithResult]</a></code>
+
+## ScheduledRuns
+
+Types:
+
+```python
+from mobilerun_sdk.types.routines import (
+    ScheduledRunCreateResponse,
+    ScheduledRunListResponse,
+    ScheduledRunCancelResponse,
+)
+```
+
+Methods:
+
+- <code title="post /routines/{flowId}/scheduled-runs">client.routines.scheduled_runs.<a href="./src/mobilerun_sdk/resources/routines/scheduled_runs.py">create</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/scheduled_run_create_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/scheduled_run_create_response.py">ScheduledRunCreateResponse</a></code>
+- <code title="get /routines/{flowId}/scheduled-runs">client.routines.scheduled_runs.<a href="./src/mobilerun_sdk/resources/routines/scheduled_runs.py">list</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/scheduled_run_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/scheduled_run_list_response.py">ScheduledRunListResponse</a></code>
+- <code title="post /routines/{flowId}/scheduled-runs/{scheduledRunId}/cancel">client.routines.scheduled_runs.<a href="./src/mobilerun_sdk/resources/routines/scheduled_runs.py">cancel</a>(scheduled_run_id, \*, flow_id) -> <a href="./src/mobilerun_sdk/types/routines/scheduled_run_cancel_response.py">ScheduledRunCancelResponse</a></code>
+
+## State
+
+Types:
+
+```python
+from mobilerun_sdk.types.routines import (
+    StateListResponse,
+    StateDeleteResponse,
+    StateListVersionsResponse,
+)
+```
+
+Methods:
+
+- <code title="get /routines/{flowId}/state">client.routines.state.<a href="./src/mobilerun_sdk/resources/routines/state.py">list</a>(flow_id) -> <a href="./src/mobilerun_sdk/types/routines/state_list_response.py">StateListResponse</a></code>
+- <code title="delete /routines/{flowId}/state/{key}">client.routines.state.<a href="./src/mobilerun_sdk/resources/routines/state.py">delete</a>(key, \*, flow_id) -> <a href="./src/mobilerun_sdk/types/routines/state_delete_response.py">StateDeleteResponse</a></code>
+- <code title="get /routines/{flowId}/state/{key}/versions">client.routines.state.<a href="./src/mobilerun_sdk/resources/routines/state.py">list_versions</a>(key, \*, flow_id) -> <a href="./src/mobilerun_sdk/types/routines/state_list_versions_response.py">StateListVersionsResponse</a></code>
+
+## Actions
+
+Types:
+
+```python
+from mobilerun_sdk.types.routines import (
+    ActionCreateResponse,
+    ActionListResponse,
+    ActionDeleteResponse,
+    ActionReplaceResponse,
+)
+```
+
+Methods:
+
+- <code title="post /routines/{flowId}/actions">client.routines.actions.<a href="./src/mobilerun_sdk/resources/routines/actions.py">create</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/action_create_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/action_create_response.py">ActionCreateResponse</a></code>
+- <code title="get /routines/{flowId}/actions">client.routines.actions.<a href="./src/mobilerun_sdk/resources/routines/actions.py">list</a>(flow_id) -> <a href="./src/mobilerun_sdk/types/routines/action_list_response.py">ActionListResponse</a></code>
+- <code title="delete /routines/{flowId}/actions/{flowActionId}">client.routines.actions.<a href="./src/mobilerun_sdk/resources/routines/actions.py">delete</a>(flow_action_id, \*, flow_id) -> <a href="./src/mobilerun_sdk/types/routines/action_delete_response.py">ActionDeleteResponse</a></code>
+- <code title="put /routines/{flowId}/actions">client.routines.actions.<a href="./src/mobilerun_sdk/resources/routines/actions.py">replace</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/action_replace_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/action_replace_response.py">ActionReplaceResponse</a></code>
+
+## Delivery
+
+Types:
+
+```python
+from mobilerun_sdk.types.routines import (
+    DeliveryRetrieveResponse,
+    DeliveryUpdateResponse,
+    DeliveryOptionsResponse,
+)
+```
+
+Methods:
+
+- <code title="get /routines/{flowId}/delivery">client.routines.delivery.<a href="./src/mobilerun_sdk/resources/routines/delivery.py">retrieve</a>(flow_id) -> <a href="./src/mobilerun_sdk/types/routines/delivery_retrieve_response.py">DeliveryRetrieveResponse</a></code>
+- <code title="patch /routines/{flowId}/delivery">client.routines.delivery.<a href="./src/mobilerun_sdk/resources/routines/delivery.py">update</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/delivery_update_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/delivery_update_response.py">DeliveryUpdateResponse</a></code>
+- <code title="get /routines/{flowId}/delivery-options">client.routines.delivery.<a href="./src/mobilerun_sdk/resources/routines/delivery.py">options</a>(flow_id) -> <a href="./src/mobilerun_sdk/types/routines/delivery_options_response.py">DeliveryOptionsResponse</a></code>
+
+## Repairs
+
+Types:
+
+```python
+from mobilerun_sdk.types.routines import RepairRetrieveResponse, RepairListResponse
+```
+
+Methods:
+
+- <code title="get /routines/{flowId}/repairs/{episodeId}">client.routines.repairs.<a href="./src/mobilerun_sdk/resources/routines/repairs.py">retrieve</a>(episode_id, \*, flow_id) -> <a href="./src/mobilerun_sdk/types/routines/repair_retrieve_response.py">RepairRetrieveResponse</a></code>
+- <code title="get /routines/{flowId}/repairs">client.routines.repairs.<a href="./src/mobilerun_sdk/resources/routines/repairs.py">list</a>(flow_id) -> <a href="./src/mobilerun_sdk/types/routines/repair_list_response.py">RepairListResponse</a></code>
+
+## Document
+
+Types:
+
+```python
+from mobilerun_sdk.types.routines import (
+    DocumentCreateResponse,
+    DocumentRetrieveResponse,
+    DocumentReplaceResponse,
+    DocumentSchemaResponse,
+    DocumentValidateResponse,
+)
+```
+
+Methods:
+
+- <code title="post /routines/document">client.routines.document.<a href="./src/mobilerun_sdk/resources/routines/document.py">create</a>(\*\*<a href="src/mobilerun_sdk/types/routines/document_create_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/document_create_response.py">DocumentCreateResponse</a></code>
+- <code title="get /routines/{flowId}/document">client.routines.document.<a href="./src/mobilerun_sdk/resources/routines/document.py">retrieve</a>(flow_id) -> <a href="./src/mobilerun_sdk/types/routines/document_retrieve_response.py">DocumentRetrieveResponse</a></code>
+- <code title="put /routines/{flowId}/document">client.routines.document.<a href="./src/mobilerun_sdk/resources/routines/document.py">replace</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/document_replace_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/document_replace_response.py">DocumentReplaceResponse</a></code>
+- <code title="get /routines/document-schema">client.routines.document.<a href="./src/mobilerun_sdk/resources/routines/document.py">schema</a>(\*\*<a href="src/mobilerun_sdk/types/routines/document_schema_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/document_schema_response.py">DocumentSchemaResponse</a></code>
+- <code title="post /routines/document/validate">client.routines.document.<a href="./src/mobilerun_sdk/resources/routines/document.py">validate</a>(\*\*<a href="src/mobilerun_sdk/types/routines/document_validate_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/document_validate_response.py">DocumentValidateResponse</a></code>
+
+# Files
+
+Types:
+
+```python
+from mobilerun_sdk.types import FileRetrieveResponse, FileListResponse, FileUsageResponse
+```
+
+Methods:
+
+- <code title="get /files/{id}">client.files.<a href="./src/mobilerun_sdk/resources/files.py">retrieve</a>(id) -> <a href="./src/mobilerun_sdk/types/file_retrieve_response.py">FileRetrieveResponse</a></code>
+- <code title="get /files">client.files.<a href="./src/mobilerun_sdk/resources/files.py">list</a>(\*\*<a href="src/mobilerun_sdk/types/file_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/file_list_response.py">FileListResponse</a></code>
+- <code title="delete /files/{id}">client.files.<a href="./src/mobilerun_sdk/resources/files.py">delete</a>(id) -> None</code>
+- <code title="get /files/{id}/contents">client.files.<a href="./src/mobilerun_sdk/resources/files.py">contents</a>(id) -> None</code>
+- <code title="get /files/usage">client.files.<a href="./src/mobilerun_sdk/resources/files.py">usage</a>() -> <a href="./src/mobilerun_sdk/types/file_usage_response.py">FileUsageResponse</a></code>
+
+# Marketplace
+
+## Functions
+
+Types:
+
+```python
+from mobilerun_sdk.types.marketplace import (
+    FunctionRetrieveResponse,
+    FunctionListResponse,
+    FunctionListVersionsResponse,
+)
+```
+
+Methods:
+
+- <code title="get /marketplace/functions/{slug}">client.marketplace.functions.<a href="./src/mobilerun_sdk/resources/marketplace/functions.py">retrieve</a>(slug) -> <a href="./src/mobilerun_sdk/types/marketplace/function_retrieve_response.py">FunctionRetrieveResponse</a></code>
+- <code title="get /marketplace/functions">client.marketplace.functions.<a href="./src/mobilerun_sdk/resources/marketplace/functions.py">list</a>(\*\*<a href="src/mobilerun_sdk/types/marketplace/function_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/marketplace/function_list_response.py">FunctionListResponse</a></code>
+- <code title="get /marketplace/functions/{slug}/versions">client.marketplace.functions.<a href="./src/mobilerun_sdk/resources/marketplace/functions.py">list_versions</a>(slug) -> <a href="./src/mobilerun_sdk/types/marketplace/function_list_versions_response.py">FunctionListVersionsResponse</a></code>
+
+## Installations
+
+Types:
+
+```python
+from mobilerun_sdk.types.marketplace import InstallationListResponse
+```
+
+Methods:
+
+- <code title="get /marketplace/installations">client.marketplace.installations.<a href="./src/mobilerun_sdk/resources/marketplace/installations.py">list</a>() -> <a href="./src/mobilerun_sdk/types/marketplace/installation_list_response.py">InstallationListResponse</a></code>
 
 # Agents
 
@@ -1286,12 +1555,27 @@ Methods:
 Types:
 
 ```python
-from mobilerun_sdk.types.agents import FileListResponse
+from mobilerun_sdk.types.agents import (
+    FileUpdateResponse,
+    FileListResponse,
+    FileDeleteResponse,
+    FileCancelPendingResponse,
+    FileConfirmResponse,
+    FileListAllResponse,
+    FileUploadURLResponse,
+)
 ```
 
 Methods:
 
+- <code title="patch /agents/files/{fileId}">client.agents.files.<a href="./src/mobilerun_sdk/resources/agents/files.py">update</a>(file_id, \*\*<a href="src/mobilerun_sdk/types/agents/file_update_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/agents/file_update_response.py">FileUpdateResponse</a></code>
 - <code title="get /agents/{agentId}/files">client.agents.files.<a href="./src/mobilerun_sdk/resources/agents/files.py">list</a>(agent_id, \*\*<a href="src/mobilerun_sdk/types/agents/file_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/agents/file_list_response.py">FileListResponse</a></code>
+- <code title="delete /agents/files/{fileId}">client.agents.files.<a href="./src/mobilerun_sdk/resources/agents/files.py">delete</a>(file_id) -> <a href="./src/mobilerun_sdk/types/agents/file_delete_response.py">FileDeleteResponse</a></code>
+- <code title="delete /agents/files/{fileId}/pending">client.agents.files.<a href="./src/mobilerun_sdk/resources/agents/files.py">cancel_pending</a>(file_id) -> <a href="./src/mobilerun_sdk/types/agents/file_cancel_pending_response.py">FileCancelPendingResponse</a></code>
+- <code title="post /agents/files/{fileId}/confirm">client.agents.files.<a href="./src/mobilerun_sdk/resources/agents/files.py">confirm</a>(file_id) -> <a href="./src/mobilerun_sdk/types/agents/file_confirm_response.py">FileConfirmResponse</a></code>
+- <code title="get /agents/files/{fileId}/download">client.agents.files.<a href="./src/mobilerun_sdk/resources/agents/files.py">download</a>(file_id) -> None</code>
+- <code title="get /agents/files">client.agents.files.<a href="./src/mobilerun_sdk/resources/agents/files.py">list_all</a>(\*\*<a href="src/mobilerun_sdk/types/agents/file_list_all_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/agents/file_list_all_response.py">FileListAllResponse</a></code>
+- <code title="post /agents/files/upload-url">client.agents.files.<a href="./src/mobilerun_sdk/resources/agents/files.py">upload_url</a>(\*\*<a href="src/mobilerun_sdk/types/agents/file_upload_url_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/agents/file_upload_url_response.py">FileUploadURLResponse</a></code>
 
 ## Conversations
 
@@ -1430,12 +1714,18 @@ Methods:
 Types:
 
 ```python
-from mobilerun_sdk.types.numbers import MessageListResponse, MessageSendResponse
+from mobilerun_sdk.types.numbers import (
+    MessageDeletion,
+    MessageListResponse,
+    MessageDeleteResponse,
+    MessageSendResponse,
+)
 ```
 
 Methods:
 
 - <code title="get /numbers/phones/{id}/messages">client.numbers.messages.<a href="./src/mobilerun_sdk/resources/numbers/messages.py">list</a>(id, \*\*<a href="src/mobilerun_sdk/types/numbers/message_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/numbers/message_list_response.py">MessageListResponse</a></code>
+- <code title="delete /numbers/messages/{id}">client.numbers.messages.<a href="./src/mobilerun_sdk/resources/numbers/messages.py">delete</a>(id) -> <a href="./src/mobilerun_sdk/types/numbers/message_delete_response.py">MessageDeleteResponse</a></code>
 - <code title="post /numbers/phones/{id}/messages">client.numbers.messages.<a href="./src/mobilerun_sdk/resources/numbers/messages.py">send</a>(id, \*\*<a href="src/mobilerun_sdk/types/numbers/message_send_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/numbers/message_send_response.py">MessageSendResponse</a></code>
 
 # Store
