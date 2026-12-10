@@ -72,6 +72,7 @@ from ...types import (
     device_summary_params,
     device_set_name_params,
     device_terminate_params,
+    device_state_history_params,
     device_update_idle_timeout_params,
 )
 from .actions import (
@@ -223,6 +224,7 @@ from ...types.device_set_name_response import DeviceSetNameResponse
 from ...types.device_wait_ready_response import DeviceWaitReadyResponse
 from ...types.device_fingerprint_response import DeviceFingerprintResponse
 from ...types.shared_params.device_carrier import DeviceCarrier
+from ...types.device_state_history_response import DeviceStateHistoryResponse
 from ...types.shared_params.device_identifiers import DeviceIdentifiers
 from ...types.device_update_idle_timeout_response import DeviceUpdateIdleTimeoutResponse
 from ...types.device_retrieve_capabilities_response import DeviceRetrieveCapabilitiesResponse
@@ -896,6 +898,53 @@ class DevicesResource(SyncAPIResource):
                 idempotency_key=idempotency_key,
             ),
             cast_to=DeviceSetNameResponse,
+        )
+
+    def state_history(
+        self,
+        *,
+        from_: Union[str, datetime],
+        to: Union[str, datetime],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DeviceStateHistoryResponse:
+        """
+        Returns state intervals and availability for the current owner within a window
+        of up to 90 days.
+
+        Args:
+          from_: Inclusive history window start.
+
+          to: Exclusive history window end.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get(
+            "/devices/state-history",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "from_": from_,
+                        "to": to,
+                    },
+                    device_state_history_params.DeviceStateHistoryParams,
+                ),
+            ),
+            cast_to=DeviceStateHistoryResponse,
         )
 
     def stop(
@@ -1823,6 +1872,53 @@ class AsyncDevicesResource(AsyncAPIResource):
             cast_to=DeviceSetNameResponse,
         )
 
+    async def state_history(
+        self,
+        *,
+        from_: Union[str, datetime],
+        to: Union[str, datetime],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DeviceStateHistoryResponse:
+        """
+        Returns state intervals and availability for the current owner within a window
+        of up to 90 days.
+
+        Args:
+          from_: Inclusive history window start.
+
+          to: Exclusive history window end.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._get(
+            "/devices/state-history",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "from_": from_,
+                        "to": to,
+                    },
+                    device_state_history_params.DeviceStateHistoryParams,
+                ),
+            ),
+            cast_to=DeviceStateHistoryResponse,
+        )
+
     async def stop(
         self,
         device_id: str,
@@ -2118,6 +2214,9 @@ class DevicesResourceWithRawResponse:
         self.set_name = to_raw_response_wrapper(
             devices.set_name,
         )
+        self.state_history = to_raw_response_wrapper(
+            devices.state_history,
+        )
         self.stop = to_raw_response_wrapper(
             devices.stop,
         )
@@ -2262,6 +2361,9 @@ class AsyncDevicesResourceWithRawResponse:
         )
         self.set_name = async_to_raw_response_wrapper(
             devices.set_name,
+        )
+        self.state_history = async_to_raw_response_wrapper(
+            devices.state_history,
         )
         self.stop = async_to_raw_response_wrapper(
             devices.stop,
@@ -2408,6 +2510,9 @@ class DevicesResourceWithStreamingResponse:
         self.set_name = to_streamed_response_wrapper(
             devices.set_name,
         )
+        self.state_history = to_streamed_response_wrapper(
+            devices.state_history,
+        )
         self.stop = to_streamed_response_wrapper(
             devices.stop,
         )
@@ -2552,6 +2657,9 @@ class AsyncDevicesResourceWithStreamingResponse:
         )
         self.set_name = async_to_streamed_response_wrapper(
             devices.set_name,
+        )
+        self.state_history = async_to_streamed_response_wrapper(
+            devices.state_history,
         )
         self.stop = async_to_streamed_response_wrapper(
             devices.stop,

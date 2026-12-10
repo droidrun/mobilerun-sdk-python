@@ -205,6 +205,7 @@ from mobilerun_sdk.types import (
     DeviceFingerprintResponse,
     DeviceRetrieveCapabilitiesResponse,
     DeviceSetNameResponse,
+    DeviceStateHistoryResponse,
     DeviceSummaryResponse,
     DeviceUpdateIdleTimeoutResponse,
     DeviceWaitReadyResponse,
@@ -223,6 +224,7 @@ Methods:
 - <code title="post /devices/{deviceId}/resume">client.devices.<a href="./src/mobilerun_sdk/resources/devices/devices.py">resume</a>(device_id) -> None</code>
 - <code title="get /devices/{deviceId}/capabilities">client.devices.<a href="./src/mobilerun_sdk/resources/devices/devices.py">retrieve_capabilities</a>(device_id) -> <a href="./src/mobilerun_sdk/types/device_retrieve_capabilities_response.py">DeviceRetrieveCapabilitiesResponse</a></code>
 - <code title="put /devices/{deviceId}/name">client.devices.<a href="./src/mobilerun_sdk/resources/devices/devices.py">set_name</a>(device_id, \*\*<a href="src/mobilerun_sdk/types/device_set_name_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/device_set_name_response.py">DeviceSetNameResponse</a></code>
+- <code title="get /devices/state-history">client.devices.<a href="./src/mobilerun_sdk/resources/devices/devices.py">state_history</a>(\*\*<a href="src/mobilerun_sdk/types/device_state_history_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/device_state_history_response.py">DeviceStateHistoryResponse</a></code>
 - <code title="post /devices/{deviceId}/stop">client.devices.<a href="./src/mobilerun_sdk/resources/devices/devices.py">stop</a>(device_id) -> None</code>
 - <code title="get /devices/summary">client.devices.<a href="./src/mobilerun_sdk/resources/devices/devices.py">summary</a>(\*\*<a href="src/mobilerun_sdk/types/device_summary_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/device_summary_response.py">DeviceSummaryResponse</a></code>
 - <code title="delete /devices/{deviceId}">client.devices.<a href="./src/mobilerun_sdk/resources/devices/devices.py">terminate</a>(device_id, \*\*<a href="src/mobilerun_sdk/types/device_terminate_params.py">params</a>) -> None</code>

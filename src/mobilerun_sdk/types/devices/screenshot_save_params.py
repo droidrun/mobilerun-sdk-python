@@ -10,7 +10,9 @@ __all__ = ["ScreenshotSaveParams"]
 
 
 class ScreenshotSaveParams(TypedDict, total=False):
+    hide_overlay: Annotated[bool, PropertyInfo(alias="hideOverlay")]
+
     retention_days: Annotated[int, PropertyInfo(alias="retentionDays")]
-    """Passed to Files, which decides retention."""
+    """Active recording retention overrides this value."""
 
     x_device_display_id: Annotated[int, PropertyInfo(alias="X-Device-Display-ID")]

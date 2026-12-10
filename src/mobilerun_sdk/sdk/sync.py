@@ -223,6 +223,7 @@ from ..types.compute.run_retrieve_response import RunRetrieveResponse as Compute
 from ..types.compute.sandbox_exec_response import SandboxExecResponse
 from ..types.compute.sandbox_list_response import SandboxListResponse
 from ..types.connect.proxy_update_response import ProxyUpdateResponse as ConnectProxyUpdateResponse
+from ..types.device_state_history_response import DeviceStateHistoryResponse
 from ..types.devices.language_get_response import LanguageGetResponse
 from ..types.devices.package_list_response import PackageListResponse as DevicesPackageListResponse
 from ..types.devices.proxy_status_response import ProxyStatusResponse
@@ -1276,6 +1277,43 @@ class DeviceManager:
 
         return load(int(page) if isinstance(page, (int, float)) else None)
 
+    def state_history(
+        self,
+        *,
+        from_: Union[str, datetime],
+        to: Union[str, datetime],
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DeviceStateHistoryResponse:
+        """
+        Returns state intervals and availability for the current owner within a window
+        of up to 90 days.
+
+        Args:
+          from_: Inclusive history window start.
+
+          to: Exclusive history window end.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = self.api.devices.state_history(
+            from_=from_,
+            to=to,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
     def summary(
         self,
         *,
@@ -1377,6 +1415,7 @@ class SavedScreenshotManager:
     def save(
         self,
         *,
+        hide_overlay: bool | Omit = omit,
         retention_days: int | Omit = omit,
         x_device_display_id: int | Omit = omit,
         extra_headers: Headers | None = None,
@@ -1388,12 +1427,12 @@ class SavedScreenshotManager:
         """Captures a PNG and returns a confirmed File.
 
         Idempotency-Key is required. Size
-        and retention limits are enforced by the files service. Device or recording
-        deletion does not delete this File. A retry returns the same File. If an
+        and retention limits are enforced by the files service. Deleting a recording
+        also deletes its saved screenshots. A retry returns the same File. If an
         unuploaded capture has changed, use a new key to save the new screen.
 
         Args:
-          retention_days: Passed to Files, which decides retention.
+          retention_days: Active recording retention overrides this value.
 
           extra_headers: Send extra headers
 
@@ -1407,6 +1446,7 @@ class SavedScreenshotManager:
         """
         result = self.api.devices.screenshots.save(
             self.device_id,
+            hide_overlay=hide_overlay,
             retention_days=retention_days,
             x_device_display_id=x_device_display_id,
             extra_headers=extra_headers,
@@ -3236,11 +3276,12 @@ class WebhookManager:
     ) -> Webhook:
         """
         Creates a webhook subscription and an optional list of event types to subscribe
-        to (defaults to all when omitted). `kind: "http"` (the default) delivers signed
-        JSON to a URL; the response includes the generated signing secret, which is
-        returned only once at creation time and cannot be retrieved later.
-        `kind: "integration"` posts each event as a message into a connected integration
-        target (e.g. a Slack channel): pick the `capability` from
+        to (defaults to all when omitted; opt-in types such as `device.state.changed`
+        are delivered only when listed explicitly). `kind: "http"` (the default)
+        delivers signed JSON to a URL; the response includes the generated signing
+        secret, which is returned only once at creation time and cannot be retrieved
+        later. `kind: "integration"` posts each event as a message into a connected
+        integration target (e.g. a Slack channel): pick the `capability` from
         `GET /webhooks/integrations` and the `args` from
         `GET /webhooks/integrations/{capabilityId}/targets`. Integration webhooks have
         no signing secret. Send an `Idempotency-Key` header to make the create safe to
@@ -8493,11 +8534,15 @@ class Device:
               operation; committed additionally waits for the focused UI state to contain the
               complete text or become quiescent.
 
-          error_rate: Per-character mistake rate for humanized typing. -1 uses server default.
+          error_rate: Per-character mistake-and-correct rate for humanized typing, as a fraction from
+              0 to 0.5. -1 uses the server default (0.02).
 
           humanize: Request human-like input where supported by the device. Defaults to false.
+              Humanized typing applies to Android cloud devices for text up to 20 characters;
+              longer text, emoji and text typed while the keyboard is hidden are entered
+              directly.
 
-          wpm: Words per minute for humanized typing. 0 uses the device default.
+          wpm: Words per minute for humanized typing, 30–300. 0 uses the device default.
 
           extra_headers: Send extra headers
 

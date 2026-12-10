@@ -63,6 +63,8 @@ class Capabilities(BaseModel):
 
     shell: bool
 
+    sms_send: bool = FieldInfo(alias="smsSend")
+
     stop: bool
 
     stream: bool
