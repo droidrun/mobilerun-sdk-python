@@ -1,5 +1,24 @@
 # Changelog
 
+## [6.5.0](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.4.0...v6.5.0) (2026-12-10)
+
+
+### Features
+
+* **docs:** enable go code samples ([8a2b489](https://github.com/droidrun/mobilerun-sdk-python/commit/8a2b489b997070cf63709c7f01d974f174ed6e04))
+* **sdk:** routines and files objects ([e7af877](https://github.com/droidrun/mobilerun-sdk-python/commit/e7af8775a4118a15a097efa20a182fa74e238b4e))
+
+
+### Chores
+
+* release 6.5.0 ([2d3d901](https://github.com/droidrun/mobilerun-sdk-python/commit/2d3d9014e2ff5a93f9f1dffa249d5dcdaa106108))
+* **sdk:** regenerate from 250fcd9 ([a7ca620](https://github.com/droidrun/mobilerun-sdk-python/commit/a7ca620566098d833b87f88c981b4867519fbca4))
+
+
+### Documentation
+
+* **examples:** call the unit device credits ([f8c36db](https://github.com/droidrun/mobilerun-sdk-python/commit/f8c36db623ae858f0500bacd203fe324ebfd054c))
+
 ## [6.4.0](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.3.2...v6.4.0) (2026-11-25)
 
 
