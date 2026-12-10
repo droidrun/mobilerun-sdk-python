@@ -50,6 +50,7 @@ class ValidationsResource(SyncAPIResource):
         source: str,
         wait_s: Optional[int] | Omit = omit,
         manifest: validation_create_params.Manifest | Omit = omit,
+        runtime_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -64,6 +65,9 @@ class ValidationsResource(SyncAPIResource):
         Args:
           wait_s: Wait up to 25 seconds for validation to finish. Excess waiters return
               immediately.
+
+          runtime_version: Runtime to pin the new version to; see GET /compute/functions/runtimes. Omit it
+              to use the default runtime.
 
           extra_headers: Send extra headers
 
@@ -81,6 +85,7 @@ class ValidationsResource(SyncAPIResource):
                 {
                     "source": source,
                     "manifest": manifest,
+                    "runtime_version": runtime_version,
                 },
                 validation_create_params.ValidationCreateParams,
             ),
@@ -163,6 +168,7 @@ class AsyncValidationsResource(AsyncAPIResource):
         source: str,
         wait_s: Optional[int] | Omit = omit,
         manifest: validation_create_params.Manifest | Omit = omit,
+        runtime_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -177,6 +183,9 @@ class AsyncValidationsResource(AsyncAPIResource):
         Args:
           wait_s: Wait up to 25 seconds for validation to finish. Excess waiters return
               immediately.
+
+          runtime_version: Runtime to pin the new version to; see GET /compute/functions/runtimes. Omit it
+              to use the default runtime.
 
           extra_headers: Send extra headers
 
@@ -194,6 +203,7 @@ class AsyncValidationsResource(AsyncAPIResource):
                 {
                     "source": source,
                     "manifest": manifest,
+                    "runtime_version": runtime_version,
                 },
                 validation_create_params.ValidationCreateParams,
             ),
