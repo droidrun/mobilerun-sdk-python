@@ -84,6 +84,7 @@ class TestApps:
             platform="all",
             query="query",
             sort_by="createdAt",
+            source="user",
             status="all",
         )
         assert_matches_type(AppListResponse, app, path=["response"])
@@ -222,6 +223,7 @@ class TestApps:
                     "content_type": "application/vnd.android.package-archive",
                     "file_name": "J!Q0Ok0bzJb7.apk/i",
                     "sha256": "210b9798eb53baa4e69d31c1071cf03d212b8ad0ca30cf321e0ea82e120aac26/i",
+                    "size_bytes": 0,
                 }
             ],
             version_code=0,
@@ -455,6 +457,7 @@ class TestAsyncApps:
             platform="all",
             query="query",
             sort_by="createdAt",
+            source="user",
             status="all",
         )
         assert_matches_type(AppListResponse, app, path=["response"])
@@ -593,6 +596,7 @@ class TestAsyncApps:
                     "content_type": "application/vnd.android.package-archive",
                     "file_name": "J!Q0Ok0bzJb7.apk/i",
                     "sha256": "210b9798eb53baa4e69d31c1071cf03d212b8ad0ca30cf321e0ea82e120aac26/i",
+                    "size_bytes": 0,
                 }
             ],
             version_code=0,
