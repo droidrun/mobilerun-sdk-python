@@ -294,7 +294,7 @@ def test_compute_pages_return_handles_and_preserve_page_size(resource: str, item
     second = page.get_next_page()
     assert isinstance(page.items[0], cls)
     assert isinstance(second.items[0], cls)
-    assert [r.url.params["page"] for r in requests] == ["1", "2"]
+    assert [r.url.params.get("page") for r in requests] == [None, "2"]
     assert [r.url.params["pageSize"] for r in requests] == ["1", "1"]
 
 
@@ -428,7 +428,7 @@ def test_routine_pages_snapshot_and_manager_delete_surfaces() -> None:
     assert not hasattr(sdk.routine_files, "get")
     handle.delete()
     sdk.routine_files.delete_many(folder="reports")
-    assert [r.url.params["page"] for r in requests[:2]] == ["1", "2"]
+    assert [r.url.params.get("page") for r in requests[:2]] == [None, "2"]
     assert [r.url.params["executionId"] for r in requests[:2]] == ["exec-1", "exec-1"]
     assert requests[2].url.path == "/v1/routine-files/file-1"
     assert requests[3].url.path == "/v1/routine-files"

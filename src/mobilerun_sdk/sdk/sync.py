@@ -557,7 +557,7 @@ class AppManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[App, TypesAppListResponse]:
-        def load(__number: int) -> PagedObjectPage[App, TypesAppListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[App, TypesAppListResponse]:
             __page = self.api.apps.list(
                 order=order,
                 page=page,
@@ -568,7 +568,7 @@ class AppManager:
                 source=source,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -581,7 +581,7 @@ class AppManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def create_signed_upload_url(
         self,
@@ -1243,7 +1243,7 @@ class DeviceManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[Device, DeviceListResponse]:
-        def load(__number: int) -> PagedObjectPage[Device, DeviceListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[Device, DeviceListResponse]:
             __page = self.api.devices.list(
                 country=country,
                 created_after=created_after,
@@ -1261,7 +1261,7 @@ class DeviceManager:
                 state=state,
                 type=type,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -1274,7 +1274,7 @@ class DeviceManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def summary(
         self,
@@ -1618,13 +1618,13 @@ class TrafficSessionManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[TrafficSession, TrafficSessionListResponse]:
-        def load(__number: int) -> PagedObjectPage[TrafficSession, TrafficSessionListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[TrafficSession, TrafficSessionListResponse]:
             __page = self.api.devices.traffic_sessions.list(
                 self.device_id,
                 page=page,
                 page_size=page_size,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -1640,7 +1640,7 @@ class TrafficSessionManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
 
 class ProxyConfigurationManager:
@@ -1921,13 +1921,13 @@ class ComputeFunctionManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[ComputeFunction, FunctionListResponse]:
-        def load(__number: int) -> PagedObjectPage[ComputeFunction, FunctionListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[ComputeFunction, FunctionListResponse]:
             __page = self.api.compute.functions.list(
                 page=page,
                 page_size=page_size,
                 search=search,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -1940,7 +1940,7 @@ class ComputeFunctionManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def runtimes(
         self,
@@ -2000,14 +2000,14 @@ class RunManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[Run, ComputeRunListResponse]:
-        def load(__number: int) -> PagedObjectPage[Run, ComputeRunListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[Run, ComputeRunListResponse]:
             __page = self.api.compute.runs.list(
                 function_id=function_id,
                 page=page,
                 page_size=page_size,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2020,7 +2020,7 @@ class RunManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
 
 class SandboxManager:
@@ -2107,13 +2107,13 @@ class SandboxManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[Sandbox, SandboxListResponse]:
-        def load(__number: int) -> PagedObjectPage[Sandbox, SandboxListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[Sandbox, SandboxListResponse]:
             __page = self.api.compute.sandboxes.list(
                 page=page,
                 page_size=page_size,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2126,7 +2126,7 @@ class SandboxManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
 
 class ConnectProxyManager:
@@ -2166,14 +2166,14 @@ class ConnectProxyManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[ConnectProxy, ConnectProxyListResponse]:
-        def load(__number: int) -> PagedObjectPage[ConnectProxy, ConnectProxyListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[ConnectProxy, ConnectProxyListResponse]:
             __page = self.api.connect.proxies.list(
                 country=country,
                 page=page,
                 page_size=page_size,
                 type=type,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2186,7 +2186,7 @@ class ConnectProxyManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def buy(
         self,
@@ -2318,13 +2318,13 @@ class ConnectUserManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[ConnectUser, UserListResponse]:
-        def load(__number: int) -> PagedObjectPage[ConnectUser, UserListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[ConnectUser, UserListResponse]:
             __page = self.api.connect.users.list(
                 page=page,
                 page_size=page_size,
                 proxy_id=proxy_id,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2337,7 +2337,7 @@ class ConnectUserManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
 
 class TaskManager:
@@ -2386,7 +2386,7 @@ class TaskManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[Task, TaskListResponse]:
-        def load(__number: int) -> PagedObjectPage[Task, TaskListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[Task, TaskListResponse]:
             __page = self.api.tasks.list(
                 created_by=created_by,
                 device_id=device_id,
@@ -2399,7 +2399,7 @@ class TaskManager:
                 source=source,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2412,7 +2412,7 @@ class TaskManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def run_streamed(
         self,
@@ -2839,7 +2839,7 @@ class TriggerManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[Trigger, TriggerListResponse]:
-        def load(__number: int) -> PagedObjectPage[Trigger, TriggerListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[Trigger, TriggerListResponse]:
             __page = self.api.workflows.triggers.list(
                 activation=activation,
                 event_type=event_type,
@@ -2849,7 +2849,7 @@ class TriggerManager:
                 page_size=page_size,
                 search=search,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2862,7 +2862,7 @@ class TriggerManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
 
 class CatalogEntryManager:
@@ -2908,14 +2908,14 @@ class CatalogEntryManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[CatalogEntry, ActionCatalogListResponse]:
-        def load(__number: int) -> PagedObjectPage[CatalogEntry, ActionCatalogListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[CatalogEntry, ActionCatalogListResponse]:
             __page = self.api.workflows.action_catalog.list(
                 page=page,
                 page_size=page_size,
                 profile=profile,
                 service=service,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2928,7 +2928,7 @@ class CatalogEntryManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
 
 class _WorkflowActionManagerServices:
@@ -3081,7 +3081,7 @@ class WorkflowActionManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[WorkflowAction, WorkflowsActionListResponse]:
-        def load(__number: int) -> PagedObjectPage[WorkflowAction, WorkflowsActionListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[WorkflowAction, WorkflowsActionListResponse]:
             __page = self.api.workflows.actions.list(
                 order_by=order_by,
                 order_by_direction=order_by_direction,
@@ -3091,7 +3091,7 @@ class WorkflowActionManager:
                 search=search,
                 service=service,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -3104,7 +3104,7 @@ class WorkflowActionManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
 
 class FlowManager:
@@ -3293,7 +3293,7 @@ class WebhookManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[Webhook, WebhookListResponse]:
-        def load(__number: int) -> PagedObjectPage[Webhook, WebhookListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[Webhook, WebhookListResponse]:
             __page = self.api.webhooks.list(
                 created_by=created_by,
                 kind=kind,
@@ -3303,7 +3303,7 @@ class WebhookManager:
                 search=search,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -3316,7 +3316,7 @@ class WebhookManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def verify(
         self, body: str | bytes, headers: Any, secret: str, *, tolerance: float = 300, now: float | None = None
@@ -3370,14 +3370,14 @@ class WebhookDeliveryManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[WebhookDelivery, DeliveryListForWebhookResponse]:
-        def load(__number: int) -> PagedObjectPage[WebhookDelivery, DeliveryListForWebhookResponse]:
+        def load(__number: int | None) -> PagedObjectPage[WebhookDelivery, DeliveryListForWebhookResponse]:
             __page = self.api.webhooks.deliveries.list_for_webhook(
                 self.webhook_id,
                 event_id=event_id,
                 page=page,
                 page_size=page_size,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -3393,7 +3393,7 @@ class WebhookDeliveryManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
 
 class MailboxManager:
@@ -3493,12 +3493,12 @@ class MailboxManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[Mailbox, MailboxListResponse]:
-        def load(__number: int) -> PagedObjectPage[Mailbox, MailboxListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[Mailbox, MailboxListResponse]:
             __page = self.api.mailboxes.list(
                 page=page,
                 page_size=page_size,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -3511,7 +3511,7 @@ class MailboxManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def capacity(
         self,
@@ -3704,7 +3704,7 @@ class RoutineFileManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[RoutineFile, RoutineFileListResponse]:
-        def load(__number: int) -> PagedObjectPage[RoutineFile, RoutineFileListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[RoutineFile, RoutineFileListResponse]:
             __page = self.api.routine_files.list(
                 execution_id=execution_id,
                 flow_id=flow_id,
@@ -3712,7 +3712,7 @@ class RoutineFileManager:
                 page=page,
                 page_size=page_size,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -3725,7 +3725,7 @@ class RoutineFileManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def delete_many(
         self,
@@ -4070,7 +4070,7 @@ class RoutineManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[Routine, RoutineListResponse]:
-        def load(__number: int) -> PagedObjectPage[Routine, RoutineListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[Routine, RoutineListResponse]:
             __page = self.api.routines.list(
                 agent_id=agent_id,
                 created_by=created_by,
@@ -4084,7 +4084,7 @@ class RoutineManager:
                 status=status,
                 trigger_id=trigger_id,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -4097,7 +4097,7 @@ class RoutineManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def capacity(
         self,
@@ -4343,7 +4343,7 @@ class RoutineRunManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[RoutineRun, RoutinesRunListResponse]:
-        def load(__number: int) -> PagedObjectPage[RoutineRun, RoutinesRunListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[RoutineRun, RoutinesRunListResponse]:
             __page = self.api.routines.runs.list(
                 agent_id=agent_id,
                 batch_id=batch_id,
@@ -4361,7 +4361,7 @@ class RoutineRunManager:
                 to=to,
                 trigger_id=trigger_id,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -4374,7 +4374,7 @@ class RoutineRunManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def metrics(
         self,
@@ -4537,14 +4537,14 @@ class RoutineBatchManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[RoutineBatch, BatchListResponse]:
-        def load(__number: int) -> PagedObjectPage[RoutineBatch, BatchListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[RoutineBatch, BatchListResponse]:
             __page = self.api.routines.batches.list(
                 self.flow_id,
                 page=page,
                 page_size=page_size,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -4557,7 +4557,7 @@ class RoutineBatchManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
 
 class FileObjectManager:
@@ -5277,7 +5277,7 @@ class NumberMessageManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[NumberMessage, TypesMessageListResponse]:
-        def load(__number: int) -> PagedObjectPage[NumberMessage, TypesMessageListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[NumberMessage, TypesMessageListResponse]:
             __page = self.api.messages.list(
                 direction=direction,
                 esim_id=esim_id,
@@ -5288,7 +5288,7 @@ class NumberMessageManager:
                 peer_number=peer_number,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -5301,7 +5301,7 @@ class NumberMessageManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
 
 class PhoneNumberManager:
@@ -5392,12 +5392,12 @@ class PhoneNumberManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[PhoneNumber, NumberListResponse]:
-        def load(__number: int) -> PagedObjectPage[PhoneNumber, NumberListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[PhoneNumber, NumberListResponse]:
             __page = self.api.numbers.list(
                 page=page,
                 page_size=page_size,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -5410,7 +5410,7 @@ class PhoneNumberManager:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def capacity(
         self,
@@ -9857,14 +9857,14 @@ class _ComputeFunctionRuns:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[Run, FunctionsRunListResponse]:
-        def load(__number: int) -> PagedObjectPage[Run, FunctionsRunListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[Run, FunctionsRunListResponse]:
             __page = self.api.compute.functions.runs.list(
                 self._owner.id,
                 page=page,
                 page_size=page_size,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -9877,7 +9877,7 @@ class _ComputeFunctionRuns:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def create(
         self,
@@ -15048,7 +15048,7 @@ class _PhoneNumberMessages:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PagedObjectPage[NumberMessage, NumbersMessageListResponse]:
-        def load(__number: int) -> PagedObjectPage[NumberMessage, NumbersMessageListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[NumberMessage, NumbersMessageListResponse]:
             __page = self.api.numbers.messages.list(
                 self._owner.id,
                 direction=direction,
@@ -15056,7 +15056,7 @@ class _PhoneNumberMessages:
                 page_size=page_size,
                 since=since,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -15069,7 +15069,7 @@ class _PhoneNumberMessages:
                 load,
             )
 
-        return load(int(page) if isinstance(page, (int, float)) else 1)
+        return load(int(page) if isinstance(page, (int, float)) else None)
 
     def delete(
         self,

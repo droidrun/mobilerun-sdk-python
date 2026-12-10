@@ -572,7 +572,7 @@ class AsyncAppManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncApp, TypesAppListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncApp, TypesAppListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncApp, TypesAppListResponse]:
             __page = await self.api.apps.list(
                 order=order,
                 page=page,
@@ -583,7 +583,7 @@ class AsyncAppManager:
                 source=source,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -596,7 +596,7 @@ class AsyncAppManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def create_signed_upload_url(
         self,
@@ -1262,7 +1262,7 @@ class AsyncDeviceManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncDevice, DeviceListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncDevice, DeviceListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncDevice, DeviceListResponse]:
             __page = await self.api.devices.list(
                 country=country,
                 created_after=created_after,
@@ -1280,7 +1280,7 @@ class AsyncDeviceManager:
                 state=state,
                 type=type,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -1293,7 +1293,7 @@ class AsyncDeviceManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def summary(
         self,
@@ -1638,13 +1638,13 @@ class AsyncTrafficSessionManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncTrafficSession, TrafficSessionListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncTrafficSession, TrafficSessionListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncTrafficSession, TrafficSessionListResponse]:
             __page = await self.api.devices.traffic_sessions.list(
                 self.device_id,
                 page=page,
                 page_size=page_size,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -1660,7 +1660,7 @@ class AsyncTrafficSessionManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
 
 class AsyncProxyConfigurationManager:
@@ -1941,13 +1941,13 @@ class AsyncComputeFunctionManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncComputeFunction, FunctionListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncComputeFunction, FunctionListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncComputeFunction, FunctionListResponse]:
             __page = await self.api.compute.functions.list(
                 page=page,
                 page_size=page_size,
                 search=search,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -1960,7 +1960,7 @@ class AsyncComputeFunctionManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def runtimes(
         self,
@@ -2020,14 +2020,14 @@ class AsyncRunManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncRun, ComputeRunListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncRun, ComputeRunListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncRun, ComputeRunListResponse]:
             __page = await self.api.compute.runs.list(
                 function_id=function_id,
                 page=page,
                 page_size=page_size,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2040,7 +2040,7 @@ class AsyncRunManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
 
 class AsyncSandboxManager:
@@ -2127,13 +2127,13 @@ class AsyncSandboxManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncSandbox, SandboxListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncSandbox, SandboxListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncSandbox, SandboxListResponse]:
             __page = await self.api.compute.sandboxes.list(
                 page=page,
                 page_size=page_size,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2146,7 +2146,7 @@ class AsyncSandboxManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
 
 class AsyncConnectProxyManager:
@@ -2186,14 +2186,14 @@ class AsyncConnectProxyManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncConnectProxy, ConnectProxyListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncConnectProxy, ConnectProxyListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncConnectProxy, ConnectProxyListResponse]:
             __page = await self.api.connect.proxies.list(
                 country=country,
                 page=page,
                 page_size=page_size,
                 type=type,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2206,7 +2206,7 @@ class AsyncConnectProxyManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def buy(
         self,
@@ -2338,13 +2338,13 @@ class AsyncConnectUserManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncConnectUser, UserListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncConnectUser, UserListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncConnectUser, UserListResponse]:
             __page = await self.api.connect.users.list(
                 page=page,
                 page_size=page_size,
                 proxy_id=proxy_id,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2357,7 +2357,7 @@ class AsyncConnectUserManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
 
 class AsyncTaskManager:
@@ -2406,7 +2406,7 @@ class AsyncTaskManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncTask, TaskListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncTask, TaskListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncTask, TaskListResponse]:
             __page = await self.api.tasks.list(
                 created_by=created_by,
                 device_id=device_id,
@@ -2419,7 +2419,7 @@ class AsyncTaskManager:
                 source=source,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2432,7 +2432,7 @@ class AsyncTaskManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def run_streamed(
         self,
@@ -2859,7 +2859,7 @@ class AsyncTriggerManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncTrigger, TriggerListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncTrigger, TriggerListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncTrigger, TriggerListResponse]:
             __page = await self.api.workflows.triggers.list(
                 activation=activation,
                 event_type=event_type,
@@ -2869,7 +2869,7 @@ class AsyncTriggerManager:
                 page_size=page_size,
                 search=search,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2882,7 +2882,7 @@ class AsyncTriggerManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
 
 class AsyncCatalogEntryManager:
@@ -2928,14 +2928,14 @@ class AsyncCatalogEntryManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncCatalogEntry, ActionCatalogListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncCatalogEntry, ActionCatalogListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncCatalogEntry, ActionCatalogListResponse]:
             __page = await self.api.workflows.action_catalog.list(
                 page=page,
                 page_size=page_size,
                 profile=profile,
                 service=service,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -2948,7 +2948,7 @@ class AsyncCatalogEntryManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
 
 class _AsyncWorkflowActionManagerServices:
@@ -3101,7 +3101,7 @@ class AsyncWorkflowActionManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncWorkflowAction, WorkflowsActionListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncWorkflowAction, WorkflowsActionListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncWorkflowAction, WorkflowsActionListResponse]:
             __page = await self.api.workflows.actions.list(
                 order_by=order_by,
                 order_by_direction=order_by_direction,
@@ -3111,7 +3111,7 @@ class AsyncWorkflowActionManager:
                 search=search,
                 service=service,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -3124,7 +3124,7 @@ class AsyncWorkflowActionManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
 
 class AsyncFlowManager:
@@ -3313,7 +3313,7 @@ class AsyncWebhookManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncWebhook, WebhookListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncWebhook, WebhookListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncWebhook, WebhookListResponse]:
             __page = await self.api.webhooks.list(
                 created_by=created_by,
                 kind=kind,
@@ -3323,7 +3323,7 @@ class AsyncWebhookManager:
                 search=search,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -3336,7 +3336,7 @@ class AsyncWebhookManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     def verify(
         self, body: str | bytes, headers: Any, secret: str, *, tolerance: float = 300, now: float | None = None
@@ -3390,14 +3390,14 @@ class AsyncWebhookDeliveryManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncWebhookDelivery, DeliveryListForWebhookResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncWebhookDelivery, DeliveryListForWebhookResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncWebhookDelivery, DeliveryListForWebhookResponse]:
             __page = await self.api.webhooks.deliveries.list_for_webhook(
                 self.webhook_id,
                 event_id=event_id,
                 page=page,
                 page_size=page_size,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -3413,7 +3413,7 @@ class AsyncWebhookDeliveryManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
 
 class AsyncMailboxManager:
@@ -3513,12 +3513,12 @@ class AsyncMailboxManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncMailbox, MailboxListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncMailbox, MailboxListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncMailbox, MailboxListResponse]:
             __page = await self.api.mailboxes.list(
                 page=page,
                 page_size=page_size,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -3531,7 +3531,7 @@ class AsyncMailboxManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def capacity(
         self,
@@ -3724,7 +3724,7 @@ class AsyncRoutineFileManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncRoutineFile, RoutineFileListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncRoutineFile, RoutineFileListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncRoutineFile, RoutineFileListResponse]:
             __page = await self.api.routine_files.list(
                 execution_id=execution_id,
                 flow_id=flow_id,
@@ -3732,7 +3732,7 @@ class AsyncRoutineFileManager:
                 page=page,
                 page_size=page_size,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -3745,7 +3745,7 @@ class AsyncRoutineFileManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def delete_many(
         self,
@@ -4090,7 +4090,7 @@ class AsyncRoutineManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncRoutine, RoutineListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncRoutine, RoutineListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncRoutine, RoutineListResponse]:
             __page = await self.api.routines.list(
                 agent_id=agent_id,
                 created_by=created_by,
@@ -4104,7 +4104,7 @@ class AsyncRoutineManager:
                 status=status,
                 trigger_id=trigger_id,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -4117,7 +4117,7 @@ class AsyncRoutineManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def capacity(
         self,
@@ -4363,7 +4363,7 @@ class AsyncRoutineRunManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncRoutineRun, RoutinesRunListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncRoutineRun, RoutinesRunListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncRoutineRun, RoutinesRunListResponse]:
             __page = await self.api.routines.runs.list(
                 agent_id=agent_id,
                 batch_id=batch_id,
@@ -4381,7 +4381,7 @@ class AsyncRoutineRunManager:
                 to=to,
                 trigger_id=trigger_id,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -4394,7 +4394,7 @@ class AsyncRoutineRunManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def metrics(
         self,
@@ -4557,14 +4557,14 @@ class AsyncRoutineBatchManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncRoutineBatch, BatchListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncRoutineBatch, BatchListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncRoutineBatch, BatchListResponse]:
             __page = await self.api.routines.batches.list(
                 self.flow_id,
                 page=page,
                 page_size=page_size,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -4580,7 +4580,7 @@ class AsyncRoutineBatchManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
 
 class AsyncFileObjectManager:
@@ -5300,7 +5300,7 @@ class AsyncNumberMessageManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncNumberMessage, TypesMessageListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncNumberMessage, TypesMessageListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncNumberMessage, TypesMessageListResponse]:
             __page = await self.api.messages.list(
                 direction=direction,
                 esim_id=esim_id,
@@ -5311,7 +5311,7 @@ class AsyncNumberMessageManager:
                 peer_number=peer_number,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -5324,7 +5324,7 @@ class AsyncNumberMessageManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
 
 class AsyncPhoneNumberManager:
@@ -5415,12 +5415,12 @@ class AsyncPhoneNumberManager:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncPhoneNumber, NumberListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncPhoneNumber, NumberListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncPhoneNumber, NumberListResponse]:
             __page = await self.api.numbers.list(
                 page=page,
                 page_size=page_size,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -5433,7 +5433,7 @@ class AsyncPhoneNumberManager:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def capacity(
         self,
@@ -9900,14 +9900,14 @@ class _AsyncComputeFunctionRuns:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncRun, FunctionsRunListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncRun, FunctionsRunListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncRun, FunctionsRunListResponse]:
             __page = await self.api.compute.functions.runs.list(
                 self._owner.id,
                 page=page,
                 page_size=page_size,
                 status=status,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -9920,7 +9920,7 @@ class _AsyncComputeFunctionRuns:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def create(
         self,
@@ -15098,7 +15098,7 @@ class _AsyncPhoneNumberMessages:
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncObjectPager[AsyncNumberMessage, NumbersMessageListResponse]:
-        async def load(__number: int) -> AsyncObjectPage[AsyncNumberMessage, NumbersMessageListResponse]:
+        async def load(__number: int | None) -> AsyncObjectPage[AsyncNumberMessage, NumbersMessageListResponse]:
             __page = await self.api.numbers.messages.list(
                 self._owner.id,
                 direction=direction,
@@ -15106,7 +15106,7 @@ class _AsyncPhoneNumberMessages:
                 page_size=page_size,
                 since=since,
                 extra_headers=extra_headers,
-                extra_query=bound_extra(extra_query, {"page": __number}),
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
                 extra_body=extra_body,
                 timeout=timeout,
             )
@@ -15119,7 +15119,7 @@ class _AsyncPhoneNumberMessages:
                 load,
             )
 
-        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else 1))
+        return AsyncObjectPager(lambda: load(int(page) if isinstance(page, (int, float)) else None))
 
     async def delete(
         self,
