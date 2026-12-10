@@ -174,6 +174,7 @@ class TestProxies:
         proxy = client.connect.proxies.buy(
             country="country",
             type="dedicated_residential",
+            feature="feature",
             name="name",
         )
         assert_matches_type(ProxyBuyResponse, proxy, path=["response"])
@@ -602,6 +603,7 @@ class TestAsyncProxies:
         proxy = await async_client.connect.proxies.buy(
             country="country",
             type="dedicated_residential",
+            feature="feature",
             name="name",
         )
         assert_matches_type(ProxyBuyResponse, proxy, path=["response"])

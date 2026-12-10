@@ -2253,6 +2253,7 @@ class AsyncConnectProxyManager:
         *,
         country: str,
         type: Literal["dedicated_residential", "residential", "mobile"],
+        feature: str | Omit = omit,
         name: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -2267,6 +2268,9 @@ class AsyncConnectProxyManager:
 
         Args:
           country: ISO 3166-1 alpha-2 country code to provision the proxy in.
+
+          feature: The traffic feature (tier) to serve and bill this proxy with. Omit to use the
+              best tier the account has balance on.
 
           name: Display name for the proxy, up to 64 characters excluding surrounding
               whitespace, and containing no NUL. Omit it (or send only whitespace) to get a
@@ -2285,6 +2289,7 @@ class AsyncConnectProxyManager:
         result = await self.api.connect.proxies.buy(
             country=country,
             type=type,
+            feature=feature,
             name=name,
             extra_headers=extra_headers,
             extra_query=extra_query,
@@ -10784,8 +10789,13 @@ class AsyncConnectProxy:
         checked to work; its credentials and country stay the same, its exit IP changes.
         Intended for callers that are about to depend on the proxy (e.g. while
         provisioning a phone). After `rotated`, the gateway uses the new session within
-        about 30 seconds. A `refused` or `unreachable` result is not an error: the
-        response describes the proxy's state.
+        about 30 seconds. For a proxy in a rotating (shared) pool, the check probes the
+        exit the proxy shares with others: a refusal that a second probe confirms moves
+        the proxy, and every proxy sharing that exit, to another exit and answers
+        `rotated`; the next connection uses the new exit, and connections still open on
+        the old one are closed. A dedicated proxy is only checked, never moved. A
+        `refused` or `unreachable` result is not an error: the response describes the
+        proxy's state.
         """
         result = await self.api.connect.proxies.ensure_healthy(
             self.id,
