@@ -23,6 +23,8 @@ class Item(BaseModel):
 
     size_bytes: int = FieldInfo(alias="sizeBytes")
 
+    file_id: Optional[str] = FieldInfo(alias="fileId", default=None)
+
 
 class ScreenshotListResponse(BaseModel):
     items: Optional[List[Item]] = None
