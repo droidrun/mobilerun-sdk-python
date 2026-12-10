@@ -28,9 +28,6 @@ class KeyboardWriteParams(TypedDict, total=False):
     humanize: bool
     """Request human-like input where supported by the device. Defaults to false."""
 
-    stealth: bool
-    """Deprecated: use humanize. Both names must agree when supplied together."""
-
     wpm: int
     """Words per minute for humanized typing. 0 uses the device default."""
 
