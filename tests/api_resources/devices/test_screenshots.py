@@ -281,6 +281,7 @@ class TestScreenshots:
     def test_method_save_with_all_params(self, client: Mobilerun) -> None:
         screenshot = client.devices.screenshots.save(
             device_id="deviceId",
+            hide_overlay=True,
             retention_days=0,
             x_device_display_id=0,
         )
@@ -586,6 +587,7 @@ class TestAsyncScreenshots:
     async def test_method_save_with_all_params(self, async_client: AsyncMobilerun) -> None:
         screenshot = await async_client.devices.screenshots.save(
             device_id="deviceId",
+            hide_overlay=True,
             retention_days=0,
             x_device_display_id=0,
         )

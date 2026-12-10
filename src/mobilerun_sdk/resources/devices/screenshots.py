@@ -293,6 +293,7 @@ class ScreenshotsResource(SyncAPIResource):
         self,
         device_id: str,
         *,
+        hide_overlay: bool | Omit = omit,
         retention_days: int | Omit = omit,
         x_device_display_id: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -306,12 +307,12 @@ class ScreenshotsResource(SyncAPIResource):
         """Captures a PNG and returns a confirmed File.
 
         Idempotency-Key is required. Size
-        and retention limits are enforced by the files service. Device or recording
-        deletion does not delete this File. A retry returns the same File. If an
+        and retention limits are enforced by the files service. Deleting a recording
+        also deletes its saved screenshots. A retry returns the same File. If an
         unuploaded capture has changed, use a new key to save the new screen.
 
         Args:
-          retention_days: Passed to Files, which decides retention.
+          retention_days: Active recording retention overrides this value.
 
           extra_headers: Send extra headers
 
@@ -340,6 +341,7 @@ class ScreenshotsResource(SyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 idempotency_key=idempotency_key,
+                query=maybe_transform({"hide_overlay": hide_overlay}, screenshot_save_params.ScreenshotSaveParams),
             ),
             cast_to=ScreenshotSaveResponse,
         )
@@ -610,6 +612,7 @@ class AsyncScreenshotsResource(AsyncAPIResource):
         self,
         device_id: str,
         *,
+        hide_overlay: bool | Omit = omit,
         retention_days: int | Omit = omit,
         x_device_display_id: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -623,12 +626,12 @@ class AsyncScreenshotsResource(AsyncAPIResource):
         """Captures a PNG and returns a confirmed File.
 
         Idempotency-Key is required. Size
-        and retention limits are enforced by the files service. Device or recording
-        deletion does not delete this File. A retry returns the same File. If an
+        and retention limits are enforced by the files service. Deleting a recording
+        also deletes its saved screenshots. A retry returns the same File. If an
         unuploaded capture has changed, use a new key to save the new screen.
 
         Args:
-          retention_days: Passed to Files, which decides retention.
+          retention_days: Active recording retention overrides this value.
 
           extra_headers: Send extra headers
 
@@ -659,6 +662,9 @@ class AsyncScreenshotsResource(AsyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 idempotency_key=idempotency_key,
+                query=await async_maybe_transform(
+                    {"hide_overlay": hide_overlay}, screenshot_save_params.ScreenshotSaveParams
+                ),
             ),
             cast_to=ScreenshotSaveResponse,
         )

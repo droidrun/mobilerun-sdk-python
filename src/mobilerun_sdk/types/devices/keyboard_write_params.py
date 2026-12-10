@@ -23,12 +23,20 @@ class KeyboardWriteParams(TypedDict, total=False):
     """
 
     error_rate: Annotated[float, PropertyInfo(alias="errorRate")]
-    """Per-character mistake rate for humanized typing. -1 uses server default."""
+    """
+    Per-character mistake-and-correct rate for humanized typing, as a fraction from
+    0 to 0.5. -1 uses the server default (0.02).
+    """
 
     humanize: bool
-    """Request human-like input where supported by the device. Defaults to false."""
+    """Request human-like input where supported by the device.
+
+    Defaults to false. Humanized typing applies to Android cloud devices for text up
+    to 20 characters; longer text, emoji and text typed while the keyboard is hidden
+    are entered directly.
+    """
 
     wpm: int
-    """Words per minute for humanized typing. 0 uses the device default."""
+    """Words per minute for humanized typing, 30–300. 0 uses the device default."""
 
     x_device_display_id: Annotated[int, PropertyInfo(alias="X-Device-Display-ID")]

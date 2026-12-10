@@ -91,11 +91,12 @@ class WebhooksResource(SyncAPIResource):
     ) -> WebhookCreateResponse:
         """
         Creates a webhook subscription and an optional list of event types to subscribe
-        to (defaults to all when omitted). `kind: "http"` (the default) delivers signed
-        JSON to a URL; the response includes the generated signing secret, which is
-        returned only once at creation time and cannot be retrieved later.
-        `kind: "integration"` posts each event as a message into a connected integration
-        target (e.g. a Slack channel): pick the `capability` from
+        to (defaults to all when omitted; opt-in types such as `device.state.changed`
+        are delivered only when listed explicitly). `kind: "http"` (the default)
+        delivers signed JSON to a URL; the response includes the generated signing
+        secret, which is returned only once at creation time and cannot be retrieved
+        later. `kind: "integration"` posts each event as a message into a connected
+        integration target (e.g. a Slack channel): pick the `capability` from
         `GET /webhooks/integrations` and the `args` from
         `GET /webhooks/integrations/{capabilityId}/targets`. Integration webhooks have
         no signing secret. Send an `Idempotency-Key` header to make the create safe to
@@ -139,11 +140,12 @@ class WebhooksResource(SyncAPIResource):
     ) -> WebhookCreateResponse:
         """
         Creates a webhook subscription and an optional list of event types to subscribe
-        to (defaults to all when omitted). `kind: "http"` (the default) delivers signed
-        JSON to a URL; the response includes the generated signing secret, which is
-        returned only once at creation time and cannot be retrieved later.
-        `kind: "integration"` posts each event as a message into a connected integration
-        target (e.g. a Slack channel): pick the `capability` from
+        to (defaults to all when omitted; opt-in types such as `device.state.changed`
+        are delivered only when listed explicitly). `kind: "http"` (the default)
+        delivers signed JSON to a URL; the response includes the generated signing
+        secret, which is returned only once at creation time and cannot be retrieved
+        later. `kind: "integration"` posts each event as a message into a connected
+        integration target (e.g. a Slack channel): pick the `capability` from
         `GET /webhooks/integrations` and the `args` from
         `GET /webhooks/integrations/{capabilityId}/targets`. Integration webhooks have
         no signing secret. Send an `Idempotency-Key` header to make the create safe to
@@ -540,11 +542,12 @@ class AsyncWebhooksResource(AsyncAPIResource):
     ) -> WebhookCreateResponse:
         """
         Creates a webhook subscription and an optional list of event types to subscribe
-        to (defaults to all when omitted). `kind: "http"` (the default) delivers signed
-        JSON to a URL; the response includes the generated signing secret, which is
-        returned only once at creation time and cannot be retrieved later.
-        `kind: "integration"` posts each event as a message into a connected integration
-        target (e.g. a Slack channel): pick the `capability` from
+        to (defaults to all when omitted; opt-in types such as `device.state.changed`
+        are delivered only when listed explicitly). `kind: "http"` (the default)
+        delivers signed JSON to a URL; the response includes the generated signing
+        secret, which is returned only once at creation time and cannot be retrieved
+        later. `kind: "integration"` posts each event as a message into a connected
+        integration target (e.g. a Slack channel): pick the `capability` from
         `GET /webhooks/integrations` and the `args` from
         `GET /webhooks/integrations/{capabilityId}/targets`. Integration webhooks have
         no signing secret. Send an `Idempotency-Key` header to make the create safe to
@@ -588,11 +591,12 @@ class AsyncWebhooksResource(AsyncAPIResource):
     ) -> WebhookCreateResponse:
         """
         Creates a webhook subscription and an optional list of event types to subscribe
-        to (defaults to all when omitted). `kind: "http"` (the default) delivers signed
-        JSON to a URL; the response includes the generated signing secret, which is
-        returned only once at creation time and cannot be retrieved later.
-        `kind: "integration"` posts each event as a message into a connected integration
-        target (e.g. a Slack channel): pick the `capability` from
+        to (defaults to all when omitted; opt-in types such as `device.state.changed`
+        are delivered only when listed explicitly). `kind: "http"` (the default)
+        delivers signed JSON to a URL; the response includes the generated signing
+        secret, which is returned only once at creation time and cannot be retrieved
+        later. `kind: "integration"` posts each event as a message into a connected
+        integration target (e.g. a Slack channel): pick the `capability` from
         `GET /webhooks/integrations` and the `args` from
         `GET /webhooks/integrations/{capabilityId}/targets`. Integration webhooks have
         no signing secret. Send an `Idempotency-Key` header to make the create safe to

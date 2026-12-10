@@ -110,7 +110,7 @@ class DeviceSetNameResponse(BaseModel):
     """
 
     stop_reason_at: Optional[datetime] = FieldInfo(alias="stopReasonAt", default=None)
-    """When devices-api recorded the stop reason (RFC 3339).
+    """When the stop reason was recorded (RFC 3339).
 
     Present only while state is stopped and a reason is recorded.
     """
