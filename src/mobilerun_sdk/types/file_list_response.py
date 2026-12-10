@@ -1,94 +1,67 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import List, Union, Optional
+from typing import List, Optional
 from datetime import datetime
-from typing_extensions import Literal, TypeAlias
+from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 
-__all__ = [
-    "FileListResponse",
-    "File",
-    "FileCollectionStatus",
-    "FileCollectionStatusUnionMember0",
-    "FileCollectionStatusUnionMember0Records",
-    "FileCollectionStatusUnionMember1",
-    "Quota",
-]
+__all__ = ["FileListResponse", "Data", "DataItem", "DataItemAttachedTo"]
 
 
-class FileCollectionStatusUnionMember0Records(BaseModel):
-    reported: int
+class DataItemAttachedTo(BaseModel):
+    id: str
 
-    unit: str
-
-
-class FileCollectionStatusUnionMember0(BaseModel):
-    completeness: Literal["complete", "partial", "none", "unknown"]
-
-    coverage: Literal["exhaustive", "bounded", "unknown"]
-
-    end_reached: bool = FieldInfo(alias="endReached")
-
-    records: FileCollectionStatusUnionMember0Records
-
-    resumable: bool
-
-    version: Literal[1]
+    type: str
 
 
-class FileCollectionStatusUnionMember1(BaseModel):
-    completeness: Literal["unknown"]
+class DataItem(BaseModel):
+    id: str
 
-    coverage: Literal["unknown"]
+    attached_to: Optional[DataItemAttachedTo] = FieldInfo(alias="attachedTo", default=None)
 
-    end_reached: Literal[False] = FieldInfo(alias="endReached")
+    billed: bool
 
-    resumable: Literal[False]
-
-    version: Literal[1]
-
-
-FileCollectionStatus: TypeAlias = Union[FileCollectionStatusUnionMember0, FileCollectionStatusUnionMember1]
-
-
-class File(BaseModel):
     created_at: datetime = FieldInfo(alias="createdAt")
 
-    created_by: Literal["user", "agent", "workflow"] = FieldInfo(alias="createdBy")
+    created_by: Optional[str] = FieldInfo(alias="createdBy", default=None)
 
-    display_name: Optional[str] = FieldInfo(alias="displayName", default=None)
+    deletable: bool
+    """Whether the owner may delete this File through DELETE /files/{id}"""
 
-    enabled: bool
+    deleted_at: Optional[datetime] = FieldInfo(alias="deletedAt", default=None)
 
-    file_id: str = FieldInfo(alias="fileId")
+    delete_reason: Optional[Literal["expired", "user", "resource", "abandoned"]] = FieldInfo(
+        alias="deleteReason", default=None
+    )
+
+    expires_at: Optional[datetime] = FieldInfo(alias="expiresAt", default=None)
 
     filename: str
 
+    md5: Optional[str] = None
+
     mime_type: str = FieldInfo(alias="mimeType")
+
+    purpose: str
+    """Purpose name, see the purposes list."""
 
     size_bytes: float = FieldInfo(alias="sizeBytes")
 
-    zone: Literal["user", "agent", "workflow", "skills"]
+    source: Literal["user", "agent", "workflow", "system"]
 
-    agent_id: Optional[str] = FieldInfo(alias="agentId", default=None)
+    status: Literal["pending", "ready", "deleting", "deleted"]
 
-    collection_status: Optional[FileCollectionStatus] = FieldInfo(alias="collectionStatus", default=None)
+    url: str
 
 
-class Quota(BaseModel):
-    included_bytes: Optional[int] = FieldInfo(alias="includedBytes", default=None)
+class Data(BaseModel):
+    items: List[DataItem]
 
-    max_bytes: Optional[int] = FieldInfo(alias="maxBytes", default=None)
-
-    overage_allowed: bool = FieldInfo(alias="overageAllowed")
-
-    used_bytes: int = FieldInfo(alias="usedBytes")
+    next_cursor: Optional[str] = FieldInfo(alias="nextCursor", default=None)
 
 
 class FileListResponse(BaseModel):
-    files: List[File]
-
-    quota: Quota
+    data: Data

@@ -30,6 +30,10 @@ __all__ = [
     "Variant1DraftFlowDeliveryRecording",
     "Variant1DraftFlowRecordingPolicy",
     "Variant1Contract",
+    "Variant1ContractExecutionTarget",
+    "Variant1ContractExecutionTargetAPIKey",
+    "Variant1ContractExecutionTargetAPIKeyFull",
+    "Variant1ContractExecutionTargetAPIKeyPermissions",
     "Variant1ContractMeta",
     "Variant1ContractMetaFlow",
     "Variant1ContractMetaSink",
@@ -298,6 +302,33 @@ class Variant1Draft(TypedDict, total=False):
     trigger: Required[Dict[str, object]]
 
 
+class Variant1ContractExecutionTargetAPIKeyFull(TypedDict, total=False):
+    full: Required[Literal[True]]
+
+
+class Variant1ContractExecutionTargetAPIKeyPermissions(TypedDict, total=False):
+    permissions: Required[Dict[str, SequenceNotStr[str]]]
+
+
+Variant1ContractExecutionTargetAPIKey: TypeAlias = Union[
+    Variant1ContractExecutionTargetAPIKeyFull, Variant1ContractExecutionTargetAPIKeyPermissions
+]
+
+
+class Variant1ContractExecutionTarget(TypedDict, total=False):
+    api_key: Required[Annotated[Variant1ContractExecutionTargetAPIKey, PropertyInfo(alias="apiKey")]]
+
+    function_id: Required[Annotated[str, PropertyInfo(alias="functionId")]]
+
+    kind: Required[Literal["function"]]
+
+    manifest_sha256: Required[Annotated[str, PropertyInfo(alias="manifestSha256")]]
+
+    sha256: Required[str]
+
+    version: Required[int]
+
+
 class Variant1ContractMetaFlow(TypedDict, total=False):
     health_monitoring_enabled: Required[Annotated[bool, PropertyInfo(alias="healthMonitoringEnabled")]]
 
@@ -393,6 +424,8 @@ class Variant1Contract(TypedDict, total=False):
 
     Ignored with agent_routine; derived from meta.sink.type.
     """
+
+    execution_target: Annotated[Variant1ContractExecutionTarget, PropertyInfo(alias="executionTarget")]
 
     integration_role: Annotated[str, PropertyInfo(alias="integrationRole")]
     """Ignored with agent_routine; derived from the action graph."""
