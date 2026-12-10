@@ -86,7 +86,7 @@ class PagedObjectPage(ObjectPage[_T, _R]):
         items: list[_T],
         response: _R,
         next_number: Callable[[], int | str | None] | None = None,
-        load: Callable[[int], PagedObjectPage[_T, _R]]
+        load: Callable[[int | None], PagedObjectPage[_T, _R]]
         | Callable[[int | str | None], PagedObjectPage[_T, _R]]
         | None = None,
     ) -> None:
@@ -118,7 +118,7 @@ class AsyncObjectPage(ObjectPage[_T, _R]):
         items: list[_T],
         response: _R,
         next_number: Callable[[], int | str | None] | None = None,
-        load: Callable[[int], Awaitable[AsyncObjectPage[_T, _R]]]
+        load: Callable[[int | None], Awaitable[AsyncObjectPage[_T, _R]]]
         | Callable[[int | str | None], Awaitable[AsyncObjectPage[_T, _R]]]
         | None = None,
     ) -> None:
@@ -168,6 +168,8 @@ class AsyncObjectPager(Generic[_T, _R]):
 def next_object_page(
     current: int | None, has_next: bool | None, total: int | None, requested: int | str | None
 ) -> int | None:
+    if requested is None:
+        requested = 1
     if (
         type(requested) is not int
         or requested < 1
@@ -335,7 +337,7 @@ def check_wait(timeout: float, poll_interval: float) -> None:
 
 def wait_sync(
     poll: Callable[[float], _T],
-    state: Callable[[_T], str],
+    state: Callable[[_T], str | None],
     success: Sequence[str],
     failure: Sequence[str],
     *,
@@ -502,7 +504,7 @@ async def ready_async(call: Callable[[float], Awaitable[_T]], *, timeout: float)
 
 async def wait_async(
     poll: Callable[[float], Awaitable[_T]],
-    state: Callable[[_T], str],
+    state: Callable[[_T], str | None],
     success: Sequence[str],
     failure: Sequence[str],
     *,

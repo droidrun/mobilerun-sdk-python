@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import typing_extensions
 from typing import List, Union
 from datetime import datetime
 from typing_extensions import Literal
 
 import httpx
 
-from ...._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ...._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ...._utils import path_template, maybe_transform, async_maybe_transform
 from ...._compat import cached_property
 from .screenshots import (
@@ -60,6 +61,7 @@ class ExecutionsResource(SyncAPIResource):
         """
         return ExecutionsResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     def retrieve(
         self,
         execution_id: str,
@@ -119,10 +121,13 @@ class ExecutionsResource(SyncAPIResource):
             cast_to=ExecutionRetrieveResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def list(
         self,
         *,
-        flow_id: str | Omit = omit,
+        agent_id: SequenceNotStr[str] | Omit = omit,
+        batch_id: str | Omit = omit,
+        flow_id: SequenceNotStr[str] | Omit = omit,
         from_: Union[str, datetime, None] | Omit = omit,
         invocation_id: str | Omit = omit,
         kind: List[Literal["live", "dry_run", "verification"]] | Omit = omit,
@@ -130,6 +135,7 @@ class ExecutionsResource(SyncAPIResource):
         order_by_direction: Literal["asc", "desc"] | Omit = omit,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
+        per_flow: int | Omit = omit,
         search: str | Omit = omit,
         status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
@@ -143,13 +149,32 @@ class ExecutionsResource(SyncAPIResource):
     ) -> ExecutionListResponse:
         """Return a paginated history of flow executions.
 
-        Supports filtering by `flowId`,
-        `triggerId`, `invocationId` (the client/verify key), `status`, `kind` (one or
-        more execution kinds), and a `from`/`to` time range, plus free-text `search` and
-        ordering by startedAt, finishedAt, or status.
+        Supports filtering by `flowId`
+        (one or more flows), `agentId`, `triggerId`, `invocationId` (the client/verify
+        key), `status`, `kind` (one or more execution kinds), and a `from`/`to` time
+        range, plus free-text `search` and ordering by startedAt, finishedAt, or status.
+        With `perFlow` the newest executions of each listed flow come back in one read
+        without pagination (one page: `page` 1, `total` equals the item count).
 
         Args:
-          kind: Only include these execution kinds. Omit to include all kinds.
+          agent_id: Only include executions of flows currently assigned to these agents.
+              Comma-separated, at most 100.
+
+          batch_id: Only include executions of this flow batch.
+
+          flow_id: Only include executions of these flows. Comma-separated, at most 100.
+
+          kind: Only include these execution kinds. Omit to include all kinds. Comma-separated,
+              at most 100.
+
+          page: Page number, starting at 1. Not allowed with `perFlow`.
+
+          page_size: Items per page. Not allowed with `perFlow`.
+
+          per_flow: Return the newest `perFlow` executions of each flow in `flowId` (1 to 50) in one
+              read, flows in request order, newest first within a flow, without pagination.
+              Requires `flowId`; only `flowId`, `kind` and `status` may be combined with it. A
+              sparse `kind` or `status` filter may scan a flow's history.
 
           extra_headers: Send extra headers
 
@@ -168,6 +193,8 @@ class ExecutionsResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "agent_id": agent_id,
+                        "batch_id": batch_id,
                         "flow_id": flow_id,
                         "from_": from_,
                         "invocation_id": invocation_id,
@@ -176,6 +203,7 @@ class ExecutionsResource(SyncAPIResource):
                         "order_by_direction": order_by_direction,
                         "page": page,
                         "page_size": page_size,
+                        "per_flow": per_flow,
                         "search": search,
                         "status": status,
                         "to": to,
@@ -187,6 +215,7 @@ class ExecutionsResource(SyncAPIResource):
             cast_to=ExecutionListResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def abort(
         self,
         execution_id: str,
@@ -229,6 +258,7 @@ class ExecutionsResource(SyncAPIResource):
             cast_to=ExecutionAbortResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def get_metrics(
         self,
         *,
@@ -245,8 +275,8 @@ class ExecutionsResource(SyncAPIResource):
     ) -> ExecutionGetMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
-        and a `from`/`to` time range.
+        duration, and the last execution time. Can be scoped by `flowId` (one or more
+        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
 
         Args:
           extra_headers: Send extra headers
@@ -302,6 +332,7 @@ class AsyncExecutionsResource(AsyncAPIResource):
         """
         return AsyncExecutionsResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     async def retrieve(
         self,
         execution_id: str,
@@ -363,10 +394,13 @@ class AsyncExecutionsResource(AsyncAPIResource):
             cast_to=ExecutionRetrieveResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def list(
         self,
         *,
-        flow_id: str | Omit = omit,
+        agent_id: SequenceNotStr[str] | Omit = omit,
+        batch_id: str | Omit = omit,
+        flow_id: SequenceNotStr[str] | Omit = omit,
         from_: Union[str, datetime, None] | Omit = omit,
         invocation_id: str | Omit = omit,
         kind: List[Literal["live", "dry_run", "verification"]] | Omit = omit,
@@ -374,6 +408,7 @@ class AsyncExecutionsResource(AsyncAPIResource):
         order_by_direction: Literal["asc", "desc"] | Omit = omit,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
+        per_flow: int | Omit = omit,
         search: str | Omit = omit,
         status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
@@ -387,13 +422,32 @@ class AsyncExecutionsResource(AsyncAPIResource):
     ) -> ExecutionListResponse:
         """Return a paginated history of flow executions.
 
-        Supports filtering by `flowId`,
-        `triggerId`, `invocationId` (the client/verify key), `status`, `kind` (one or
-        more execution kinds), and a `from`/`to` time range, plus free-text `search` and
-        ordering by startedAt, finishedAt, or status.
+        Supports filtering by `flowId`
+        (one or more flows), `agentId`, `triggerId`, `invocationId` (the client/verify
+        key), `status`, `kind` (one or more execution kinds), and a `from`/`to` time
+        range, plus free-text `search` and ordering by startedAt, finishedAt, or status.
+        With `perFlow` the newest executions of each listed flow come back in one read
+        without pagination (one page: `page` 1, `total` equals the item count).
 
         Args:
-          kind: Only include these execution kinds. Omit to include all kinds.
+          agent_id: Only include executions of flows currently assigned to these agents.
+              Comma-separated, at most 100.
+
+          batch_id: Only include executions of this flow batch.
+
+          flow_id: Only include executions of these flows. Comma-separated, at most 100.
+
+          kind: Only include these execution kinds. Omit to include all kinds. Comma-separated,
+              at most 100.
+
+          page: Page number, starting at 1. Not allowed with `perFlow`.
+
+          page_size: Items per page. Not allowed with `perFlow`.
+
+          per_flow: Return the newest `perFlow` executions of each flow in `flowId` (1 to 50) in one
+              read, flows in request order, newest first within a flow, without pagination.
+              Requires `flowId`; only `flowId`, `kind` and `status` may be combined with it. A
+              sparse `kind` or `status` filter may scan a flow's history.
 
           extra_headers: Send extra headers
 
@@ -412,6 +466,8 @@ class AsyncExecutionsResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "agent_id": agent_id,
+                        "batch_id": batch_id,
                         "flow_id": flow_id,
                         "from_": from_,
                         "invocation_id": invocation_id,
@@ -420,6 +476,7 @@ class AsyncExecutionsResource(AsyncAPIResource):
                         "order_by_direction": order_by_direction,
                         "page": page,
                         "page_size": page_size,
+                        "per_flow": per_flow,
                         "search": search,
                         "status": status,
                         "to": to,
@@ -431,6 +488,7 @@ class AsyncExecutionsResource(AsyncAPIResource):
             cast_to=ExecutionListResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def abort(
         self,
         execution_id: str,
@@ -473,6 +531,7 @@ class AsyncExecutionsResource(AsyncAPIResource):
             cast_to=ExecutionAbortResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def get_metrics(
         self,
         *,
@@ -489,8 +548,8 @@ class AsyncExecutionsResource(AsyncAPIResource):
     ) -> ExecutionGetMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
-        and a `from`/`to` time range.
+        duration, and the last execution time. Can be scoped by `flowId` (one or more
+        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
 
         Args:
           extra_headers: Send extra headers
@@ -526,17 +585,25 @@ class ExecutionsResourceWithRawResponse:
     def __init__(self, executions: ExecutionsResource) -> None:
         self._executions = executions
 
-        self.retrieve = to_raw_response_wrapper(
-            executions.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                executions.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = to_raw_response_wrapper(
-            executions.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                executions.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.abort = to_raw_response_wrapper(
-            executions.abort,
+        self.abort = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                executions.abort,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.get_metrics = to_raw_response_wrapper(
-            executions.get_metrics,
+        self.get_metrics = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                executions.get_metrics,  # pyright: ignore[reportDeprecated],
+            )
         )
 
     @cached_property
@@ -548,17 +615,25 @@ class AsyncExecutionsResourceWithRawResponse:
     def __init__(self, executions: AsyncExecutionsResource) -> None:
         self._executions = executions
 
-        self.retrieve = async_to_raw_response_wrapper(
-            executions.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                executions.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = async_to_raw_response_wrapper(
-            executions.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                executions.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.abort = async_to_raw_response_wrapper(
-            executions.abort,
+        self.abort = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                executions.abort,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.get_metrics = async_to_raw_response_wrapper(
-            executions.get_metrics,
+        self.get_metrics = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                executions.get_metrics,  # pyright: ignore[reportDeprecated],
+            )
         )
 
     @cached_property
@@ -570,17 +645,25 @@ class ExecutionsResourceWithStreamingResponse:
     def __init__(self, executions: ExecutionsResource) -> None:
         self._executions = executions
 
-        self.retrieve = to_streamed_response_wrapper(
-            executions.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                executions.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = to_streamed_response_wrapper(
-            executions.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                executions.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.abort = to_streamed_response_wrapper(
-            executions.abort,
+        self.abort = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                executions.abort,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.get_metrics = to_streamed_response_wrapper(
-            executions.get_metrics,
+        self.get_metrics = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                executions.get_metrics,  # pyright: ignore[reportDeprecated],
+            )
         )
 
     @cached_property
@@ -592,17 +675,25 @@ class AsyncExecutionsResourceWithStreamingResponse:
     def __init__(self, executions: AsyncExecutionsResource) -> None:
         self._executions = executions
 
-        self.retrieve = async_to_streamed_response_wrapper(
-            executions.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                executions.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = async_to_streamed_response_wrapper(
-            executions.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                executions.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.abort = async_to_streamed_response_wrapper(
-            executions.abort,
+        self.abort = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                executions.abort,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.get_metrics = async_to_streamed_response_wrapper(
-            executions.get_metrics,
+        self.get_metrics = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                executions.get_metrics,  # pyright: ignore[reportDeprecated],
+            )
         )
 
     @cached_property
