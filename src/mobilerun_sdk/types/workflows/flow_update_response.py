@@ -8,7 +8,14 @@ from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
 
-__all__ = ["FlowUpdateResponse", "Data", "DataDelivery", "DataDeliveryRecording", "DataRecordingPolicy"]
+__all__ = [
+    "FlowUpdateResponse",
+    "Data",
+    "DataDelivery",
+    "DataDeliveryRecording",
+    "DataDeviceHealth",
+    "DataRecordingPolicy",
+]
 
 
 class DataDeliveryRecording(BaseModel):
@@ -39,6 +46,21 @@ class DataDelivery(BaseModel):
     screenshots: Optional[object] = None
 
 
+class DataDeviceHealth(BaseModel):
+    device_id: str = FieldInfo(alias="deviceId")
+
+    reason: Literal["device_not_found", "permission_denied", "device_terminated"]
+    """
+    device_not_found: the phone no longer exists; permission_denied: it no longer
+    belongs to the owner; device_terminated: it was terminated.
+    """
+
+    since: Optional[datetime] = None
+    """Start of the current unavailable episode; repeated failures keep it."""
+
+    status: Literal["unavailable"]
+
+
 class DataRecordingPolicy(BaseModel):
     mode: Literal["off", "flow", "selected_steps"]
 
@@ -51,6 +73,13 @@ class Data(BaseModel):
     archived_at: Optional[datetime] = FieldInfo(alias="archivedAt", default=None)
 
     blocked_at: Optional[datetime] = FieldInfo(alias="blockedAt", default=None)
+
+    block_source: Optional[Literal["phones", "failures", "config"]] = FieldInfo(alias="blockSource", default=None)
+    """
+    Why the routine is blocked: phones (every phone is unavailable; it unblocks when
+    one returns), failures (repeated script failures) or config (invalid
+    configuration). Null when not blocked, and for blocks that predate this field.
+    """
 
     consecutive_failures: int = FieldInfo(alias="consecutiveFailures")
 
@@ -65,6 +94,14 @@ class Data(BaseModel):
     delivery: Optional[DataDelivery] = None
 
     description: Optional[str] = None
+
+    device_health: List[DataDeviceHealth] = FieldInfo(alias="deviceHealth")
+    """
+    The phones of this routine that cannot run it right now, one entry each; empty
+    when every phone is fine. Runs skip these phones and the routine blocks only
+    when none of its phones is left. A phone returns by itself once it is fine
+    again. Empty while health monitoring is off.
+    """
 
     device_ids: List[str] = FieldInfo(alias="deviceIds")
 
@@ -136,13 +173,9 @@ class Data(BaseModel):
     status: Literal["healthy", "failing", "blocked"]
 
     template_resolution_version: int = FieldInfo(alias="templateResolutionVersion")
-    """Template-resolver semantics this flow runs under.
-
-    1 = legacy (missing/forbidden/null all resolve to ''). 2 = typed
-    (missing/forbidden throw, a whole-token null stays JSON null). 3 = typed,
-    key-based (steps are addressed as {{steps.<key>...}} instead of by name;
-    trigger.payload is not available). Existing flows stay 1; new flows default to
-    the current version.
+    """
+    Always 3: steps are addressed as {{steps.KEY...}}; trigger.payload is not
+    available.
     """
 
     trigger_id: str = FieldInfo(alias="triggerId")

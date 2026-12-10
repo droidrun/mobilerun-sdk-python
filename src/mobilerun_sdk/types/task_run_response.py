@@ -18,4 +18,8 @@ class TaskRunResponse(BaseModel):
     """The status of the task (queued or created)"""
 
     stream_url: Optional[str] = FieldInfo(alias="streamUrl", default=None)
-    """The URL of the stream (null when queued)"""
+    """The URL of the stream (null when queued).
+
+    Deprecated: build the stream viewer from deviceId and a stream token from POST
+    /v1/identity/stream-keys (SDK: streamTokens.create).
+    """

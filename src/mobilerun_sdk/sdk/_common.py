@@ -40,7 +40,7 @@ import httpx
 from pydantic import BaseModel
 
 from .._types import NotGiven
-from .._compat import PYDANTIC_V1, model_parse, get_model_fields
+from .._compat import PYDANTIC_V1, model_dump, model_parse, get_model_fields
 from .._exceptions import APIStatusError, APITimeoutError, APIConnectionError
 
 _T = TypeVar("_T")
@@ -86,7 +86,7 @@ class PagedObjectPage(ObjectPage[_T, _R]):
         items: list[_T],
         response: _R,
         next_number: Callable[[], int | str | None] | None = None,
-        load: Callable[[int], PagedObjectPage[_T, _R]]
+        load: Callable[[int | None], PagedObjectPage[_T, _R]]
         | Callable[[int | str | None], PagedObjectPage[_T, _R]]
         | None = None,
     ) -> None:
@@ -118,7 +118,7 @@ class AsyncObjectPage(ObjectPage[_T, _R]):
         items: list[_T],
         response: _R,
         next_number: Callable[[], int | str | None] | None = None,
-        load: Callable[[int], Awaitable[AsyncObjectPage[_T, _R]]]
+        load: Callable[[int | None], Awaitable[AsyncObjectPage[_T, _R]]]
         | Callable[[int | str | None], Awaitable[AsyncObjectPage[_T, _R]]]
         | None = None,
     ) -> None:
@@ -168,6 +168,8 @@ class AsyncObjectPager(Generic[_T, _R]):
 def next_object_page(
     current: int | None, has_next: bool | None, total: int | None, requested: int | str | None
 ) -> int | None:
+    if requested is None:
+        requested = 1
     if (
         type(requested) is not int
         or requested < 1
@@ -335,7 +337,7 @@ def check_wait(timeout: float, poll_interval: float) -> None:
 
 def wait_sync(
     poll: Callable[[float], _T],
-    state: Callable[[_T], str],
+    state: Callable[[_T], str | None],
     success: Sequence[str],
     failure: Sequence[str],
     *,
@@ -502,7 +504,7 @@ async def ready_async(call: Callable[[float], Awaitable[_T]], *, timeout: float)
 
 async def wait_async(
     poll: Callable[[float], Awaitable[_T]],
-    state: Callable[[_T], str],
+    state: Callable[[_T], str | None],
     success: Sequence[str],
     failure: Sequence[str],
     *,
@@ -745,12 +747,31 @@ def prepare_upload(
     return PreparedUpload(data, filename, content_type or upload_content_type(filename), size, offset)
 
 
-def upload_urls(response: Any, files: Sequence[PreparedUpload], scheme: Mapping[str, Any]) -> list[str]:
+def upload_headers(response: Any, path: str | None) -> dict[str, str] | None:
+    value: object = read_path(response, path.split(".")) if path else None
+    missing = value is None or value is MISSING
+    if missing:
+        return None
+    if isinstance(value, BaseModel):
+        extras: dict[str, Any] = getattr(value, "__pydantic_extra__", None) or {}
+        value = {**model_dump(value, by_alias=True, exclude_unset=True), **extras}
+    if not isinstance(value, Mapping):
+        raise ValueError("Invalid upload headers")
+    value = cast(Mapping[Any, Any], value)
+    string_entries = all(isinstance(key, str) and isinstance(header, str) for key, header in value.items())
+    if not string_entries:
+        raise ValueError("Invalid upload headers")
+    return dict(cast(Mapping[str, str], value))
+
+
+def upload_urls(
+    response: Any, files: Sequence[PreparedUpload], scheme: Mapping[str, Any]
+) -> list[tuple[str, dict[str, str] | None]]:
     if scheme.get("url_path"):
         url = read_path(response, scheme["url_path"].split("."))
         if len(files) != 1 or not isinstance(url, str):
             raise ValueError("Invalid presigned upload URL")
-        return [url]
+        return [(url, upload_headers(response, scheme.get("headers_path")))]
     rows = read_path(response, scheme["urls_path"].split("."))
     if (
         not isinstance(rows, list)
@@ -759,30 +780,36 @@ def upload_urls(response: Any, files: Sequence[PreparedUpload], scheme: Mapping[
     ):
         raise ValueError("Upload URL count or file names do not match")
     rows = cast(list[Any], rows)
-    by_name = {
-        read_path(row, scheme["name_field"].split(".")): read_path(row, scheme["url_field"].split(".")) for row in rows
-    }
+    by_name = {read_path(row, scheme["name_field"].split(".")): row for row in rows}
     if len(by_name) != len(rows):
         raise ValueError("Duplicate upload URL name")
-    urls = [by_name.get(file.filename) for file in files]
+    matched = [by_name.get(file.filename) for file in files]
+    urls = [read_path(row, scheme["url_field"].split(".")) for row in matched]
     if any(not isinstance(url, str) for url in urls):
         raise ValueError("Missing upload URL for a file")
-    return cast(list[str], urls)
+    return [
+        (cast(str, url), upload_headers(row, scheme.get("headers_field")))
+        for url, row in zip(urls, matched, strict=True)
+    ]
 
 
-def _upload_request(api: Any, url: str, file: PreparedUpload, content: Any, timeout: Any) -> httpx.Request:
+def _upload_request(
+    api: Any, url: str, file: PreparedUpload, content: Any, timeout: Any, headers: dict[str, str] | None
+) -> httpx.Request:
     parsed = urlsplit(url)
     if parsed.scheme not in ("http", "https") or not parsed.netloc or parsed.username or parsed.password:
         raise TypeError("Invalid presigned URL")
     effective = api.timeout if isinstance(timeout, NotGiven) else timeout
     effective = effective if isinstance(effective, httpx.Timeout) else httpx.Timeout(effective)
     # Construct a fresh request: do not inherit API headers, cookies or auth.
+    if headers is None:
+        headers = {"Content-Type": file.content_type, "Content-Length": str(file.size)}
+    request_headers = httpx.Headers(headers)
+    request_headers.setdefault("Content-Length", str(file.size))
+    if request_headers["Content-Length"] != str(file.size):
+        raise ValueError("Invalid upload headers")
     return httpx.Request(
-        "PUT",
-        url,
-        headers={"Content-Type": file.content_type, "Content-Length": str(file.size)},
-        content=content,
-        extensions={"timeout": effective.as_dict()},
+        "PUT", url, headers=request_headers, content=content, extensions={"timeout": effective.as_dict()}
     )
 
 
@@ -800,15 +827,20 @@ def _upload_connection(error: httpx.TransportError, url: str) -> APIConnectionEr
     return safe
 
 
-def put_upload_sync(api: Any, file: PreparedUpload, url: str, *, timeout: Any) -> None:
+def _upload_succeeded(response: httpx.Response, attempt: int, headers: dict[str, str] | None) -> bool:
+    conditional_retry = attempt > 0 and headers is not None and any(key.lower() == "if-none-match" for key in headers)
+    return response.is_success or (response.status_code == 412 and conditional_retry)
+
+
+def put_upload_sync(api: Any, file: PreparedUpload, url: str, headers: dict[str, str] | None, *, timeout: Any) -> None:
     failure: Exception
     for attempt in range(api.max_retries + 1):
         try:
             with file.open() as source:
-                request = _upload_request(api, url, file, source, timeout)
+                request = _upload_request(api, url, file, source, timeout, headers)
                 response = api._client.send(request, auth=None, follow_redirects=False)
             response.close()
-            if response.is_success:
+            if _upload_succeeded(response, attempt, headers):
                 return
             failure = _upload_failure(response)
             if response.status_code < 500 or attempt >= api.max_retries:
@@ -820,7 +852,9 @@ def put_upload_sync(api: Any, file: PreparedUpload, url: str, *, timeout: Any) -
         time.sleep(min(60.0, retry_backoff(failure, attempt)))
 
 
-async def put_upload_async(api: Any, file: PreparedUpload, url: str, *, timeout: Any) -> None:
+async def put_upload_async(
+    api: Any, file: PreparedUpload, url: str, headers: dict[str, str] | None, *, timeout: Any
+) -> None:
     failure: Exception
     for attempt in range(api.max_retries + 1):
         try:
@@ -833,10 +867,10 @@ async def put_upload_async(api: Any, file: PreparedUpload, url: str, *, timeout:
                             return
                         yield chunk
 
-                request = _upload_request(api, url, file, chunks(), timeout)
+                request = _upload_request(api, url, file, chunks(), timeout, headers)
                 response = await api._client.send(request, auth=None, follow_redirects=False)
             await response.aclose()
-            if response.is_success:
+            if _upload_succeeded(response, attempt, headers):
                 return
             failure = _upload_failure(response)
             if response.status_code < 500 or attempt >= api.max_retries:
