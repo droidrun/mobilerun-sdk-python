@@ -221,6 +221,7 @@ from ..types.mailbox_disconnect_response import MailboxDisconnectResponse
 from ..types.routines.run_abort_response import RunAbortResponse
 from ..types.agents.file_confirm_response import FileConfirmResponse
 from ..types.agents.request_list_response import RequestListResponse
+from ..types.connect.proxy_quota_response import ProxyQuotaResponse
 from ..types.connect.user_create_response import UserCreateResponse
 from ..types.connect.user_update_response import UserUpdateResponse
 from ..types.devices.esim_status_response import EsimStatusResponse
@@ -237,6 +238,7 @@ from ..types.agents.routine_clone_response import RoutineCloneResponse as Agents
 from ..types.compute.run_retrieve_response import RunRetrieveResponse as ComputeRunRetrieveResponse
 from ..types.compute.sandbox_exec_response import SandboxExecResponse
 from ..types.compute.sandbox_list_response import SandboxListResponse
+from ..types.connect.proxy_rotate_response import ProxyRotateResponse
 from ..types.connect.proxy_update_response import ProxyUpdateResponse as ConnectProxyUpdateResponse
 from ..types.device_state_history_response import DeviceStateHistoryResponse
 from ..types.devices.language_get_response import LanguageGetResponse
@@ -633,9 +635,10 @@ class AsyncAppManager:
         including those 404/409 errors, carries `Idempotent-Replayed: true`. A same-key
         request still in flight after a 5 s wait is a 409
         `idempotency_request_in_progress` (retry after `Retry-After`). With Files
-        enabled, every member requires measured sizeBytes (400 if missing). Returns
-        canonical uploads; legacy mints return r2UploadUrls. Files identities persist
-        across target failures so the same key can resume the same members.
+        enabled, SHA and sizeBytes on every member select strict canonical uploads.
+        Otherwise returns r2UploadUrls for plain Files PUTs. Confirmation measures size
+        without digest verification. Files identities persist across target failures so
+        the same key can resume the same members.
 
         Args:
           country: Country code for Search Results
@@ -2253,6 +2256,7 @@ class AsyncConnectProxyManager:
         *,
         country: str,
         type: Literal["dedicated_residential", "residential", "mobile"],
+        feature: str | Omit = omit,
         name: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -2267,6 +2271,9 @@ class AsyncConnectProxyManager:
 
         Args:
           country: ISO 3166-1 alpha-2 country code to provision the proxy in.
+
+          feature: The traffic feature (tier) to serve and bill this proxy with. Omit to use the
+              best tier the account has balance on.
 
           name: Display name for the proxy, up to 64 characters excluding surrounding
               whitespace, and containing no NUL. Omit it (or send only whitespace) to get a
@@ -2285,6 +2292,7 @@ class AsyncConnectProxyManager:
         result = await self.api.connect.proxies.buy(
             country=country,
             type=type,
+            feature=feature,
             name=name,
             extra_headers=extra_headers,
             extra_query=extra_query,
@@ -4668,6 +4676,7 @@ class AsyncFileObjectManager:
             "device_recording_video",
             "device_recording_trajectory",
             "device_screenshot",
+            "agent_screenshot",
             "task_screenshot",
             "task_ui_state",
             "task_gif",
@@ -10784,8 +10793,13 @@ class AsyncConnectProxy:
         checked to work; its credentials and country stay the same, its exit IP changes.
         Intended for callers that are about to depend on the proxy (e.g. while
         provisioning a phone). After `rotated`, the gateway uses the new session within
-        about 30 seconds. A `refused` or `unreachable` result is not an error: the
-        response describes the proxy's state.
+        about 30 seconds. For a proxy in a rotating (shared) pool, the check probes the
+        exit the proxy shares with others: a refusal that a second probe confirms moves
+        the proxy, and every proxy sharing that exit, to another exit and answers
+        `rotated`; the next connection uses the new exit, and connections still open on
+        the old one are closed. A dedicated proxy is only checked, never moved. A
+        `refused` or `unreachable` result is not an error: the response describes the
+        proxy's state.
         """
         result = await self.api.connect.proxies.ensure_healthy(
             self.id,
@@ -10947,6 +10961,56 @@ class AsyncConnectProxy:
         """
         result = await self.api.connect.proxies.ping(
             self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
+    async def quota(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ProxyQuotaResponse:
+        """
+        Answers whether new connections through the proxy are allowed right now, by the
+        same check the gateway applies to a SOCKS5 connection. A proxy that is not
+        billed by prepaid traffic is always usable. The balance of a prepaid proxy is
+        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`); while it
+        cannot be read yet the proxy is reported usable with reason
+        `BALANCE_UNAVAILABLE`, so callers can fail open.
+        """
+        result = await self.api.connect.proxies.quota(
+            self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
+    async def rotate(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ProxyRotateResponse:
+        """Moves the proxy to another exit of its pool, so its exit IP changes.
+
+        It never
+        lands on an exit the proxy used within the pool's rotation window. Credentials,
+        country and type stay the same. Only proxies on a pool with a rotation limit can
+        rotate (409 otherwise); rotations are counted per owner per pool over a rolling
+        window, and past the limit the call answers 429 with Retry-After. `moved`: the
+        proxy uses the new exit now. `acquiring`: the new exit is being set up and the
+        proxy switches to it once it is ready, meanwhile it keeps its current exit.
+        """
+        result = await self.api.connect.proxies.rotate(
+            self.id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
         )
         return result
 

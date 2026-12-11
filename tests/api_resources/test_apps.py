@@ -222,7 +222,7 @@ class TestApps:
                 {
                     "content_type": "application/vnd.android.package-archive",
                     "file_name": "J!Q0Ok0bzJb7.apk/i",
-                    "sha256": "210b9798eb53baa4e69d31c1071cf03d212b8ad0ca30cf321e0ea82e120aac26/i",
+                    "sha256": "2c02efDd09B3BA1AEaDd3dCAa7aC7A37C1CBDA8ACa3CC53eb6CEAA2eaa0Aa6be",
                     "size_bytes": 0,
                 }
             ],
@@ -595,7 +595,7 @@ class TestAsyncApps:
                 {
                     "content_type": "application/vnd.android.package-archive",
                     "file_name": "J!Q0Ok0bzJb7.apk/i",
-                    "sha256": "210b9798eb53baa4e69d31c1071cf03d212b8ad0ca30cf321e0ea82e120aac26/i",
+                    "sha256": "2c02efDd09B3BA1AEaDd3dCAa7aC7A37C1CBDA8ACa3CC53eb6CEAA2eaa0Aa6be",
                     "size_bytes": 0,
                 }
             ],
