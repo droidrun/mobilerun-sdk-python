@@ -53,4 +53,4 @@ class File(TypedDict, total=False):
     sha256: str
 
     size_bytes: Annotated[int, PropertyInfo(alias="sizeBytes")]
-    """Measured member bytes. Required (400) when Files storage is enabled."""
+    """Declared member bytes. All members need SHA and size to select strict uploads."""

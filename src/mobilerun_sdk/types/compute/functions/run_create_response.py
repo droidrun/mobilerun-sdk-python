@@ -72,6 +72,8 @@ class DataLogFile(BaseModel):
     purpose: str
     """Purpose name, see the purposes list."""
 
+    sha256: Optional[str] = None
+
     size_bytes: float = FieldInfo(alias="sizeBytes")
 
     source: Literal["user", "agent", "workflow", "system"]

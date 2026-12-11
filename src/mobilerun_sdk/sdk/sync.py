@@ -618,9 +618,10 @@ class AppManager:
         including those 404/409 errors, carries `Idempotent-Replayed: true`. A same-key
         request still in flight after a 5 s wait is a 409
         `idempotency_request_in_progress` (retry after `Retry-After`). With Files
-        enabled, every member requires measured sizeBytes (400 if missing). Returns
-        canonical uploads; legacy mints return r2UploadUrls. Files identities persist
-        across target failures so the same key can resume the same members.
+        enabled, SHA and sizeBytes on every member select strict canonical uploads.
+        Otherwise returns r2UploadUrls for plain Files PUTs. Confirmation measures size
+        without digest verification. Files identities persist across target failures so
+        the same key can resume the same members.
 
         Args:
           country: Country code for Search Results
@@ -2233,6 +2234,7 @@ class ConnectProxyManager:
         *,
         country: str,
         type: Literal["dedicated_residential", "residential", "mobile"],
+        feature: str | Omit = omit,
         name: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -2247,6 +2249,9 @@ class ConnectProxyManager:
 
         Args:
           country: ISO 3166-1 alpha-2 country code to provision the proxy in.
+
+          feature: The traffic feature (tier) to serve and bill this proxy with. Omit to use the
+              best tier the account has balance on.
 
           name: Display name for the proxy, up to 64 characters excluding surrounding
               whitespace, and containing no NUL. Omit it (or send only whitespace) to get a
@@ -2265,6 +2270,7 @@ class ConnectProxyManager:
         result = self.api.connect.proxies.buy(
             country=country,
             type=type,
+            feature=feature,
             name=name,
             extra_headers=extra_headers,
             extra_query=extra_query,
@@ -4645,6 +4651,7 @@ class FileObjectManager:
             "device_recording_video",
             "device_recording_trajectory",
             "device_screenshot",
+            "agent_screenshot",
             "task_screenshot",
             "task_ui_state",
             "task_gif",
@@ -10730,8 +10737,13 @@ class ConnectProxy:
         checked to work; its credentials and country stay the same, its exit IP changes.
         Intended for callers that are about to depend on the proxy (e.g. while
         provisioning a phone). After `rotated`, the gateway uses the new session within
-        about 30 seconds. A `refused` or `unreachable` result is not an error: the
-        response describes the proxy's state.
+        about 30 seconds. For a proxy in a rotating (shared) pool, the check probes the
+        exit the proxy shares with others: a refusal that a second probe confirms moves
+        the proxy, and every proxy sharing that exit, to another exit and answers
+        `rotated`; the next connection uses the new exit, and connections still open on
+        the old one are closed. A dedicated proxy is only checked, never moved. A
+        `refused` or `unreachable` result is not an error: the response describes the
+        proxy's state.
         """
         result = self.api.connect.proxies.ensure_healthy(
             self.id,
