@@ -22,6 +22,7 @@ from ..._base_client import make_request_options
 from ...types.numbers import message_list_params, message_send_params
 from ...types.numbers.message_list_response import MessageListResponse
 from ...types.numbers.message_send_response import MessageSendResponse
+from ...types.numbers.message_delete_response import MessageDeleteResponse
 
 __all__ = ["MessagesResource", "AsyncMessagesResource"]
 
@@ -95,6 +96,50 @@ class MessagesResource(SyncAPIResource):
                 ),
             ),
             cast_to=MessageListResponse,
+        )
+
+    def delete(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> MessageDeleteResponse:
+        """Deletes one of the caller's messages.
+
+        Inbound messages received on a BYO phone
+        are also removed from that phone; this takes one to three minutes, so the call
+        returns 202 and `deletion.state` shows the progress. A deleted message is no
+        longer returned by any read. The sender's own phone is never affected.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._delete(
+            path_template("/numbers/messages/{id}", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=MessageDeleteResponse,
         )
 
     def send(
@@ -242,6 +287,50 @@ class AsyncMessagesResource(AsyncAPIResource):
             cast_to=MessageListResponse,
         )
 
+    async def delete(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> MessageDeleteResponse:
+        """Deletes one of the caller's messages.
+
+        Inbound messages received on a BYO phone
+        are also removed from that phone; this takes one to three minutes, so the call
+        returns 202 and `deletion.state` shows the progress. A deleted message is no
+        longer returned by any read. The sender's own phone is never affected.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._delete(
+            path_template("/numbers/messages/{id}", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=MessageDeleteResponse,
+        )
+
     async def send(
         self,
         id: str,
@@ -323,6 +412,9 @@ class MessagesResourceWithRawResponse:
         self.list = to_raw_response_wrapper(
             messages.list,
         )
+        self.delete = to_raw_response_wrapper(
+            messages.delete,
+        )
         self.send = to_raw_response_wrapper(
             messages.send,
         )
@@ -334,6 +426,9 @@ class AsyncMessagesResourceWithRawResponse:
 
         self.list = async_to_raw_response_wrapper(
             messages.list,
+        )
+        self.delete = async_to_raw_response_wrapper(
+            messages.delete,
         )
         self.send = async_to_raw_response_wrapper(
             messages.send,
@@ -347,6 +442,9 @@ class MessagesResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             messages.list,
         )
+        self.delete = to_streamed_response_wrapper(
+            messages.delete,
+        )
         self.send = to_streamed_response_wrapper(
             messages.send,
         )
@@ -358,6 +456,9 @@ class AsyncMessagesResourceWithStreamingResponse:
 
         self.list = async_to_streamed_response_wrapper(
             messages.list,
+        )
+        self.delete = async_to_streamed_response_wrapper(
+            messages.delete,
         )
         self.send = async_to_streamed_response_wrapper(
             messages.send,
