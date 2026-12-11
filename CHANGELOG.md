@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.7.0](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.6.0...v6.7.0) (2026-12-11)
+
+
+### Features
+
+* **sdk:** proxy quota and rotate ([8bc093d](https://github.com/droidrun/mobilerun-sdk-python/commit/8bc093de43da3eaade7bcc72fb1fb7e7b7e51a43))
+
+
+### Chores
+
+* **contract:** sync openapi.json ([c3ccbab](https://github.com/droidrun/mobilerun-sdk-python/commit/c3ccbab9f3f9248c90bd4375bba1bf445f91c500))
+
 ## [6.6.0](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.5.0...v6.6.0) (2026-12-11)
 
 
