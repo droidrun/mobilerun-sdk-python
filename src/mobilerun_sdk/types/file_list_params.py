@@ -35,6 +35,7 @@ class FileListParams(TypedDict, total=False):
         "device_recording_video",
         "device_recording_trajectory",
         "device_screenshot",
+        "agent_screenshot",
         "task_screenshot",
         "task_ui_state",
         "task_gif",

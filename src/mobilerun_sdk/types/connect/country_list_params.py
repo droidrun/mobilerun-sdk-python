@@ -10,6 +10,12 @@ __all__ = ["CountryListParams"]
 
 
 class CountryListParams(TypedDict, total=False):
+    feature: str
+    """Only list countries served by this traffic feature (tier).
+
+    An unknown feature lists no countries.
+    """
+
     page: int
     """Page number (1-based)."""
 

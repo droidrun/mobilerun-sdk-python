@@ -798,6 +798,8 @@ from mobilerun_sdk.types.connect import (
     ProxyEnsureHealthyResponse,
     ProxyListConnectionsResponse,
     ProxyPingResponse,
+    ProxyQuotaResponse,
+    ProxyRotateResponse,
 )
 ```
 
@@ -812,6 +814,8 @@ Methods:
 - <code title="post /connect/proxies/{id}/ensure-healthy">client.connect.proxies.<a href="./src/mobilerun_sdk/resources/connect/proxies.py">ensure_healthy</a>(id) -> <a href="./src/mobilerun_sdk/types/connect/proxy_ensure_healthy_response.py">ProxyEnsureHealthyResponse</a></code>
 - <code title="get /connect/proxies/{id}/connections">client.connect.proxies.<a href="./src/mobilerun_sdk/resources/connect/proxies.py">list_connections</a>(id, \*\*<a href="src/mobilerun_sdk/types/connect/proxy_list_connections_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/connect/proxy_list_connections_response.py">ProxyListConnectionsResponse</a></code>
 - <code title="get /connect/proxies/{id}/ping">client.connect.proxies.<a href="./src/mobilerun_sdk/resources/connect/proxies.py">ping</a>(id) -> <a href="./src/mobilerun_sdk/types/connect/proxy_ping_response.py">ProxyPingResponse</a></code>
+- <code title="get /connect/proxies/{id}/quota">client.connect.proxies.<a href="./src/mobilerun_sdk/resources/connect/proxies.py">quota</a>(id) -> <a href="./src/mobilerun_sdk/types/connect/proxy_quota_response.py">ProxyQuotaResponse</a></code>
+- <code title="post /connect/proxies/{id}/rotate">client.connect.proxies.<a href="./src/mobilerun_sdk/resources/connect/proxies.py">rotate</a>(id) -> <a href="./src/mobilerun_sdk/types/connect/proxy_rotate_response.py">ProxyRotateResponse</a></code>
 
 ## Users
 
