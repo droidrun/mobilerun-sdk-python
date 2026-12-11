@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import typing_extensions
+
 import httpx
 
 from ...._types import Body, Query, Headers, NoneType, NotGiven, not_given
@@ -39,6 +41,7 @@ class ScreenshotsResource(SyncAPIResource):
         """
         return ScreenshotsResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     def retrieve(
         self,
         screenshot_id: str,
@@ -103,6 +106,7 @@ class AsyncScreenshotsResource(AsyncAPIResource):
         """
         return AsyncScreenshotsResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     async def retrieve(
         self,
         screenshot_id: str,
@@ -151,8 +155,10 @@ class ScreenshotsResourceWithRawResponse:
     def __init__(self, screenshots: ScreenshotsResource) -> None:
         self._screenshots = screenshots
 
-        self.retrieve = to_raw_response_wrapper(
-            screenshots.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                screenshots.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -160,8 +166,10 @@ class AsyncScreenshotsResourceWithRawResponse:
     def __init__(self, screenshots: AsyncScreenshotsResource) -> None:
         self._screenshots = screenshots
 
-        self.retrieve = async_to_raw_response_wrapper(
-            screenshots.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                screenshots.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -169,8 +177,10 @@ class ScreenshotsResourceWithStreamingResponse:
     def __init__(self, screenshots: ScreenshotsResource) -> None:
         self._screenshots = screenshots
 
-        self.retrieve = to_streamed_response_wrapper(
-            screenshots.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                screenshots.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -178,6 +188,8 @@ class AsyncScreenshotsResourceWithStreamingResponse:
     def __init__(self, screenshots: AsyncScreenshotsResource) -> None:
         self._screenshots = screenshots
 
-        self.retrieve = async_to_streamed_response_wrapper(
-            screenshots.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                screenshots.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
