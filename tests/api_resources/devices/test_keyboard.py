@@ -139,9 +139,8 @@ class TestKeyboard:
             text="text",
             clear=True,
             completion_mode="accepted",
-            error_rate=0,
+            error_rate=-1,
             humanize=True,
-            stealth=True,
             wpm=0,
             x_device_display_id=0,
         )
@@ -314,9 +313,8 @@ class TestAsyncKeyboard:
             text="text",
             clear=True,
             completion_mode="accepted",
-            error_rate=0,
+            error_rate=-1,
             humanize=True,
-            stealth=True,
             wpm=0,
             x_device_display_id=0,
         )
