@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.6.0](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.5.0...v6.6.0) (2026-12-11)
+
+
+### Features
+
+* **sdk:** devices state history ([0fb1fbe](https://github.com/droidrun/mobilerun-sdk-python/commit/0fb1fbe408b9b02ec1780c43da08313ba0f20d95))
+
+
+### Chores
+
+* release 6.6.0 ([dfed92c](https://github.com/droidrun/mobilerun-sdk-python/commit/dfed92c643a94db96e03e44d54120777e61b33f4))
+* **sdk:** regenerate from 4bfaf48 ([f82cb95](https://github.com/droidrun/mobilerun-sdk-python/commit/f82cb95d4b3a11afcd494e1abac36912e8b7bb58))
+
 ## [6.5.0](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.4.0...v6.5.0) (2026-12-10)
 
 
