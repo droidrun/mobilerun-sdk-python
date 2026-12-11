@@ -133,6 +133,7 @@ class TestProxies:
             country="country",
             page=1,
             page_size=1,
+            type=["dedicated_residential"],
         )
         assert_matches_type(ProxyListResponse, proxy, path=["response"])
 
@@ -173,6 +174,7 @@ class TestProxies:
         proxy = client.connect.proxies.buy(
             country="country",
             type="dedicated_residential",
+            feature="feature",
             name="name",
         )
         assert_matches_type(ProxyBuyResponse, proxy, path=["response"])
@@ -560,6 +562,7 @@ class TestAsyncProxies:
             country="country",
             page=1,
             page_size=1,
+            type=["dedicated_residential"],
         )
         assert_matches_type(ProxyListResponse, proxy, path=["response"])
 
@@ -600,6 +603,7 @@ class TestAsyncProxies:
         proxy = await async_client.connect.proxies.buy(
             country="country",
             type="dedicated_residential",
+            feature="feature",
             name="name",
         )
         assert_matches_type(ProxyBuyResponse, proxy, path=["response"])
