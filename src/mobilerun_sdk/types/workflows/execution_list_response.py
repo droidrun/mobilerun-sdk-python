@@ -45,6 +45,18 @@ class ItemRecording(BaseModel):
 class Item(BaseModel):
     id: str
 
+    agent_id: Optional[str] = FieldInfo(alias="agentId", default=None)
+    """
+    Agent the run's flow is assigned to now (the flow's `agentId`); null when the
+    flow has no agent or no longer exists.
+    """
+
+    batch_id: Optional[str] = FieldInfo(alias="batchId", default=None)
+    """Flow batch this execution ran an item of; null for every other run."""
+
+    batch_item_index: Optional[int] = FieldInfo(alias="batchItemIndex", default=None)
+    """Index of the batch item this execution ran; null when `batchId` is null."""
+
     created_by: Optional[str] = FieldInfo(alias="createdBy", default=None)
 
     device_id: Optional[str] = FieldInfo(alias="deviceId", default=None)
@@ -53,11 +65,20 @@ class Item(BaseModel):
     Null for device-less (event-only) runs.
     """
 
+    enqueued_at: Optional[datetime] = FieldInfo(alias="enqueuedAt", default=None)
+    """When the execution was enqueued; fixed for the life of the execution.
+
+    Null on executions created before this field was recorded.
+    """
+
     error: Optional[str] = None
 
     event_id: Optional[str] = FieldInfo(alias="eventId", default=None)
 
     finished_at: Optional[datetime] = FieldInfo(alias="finishedAt", default=None)
+
+    flow_archived: bool = FieldInfo(alias="flowArchived")
+    """True when the run's flow is deleted, archived or no longer exists."""
 
     flow_id: str = FieldInfo(alias="flowId")
 
@@ -88,21 +109,62 @@ class Item(BaseModel):
     """
 
     started_at: Optional[datetime] = FieldInfo(alias="startedAt", default=None)
+    """When the execution started running.
+
+    Null while it waits and for an execution that never started.
+    """
 
     status: Optional[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]] = None
+
+    terminal: bool
+    """
+    True once the execution can no longer change status (success, failed, cancelled,
+    skipped or invalid).
+    """
 
     trigger_id: str = FieldInfo(alias="triggerId")
 
     trigger_name: Optional[str] = FieldInfo(alias="triggerName", default=None)
 
-    result: Optional[object] = None
-    """Opaque per-step result blob ({ steps: [...] }).
+    waiting_reason: Optional[
+        Literal[
+            "starting",
+            "phone_busy",
+            "previous_run_active",
+            "phone_not_ready",
+            "no_free_phone",
+            "repair_in_progress",
+            "batch_paused",
+            "queued",
+        ]
+    ] = FieldInfo(alias="waitingReason", default=None)
+    """
+    Why a pending run has not started yet: the current phone state when the phone is
+    busy, otherwise the last reason the dispatcher observed (may lag up to one
+    dispatcher pass); null for every other execution. starting: a phone is being
+    prepared, a start is being given back, or the job is submitted. phone_busy: the
+    phone this execution needs is running another execution or held by another task.
+    previous_run_active: an earlier run of the same flow is still active.
+    phone_not_ready: the phone was last observed not ready and is retried shortly.
+    no_free_phone: every phone of the batch pool was last observed busy.
+    repair_in_progress: the flow was last observed being repaired. batch_paused: the
+    batch was last observed not admitting runs. queued: waiting its turn.
+    """
 
-    Each step additionally carries a `verdict` field ({ outcome, summary, reason? }
-    | null) when it is an agent.run step that opted into a verdict — null otherwise.
-    Steps of current executions also carry a `status` string (e.g.
-    success/failed/stopped); it is optional and absent on older executions, so
-    clients must not assume its presence.
+    result: Optional[object] = None
+    """Opaque result blob ({ steps: [...] } or historical dry-run { actions: [...] }).
+
+    Steps and nested loop/action children carry `uses` (authored step name,
+    including hidden executable steps; null when unavailable). Admin execution list
+    responses do not carry `uses`. The retained `service` and `method` fields are
+    deprecated; use `uses`. Each step additionally carries a `verdict` field ({
+    outcome, summary, reason? } | null) when it is an agent.run step that opted into
+    a verdict — null otherwise. Steps of current executions also carry a `status`
+    string (e.g. success/failed/stopped); it is optional and absent on older
+    executions, so clients must not assume its presence. With `include=input` on the
+    detail request each step (loop children included) also carries `input`; see that
+    parameter. Function steps carry `marketplace`: true when the run belongs to a
+    function of another organisation.
     """
 
 
