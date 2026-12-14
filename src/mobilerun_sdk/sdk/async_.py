@@ -332,7 +332,6 @@ from ..types.routines.document_retrieve_response import DocumentRetrieveResponse
 from ..types.routines.document_validate_response import DocumentValidateResponse
 from ..types.workflows.trigger_retrieve_response import TriggerRetrieveResponse
 from ..types.devices.idle_timeout_update_response import IdleTimeoutUpdateResponse
-from ..types.devices.number_binding_list_response import NumberBindingListResponse
 from ..types.mailboxes.connection_create_response import ConnectionCreateResponse
 from ..types.routines.scheduled_run_list_response import ScheduledRunListResponse
 from ..types.app_create_signed_upload_url_response import AppCreateSignedUploadURLResponse
@@ -374,7 +373,6 @@ from ..types.compute.functions.validation_retrieve_response import ValidationRet
 from ..types.credentials.packages.credential_create_response import CredentialCreateResponse
 from ..types.credentials.packages.credential_delete_response import CredentialDeleteResponse
 from ..types.credentials.packages.credential_update_response import CredentialUpdateResponse
-from ..types.devices.number_binding_list_candidates_response import NumberBindingListCandidatesResponse
 from ..types.workflows.actions.service_list_methods_response import ServiceListMethodsResponse
 from ..types.credentials.packages.credentials.field_create_response import FieldCreateResponse
 from ..types.credentials.packages.credentials.field_delete_response import FieldDeleteResponse
@@ -1047,46 +1045,10 @@ class _AsyncDeviceManagerIdleTimeout:
         return result
 
 
-class _AsyncDeviceManagerNumberBindings:
-    def __init__(self, api: AsyncMobilerun) -> None:
-        self.api = api
-
-    @override
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}()"
-
-    async def list(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> NumberBindingListResponse:
-        result = await self.api.devices.number_bindings.list(
-            extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-        )
-        return result
-
-    async def list_candidates(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> NumberBindingListCandidatesResponse:
-        result = await self.api.devices.number_bindings.list_candidates(
-            extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-        )
-        return result
-
-
 class AsyncDeviceManager:
     def __init__(self, api: AsyncMobilerun) -> None:
         self.api = api
         self.idle_timeout = _AsyncDeviceManagerIdleTimeout(api)
-        self.number_bindings = _AsyncDeviceManagerNumberBindings(api)
 
     @override
     def __repr__(self) -> str:
