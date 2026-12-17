@@ -14,8 +14,9 @@ class ProxyQuotaResponse(BaseModel):
     reason: Optional[Literal["TRAFFIC_EXHAUSTED", "BALANCE_UNAVAILABLE"]] = None
     """`TRAFFIC_EXHAUSTED`: the prepaid traffic is used up (`usable` is false).
 
-    `BALANCE_UNAVAILABLE`: the balance cannot be read yet; the proxy is reported
-    usable. `null`: nothing to report.
+    `BALANCE_UNAVAILABLE`: the balance cannot be read; the quota endpoint reports
+    the proxy usable, but the gateway may still refuse the connection. `null`:
+    nothing to report.
     """
 
     usable: bool
