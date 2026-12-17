@@ -317,7 +317,6 @@ from ..types.routines.document_retrieve_response import DocumentRetrieveResponse
 from ..types.routines.document_validate_response import DocumentValidateResponse
 from ..types.workflows.trigger_retrieve_response import TriggerRetrieveResponse
 from ..types.devices.idle_timeout_update_response import IdleTimeoutUpdateResponse
-from ..types.devices.number_binding_list_response import NumberBindingListResponse
 from ..types.mailboxes.connection_create_response import ConnectionCreateResponse
 from ..types.routines.scheduled_run_list_response import ScheduledRunListResponse
 from ..types.app_create_signed_upload_url_response import AppCreateSignedUploadURLResponse
@@ -359,7 +358,6 @@ from ..types.compute.functions.validation_retrieve_response import ValidationRet
 from ..types.credentials.packages.credential_create_response import CredentialCreateResponse
 from ..types.credentials.packages.credential_delete_response import CredentialDeleteResponse
 from ..types.credentials.packages.credential_update_response import CredentialUpdateResponse
-from ..types.devices.number_binding_list_candidates_response import NumberBindingListCandidatesResponse
 from ..types.workflows.actions.service_list_methods_response import ServiceListMethodsResponse
 from ..types.credentials.packages.credentials.field_create_response import FieldCreateResponse
 from ..types.credentials.packages.credentials.field_delete_response import FieldDeleteResponse
@@ -797,13 +795,36 @@ class CredentialPackageManager:
         self,
         id: str,
         *,
+        credential_name: str | Omit = omit,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ]
+        | Omit = omit,
+        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CredentialPackage:
         info = self.api.credentials.packages.list(
-            id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            id,
+            credential_name=credential_name,
+            field_type=field_type,
+            values=values,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
         )
         rows = info.data or []
         object_id = rows[0].package_name if rows else id
@@ -929,6 +950,22 @@ class CredentialManager:
     def list(
         self,
         *,
+        credential_name: str | Omit = omit,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ]
+        | Omit = omit,
+        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -937,6 +974,9 @@ class CredentialManager:
         def load() -> PagedObjectPage[Credential, CredentialsPackageListResponse]:
             __page = self.api.credentials.packages.list(
                 self.package_name,
+                credential_name=credential_name,
+                field_type=field_type,
+                values=values,
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
@@ -1028,46 +1068,10 @@ class _DeviceManagerIdleTimeout:
         return result
 
 
-class _DeviceManagerNumberBindings:
-    def __init__(self, api: Mobilerun) -> None:
-        self.api = api
-
-    @override
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}()"
-
-    def list(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> NumberBindingListResponse:
-        result = self.api.devices.number_bindings.list(
-            extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-        )
-        return result
-
-    def list_candidates(
-        self,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> NumberBindingListCandidatesResponse:
-        result = self.api.devices.number_bindings.list_candidates(
-            extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-        )
-        return result
-
-
 class DeviceManager:
     def __init__(self, api: Mobilerun) -> None:
         self.api = api
         self.idle_timeout = _DeviceManagerIdleTimeout(api)
-        self.number_bindings = _DeviceManagerNumberBindings(api)
 
     @override
     def __repr__(self) -> str:
@@ -5718,13 +5722,36 @@ class CredentialPackage:
     def refresh(
         self,
         *,
+        credential_name: str | Omit = omit,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ]
+        | Omit = omit,
+        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CredentialsPackageListResponse:
         result = self.api.credentials.packages.list(
-            self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            self.id,
+            credential_name=credential_name,
+            field_type=field_type,
+            values=values,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
         )
         self.info = result
         return result

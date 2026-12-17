@@ -176,14 +176,6 @@ from .idle_timeout import (
     IdleTimeoutResourceWithStreamingResponse,
     AsyncIdleTimeoutResourceWithStreamingResponse,
 )
-from .number_bindings import (
-    NumberBindingsResource,
-    AsyncNumberBindingsResource,
-    NumberBindingsResourceWithRawResponse,
-    AsyncNumberBindingsResourceWithRawResponse,
-    NumberBindingsResourceWithStreamingResponse,
-    AsyncNumberBindingsResourceWithStreamingResponse,
-)
 from .traffic_sessions import (
     TrafficSessionsResource,
     AsyncTrafficSessionsResource,
@@ -326,12 +318,6 @@ __all__ = [
     "AsyncNumberResourceWithRawResponse",
     "NumberResourceWithStreamingResponse",
     "AsyncNumberResourceWithStreamingResponse",
-    "NumberBindingsResource",
-    "AsyncNumberBindingsResource",
-    "NumberBindingsResourceWithRawResponse",
-    "AsyncNumberBindingsResourceWithRawResponse",
-    "NumberBindingsResourceWithStreamingResponse",
-    "AsyncNumberBindingsResourceWithStreamingResponse",
     "DevicesResource",
     "AsyncDevicesResource",
     "DevicesResourceWithRawResponse",

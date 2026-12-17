@@ -97,7 +97,7 @@ from mobilerun_sdk.types.credentials import (
 Methods:
 
 - <code title="post /credentials/packages">client.credentials.packages.<a href="./src/mobilerun_sdk/resources/credentials/packages/packages.py">create</a>(\*\*<a href="src/mobilerun_sdk/types/credentials/package_create_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/credentials/package_create_response.py">PackageCreateResponse</a></code>
-- <code title="get /credentials/packages/{packageName}">client.credentials.packages.<a href="./src/mobilerun_sdk/resources/credentials/packages/packages.py">list</a>(package_name) -> <a href="./src/mobilerun_sdk/types/credentials/package_list_response.py">PackageListResponse</a></code>
+- <code title="get /credentials/packages/{packageName}">client.credentials.packages.<a href="./src/mobilerun_sdk/resources/credentials/packages/packages.py">list</a>(package_name, \*\*<a href="src/mobilerun_sdk/types/credentials/package_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/credentials/package_list_response.py">PackageListResponse</a></code>
 - <code title="get /credentials/packages">client.credentials.packages.<a href="./src/mobilerun_sdk/resources/credentials/packages/packages.py">list_all</a>() -> <a href="./src/mobilerun_sdk/types/credentials/package_list_all_response.py">PackageListAllResponse</a></code>
 
 ### Credentials
@@ -554,22 +554,6 @@ Methods:
 - <code title="get /devices/{deviceId}/number">client.devices.number.<a href="./src/mobilerun_sdk/resources/devices/number.py">retrieve</a>(device_id) -> <a href="./src/mobilerun_sdk/types/devices/number_retrieve_response.py">NumberRetrieveResponse</a></code>
 - <code title="post /devices/{deviceId}/number">client.devices.number.<a href="./src/mobilerun_sdk/resources/devices/number.py">bind</a>(device_id, \*\*<a href="src/mobilerun_sdk/types/devices/number_bind_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/devices/number_bind_response.py">NumberBindResponse</a></code>
 - <code title="delete /devices/{deviceId}/number">client.devices.number.<a href="./src/mobilerun_sdk/resources/devices/number.py">unbind</a>(device_id) -> <a href="./src/mobilerun_sdk/types/devices/number_unbind_response.py">NumberUnbindResponse</a></code>
-
-## NumberBindings
-
-Types:
-
-```python
-from mobilerun_sdk.types.devices import (
-    NumberBindingListResponse,
-    NumberBindingListCandidatesResponse,
-)
-```
-
-Methods:
-
-- <code title="get /devices/number-bindings">client.devices.number_bindings.<a href="./src/mobilerun_sdk/resources/devices/number_bindings.py">list</a>() -> <a href="./src/mobilerun_sdk/types/devices/number_binding_list_response.py">NumberBindingListResponse</a></code>
-- <code title="get /devices/number-bindings/candidates">client.devices.number_bindings.<a href="./src/mobilerun_sdk/resources/devices/number_bindings.py">list_candidates</a>() -> <a href="./src/mobilerun_sdk/types/devices/number_binding_list_candidates_response.py">NumberBindingListCandidatesResponse</a></code>
 
 # StreamTokens
 

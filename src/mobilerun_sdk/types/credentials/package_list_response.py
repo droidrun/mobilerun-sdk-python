@@ -34,7 +34,7 @@ class DataField(BaseModel):
         "cc_name",
     ] = FieldInfo(alias="fieldType")
 
-    value: str
+    value: Optional[str] = None
 
 
 class DataLinkUnionMember0FieldMap(BaseModel):
