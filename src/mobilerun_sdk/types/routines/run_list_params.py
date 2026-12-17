@@ -55,7 +55,11 @@ class RunListParams(TypedDict, total=False):
 
     search: str
 
-    status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]
+    status: List[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]]
+    """Only include these execution statuses.
+
+    Omit to include all statuses. Comma-separated, at most 100.
+    """
 
     to: Annotated[Union[str, datetime, None], PropertyInfo(format="iso8601")]
 

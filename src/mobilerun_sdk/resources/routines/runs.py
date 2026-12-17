@@ -8,7 +8,7 @@ from typing_extensions import Literal
 
 import httpx
 
-from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, SequenceNotStr, omit, not_given
+from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
@@ -122,7 +122,8 @@ class RunsResource(SyncAPIResource):
         page_size: int | Omit = omit,
         per_flow: int | Omit = omit,
         search: str | Omit = omit,
-        status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
+        status: List[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]]
+        | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -160,6 +161,9 @@ class RunsResource(SyncAPIResource):
               read, flows in request order, newest first within a flow, without pagination.
               Requires `flowId`; only `flowId`, `kind` and `status` may be combined with it. A
               sparse `kind` or `status` filter may scan a flow's history.
+
+          status: Only include these execution statuses. Omit to include all statuses.
+              Comma-separated, at most 100.
 
           extra_headers: Send extra headers
 
@@ -247,6 +251,8 @@ class RunsResource(SyncAPIResource):
         *,
         flow_id: str | Omit = omit,
         from_: Union[str, datetime, None] | Omit = omit,
+        interval: Literal["day"] | Omit = omit,
+        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -258,10 +264,17 @@ class RunsResource(SyncAPIResource):
     ) -> RunMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId` (one or more
-        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
+        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
+        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
+        ordered, zero-filled daily `series`.
 
         Args:
+          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
+              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
+
+          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
+              when `interval` is set; cannot be used without `interval`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -281,6 +294,8 @@ class RunsResource(SyncAPIResource):
                     {
                         "flow_id": flow_id,
                         "from_": from_,
+                        "interval": interval,
+                        "timezone": timezone,
                         "to": to,
                         "trigger_id": trigger_id,
                     },
@@ -288,49 +303,6 @@ class RunsResource(SyncAPIResource):
                 ),
             ),
             cast_to=RunMetricsResponse,
-        )
-
-    def screenshot(
-        self,
-        screenshot_id: str,
-        *,
-        execution_id: str,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Redirects (302) to a freshly signed, time-limited image URL for a screenshot
-        captured during this execution. Owner-gated: 404 if the execution or the
-        screenshot does not belong to the caller.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not execution_id:
-            raise ValueError(f"Expected a non-empty value for `execution_id` but received {execution_id!r}")
-        if not screenshot_id:
-            raise ValueError(f"Expected a non-empty value for `screenshot_id` but received {screenshot_id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return self._get(
-            path_template(
-                "/routines/runs/{execution_id}/screenshots/{screenshot_id}",
-                execution_id=execution_id,
-                screenshot_id=screenshot_id,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=NoneType,
         )
 
 
@@ -428,7 +400,8 @@ class AsyncRunsResource(AsyncAPIResource):
         page_size: int | Omit = omit,
         per_flow: int | Omit = omit,
         search: str | Omit = omit,
-        status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
+        status: List[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]]
+        | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -466,6 +439,9 @@ class AsyncRunsResource(AsyncAPIResource):
               read, flows in request order, newest first within a flow, without pagination.
               Requires `flowId`; only `flowId`, `kind` and `status` may be combined with it. A
               sparse `kind` or `status` filter may scan a flow's history.
+
+          status: Only include these execution statuses. Omit to include all statuses.
+              Comma-separated, at most 100.
 
           extra_headers: Send extra headers
 
@@ -553,6 +529,8 @@ class AsyncRunsResource(AsyncAPIResource):
         *,
         flow_id: str | Omit = omit,
         from_: Union[str, datetime, None] | Omit = omit,
+        interval: Literal["day"] | Omit = omit,
+        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -564,10 +542,17 @@ class AsyncRunsResource(AsyncAPIResource):
     ) -> RunMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId` (one or more
-        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
+        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
+        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
+        ordered, zero-filled daily `series`.
 
         Args:
+          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
+              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
+
+          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
+              when `interval` is set; cannot be used without `interval`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -587,6 +572,8 @@ class AsyncRunsResource(AsyncAPIResource):
                     {
                         "flow_id": flow_id,
                         "from_": from_,
+                        "interval": interval,
+                        "timezone": timezone,
                         "to": to,
                         "trigger_id": trigger_id,
                     },
@@ -594,49 +581,6 @@ class AsyncRunsResource(AsyncAPIResource):
                 ),
             ),
             cast_to=RunMetricsResponse,
-        )
-
-    async def screenshot(
-        self,
-        screenshot_id: str,
-        *,
-        execution_id: str,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Redirects (302) to a freshly signed, time-limited image URL for a screenshot
-        captured during this execution. Owner-gated: 404 if the execution or the
-        screenshot does not belong to the caller.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not execution_id:
-            raise ValueError(f"Expected a non-empty value for `execution_id` but received {execution_id!r}")
-        if not screenshot_id:
-            raise ValueError(f"Expected a non-empty value for `screenshot_id` but received {screenshot_id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return await self._get(
-            path_template(
-                "/routines/runs/{execution_id}/screenshots/{screenshot_id}",
-                execution_id=execution_id,
-                screenshot_id=screenshot_id,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=NoneType,
         )
 
 
@@ -656,9 +600,6 @@ class RunsResourceWithRawResponse:
         self.metrics = to_raw_response_wrapper(
             runs.metrics,
         )
-        self.screenshot = to_raw_response_wrapper(
-            runs.screenshot,
-        )
 
 
 class AsyncRunsResourceWithRawResponse:
@@ -676,9 +617,6 @@ class AsyncRunsResourceWithRawResponse:
         )
         self.metrics = async_to_raw_response_wrapper(
             runs.metrics,
-        )
-        self.screenshot = async_to_raw_response_wrapper(
-            runs.screenshot,
         )
 
 
@@ -698,9 +636,6 @@ class RunsResourceWithStreamingResponse:
         self.metrics = to_streamed_response_wrapper(
             runs.metrics,
         )
-        self.screenshot = to_streamed_response_wrapper(
-            runs.screenshot,
-        )
 
 
 class AsyncRunsResourceWithStreamingResponse:
@@ -718,7 +653,4 @@ class AsyncRunsResourceWithStreamingResponse:
         )
         self.metrics = async_to_streamed_response_wrapper(
             runs.metrics,
-        )
-        self.screenshot = async_to_streamed_response_wrapper(
-            runs.screenshot,
         )

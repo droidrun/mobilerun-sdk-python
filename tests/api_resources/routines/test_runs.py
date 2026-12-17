@@ -96,7 +96,7 @@ class TestRuns:
             page_size=1,
             per_flow=1,
             search="x",
-            status="pending",
+            status=["pending"],
             to=parse_datetime("2019-12-27T18:11:19.117Z"),
             trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
@@ -178,6 +178,8 @@ class TestRuns:
         run = client.routines.runs.metrics(
             flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             from_=parse_datetime("2019-12-27T18:11:19.117Z"),
+            interval="day",
+            timezone="timezone",
             to=parse_datetime("2019-12-27T18:11:19.117Z"),
             trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
@@ -204,58 +206,6 @@ class TestRuns:
             assert_matches_type(RunMetricsResponse, run, path=["response"])
 
         assert cast(Any, response.is_closed) is True
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_method_screenshot(self, client: Mobilerun) -> None:
-        run = client.routines.runs.screenshot(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
-        assert run is None
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_raw_response_screenshot(self, client: Mobilerun) -> None:
-        response = client.routines.runs.with_raw_response.screenshot(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        run = response.parse()
-        assert run is None
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_streaming_response_screenshot(self, client: Mobilerun) -> None:
-        with client.routines.runs.with_streaming_response.screenshot(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            run = response.parse()
-            assert run is None
-
-        assert cast(Any, response.is_closed) is True
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_path_params_screenshot(self, client: Mobilerun) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `execution_id` but received ''"):
-            client.routines.runs.with_raw_response.screenshot(
-                screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                execution_id="",
-            )
-
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `screenshot_id` but received ''"):
-            client.routines.runs.with_raw_response.screenshot(
-                screenshot_id="",
-                execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            )
 
 
 class TestAsyncRuns:
@@ -336,7 +286,7 @@ class TestAsyncRuns:
             page_size=1,
             per_flow=1,
             search="x",
-            status="pending",
+            status=["pending"],
             to=parse_datetime("2019-12-27T18:11:19.117Z"),
             trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
@@ -418,6 +368,8 @@ class TestAsyncRuns:
         run = await async_client.routines.runs.metrics(
             flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             from_=parse_datetime("2019-12-27T18:11:19.117Z"),
+            interval="day",
+            timezone="timezone",
             to=parse_datetime("2019-12-27T18:11:19.117Z"),
             trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
@@ -444,55 +396,3 @@ class TestAsyncRuns:
             assert_matches_type(RunMetricsResponse, run, path=["response"])
 
         assert cast(Any, response.is_closed) is True
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_method_screenshot(self, async_client: AsyncMobilerun) -> None:
-        run = await async_client.routines.runs.screenshot(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
-        assert run is None
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_raw_response_screenshot(self, async_client: AsyncMobilerun) -> None:
-        response = await async_client.routines.runs.with_raw_response.screenshot(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        run = await response.parse()
-        assert run is None
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_streaming_response_screenshot(self, async_client: AsyncMobilerun) -> None:
-        async with async_client.routines.runs.with_streaming_response.screenshot(
-            screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            run = await response.parse()
-            assert run is None
-
-        assert cast(Any, response.is_closed) is True
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_path_params_screenshot(self, async_client: AsyncMobilerun) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `execution_id` but received ''"):
-            await async_client.routines.runs.with_raw_response.screenshot(
-                screenshot_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                execution_id="",
-            )
-
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `screenshot_id` but received ''"):
-            await async_client.routines.runs.with_raw_response.screenshot(
-                screenshot_id="",
-                execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            )

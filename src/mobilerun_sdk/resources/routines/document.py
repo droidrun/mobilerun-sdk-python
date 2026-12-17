@@ -55,7 +55,7 @@ class DocumentResource(SyncAPIResource):
     def create(
         self,
         *,
-        document: object | Omit = omit,
+        document: object,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -140,7 +140,7 @@ class DocumentResource(SyncAPIResource):
         self,
         flow_id: str,
         *,
-        document: object | Omit = omit,
+        document: object,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -231,7 +231,7 @@ class DocumentResource(SyncAPIResource):
     def validate(
         self,
         *,
-        document: object | Omit = omit,
+        document: object,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -296,7 +296,7 @@ class AsyncDocumentResource(AsyncAPIResource):
     async def create(
         self,
         *,
-        document: object | Omit = omit,
+        document: object,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -381,7 +381,7 @@ class AsyncDocumentResource(AsyncAPIResource):
         self,
         flow_id: str,
         *,
-        document: object | Omit = omit,
+        document: object,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -472,7 +472,7 @@ class AsyncDocumentResource(AsyncAPIResource):
     async def validate(
         self,
         *,
-        document: object | Omit = omit,
+        document: object,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,

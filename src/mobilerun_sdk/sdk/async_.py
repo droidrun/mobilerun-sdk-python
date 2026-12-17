@@ -3825,6 +3825,12 @@ class AsyncRoutineFileManager:
         were deleted.
 
         Args:
+          execution_id: Delete the files saved by this run. Send exactly one of `folder` or
+              `executionId`.
+
+          folder: Delete the files of this exact folder. Send exactly one of `folder` or
+              `executionId`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -3894,7 +3900,7 @@ class _AsyncRoutineManagerDocument:
     async def create(
         self,
         *,
-        document: object | Omit = omit,
+        document: object,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -3970,7 +3976,7 @@ class _AsyncRoutineManagerDocument:
     async def validate(
         self,
         *,
-        document: object | Omit = omit,
+        document: object,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -4188,14 +4194,11 @@ class AsyncRoutineManager:
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RoutineCapacityResponse:
         """
-        Returns the environment routine limit and remaining capacity for this owner and
-        agent bucket, counting enabled and disabled non-deleted flows. Omit agentId (or
-        use unassigned) for the unassigned bucket. This is advisory; create and clone
-        enforce admission under a bucket lock.
+        Counts enabled routines of the owner against the plan's `routines` grant.
+        Advisory; the write path decides.
 
         Args:
-          agent_id: Agent bucket UUID or unassigned. Omit on list to include every bucket; omit on
-              capacity for unassigned.
+          agent_id: Agent UUID or unassigned. Ignored for owner-wide capacity.
 
           extra_headers: Send extra headers
 
@@ -4414,7 +4417,8 @@ class AsyncRoutineRunManager:
         page_size: int | Omit = omit,
         per_flow: int | Omit = omit,
         search: str | Omit = omit,
-        status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
+        status: List[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]]
+        | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -4460,6 +4464,8 @@ class AsyncRoutineRunManager:
         *,
         flow_id: str | Omit = omit,
         from_: Union[str, datetime, None] | Omit = omit,
+        interval: Literal["day"] | Omit = omit,
+        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -4469,10 +4475,17 @@ class AsyncRoutineRunManager:
     ) -> RunMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId` (one or more
-        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
+        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
+        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
+        ordered, zero-filled daily `series`.
 
         Args:
+          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
+              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
+
+          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
+              when `interval` is set; cannot be used without `interval`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -4484,6 +4497,8 @@ class AsyncRoutineRunManager:
         result = await self.api.routines.runs.metrics(
             flow_id=flow_id,
             from_=from_,
+            interval=interval,
+            timezone=timezone,
             to=to,
             trigger_id=trigger_id,
             extra_headers=extra_headers,
@@ -4610,6 +4625,7 @@ class AsyncRoutineBatchManager:
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
+        schedule_id: str | Omit = omit,
         status: Literal["pending", "running", "suspended", "succeeded", "failed", "cancelled"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -4621,6 +4637,7 @@ class AsyncRoutineBatchManager:
                 self.flow_id,
                 page=page,
                 page_size=page_size,
+                schedule_id=schedule_id,
                 status=status,
                 extra_headers=extra_headers,
                 extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
@@ -10017,6 +10034,7 @@ class _AsyncComputeFunctionRuns:
         self,
         *,
         input: Dict[str, object],
+        bindings: Dict[str, Union[str, SequenceNotStr[str]]] | Omit = omit,
         device_id: str | Omit = omit,
         timeout_s: int | Omit = omit,
         version: Union[Literal["latest"], int] | Omit = omit,
@@ -10052,6 +10070,7 @@ class _AsyncComputeFunctionRuns:
         result = await self.api.compute.functions.runs.create(
             self._owner.id,
             input=input,
+            bindings=bindings,
             device_id=device_id,
             timeout_s=timeout_s,
             version=version,
@@ -13004,6 +13023,8 @@ class _AsyncRoutineRuns:
         self,
         *,
         from_: Union[str, datetime, None] | Omit = omit,
+        interval: Literal["day"] | Omit = omit,
+        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -13013,10 +13034,17 @@ class _AsyncRoutineRuns:
     ) -> RunMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId` (one or more
-        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
+        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
+        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
+        ordered, zero-filled daily `series`.
 
         Args:
+          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
+              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
+
+          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
+              when `interval` is set; cannot be used without `interval`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -13028,6 +13056,8 @@ class _AsyncRoutineRuns:
         result = await self.api.routines.runs.metrics(
             flow_id=self._owner.id,
             from_=from_,
+            interval=interval,
+            timezone=timezone,
             to=to,
             trigger_id=trigger_id,
             extra_headers=extra_headers,
@@ -13619,7 +13649,7 @@ class _AsyncRoutineDocument:
     async def replace(
         self,
         *,
-        document: object | Omit = omit,
+        document: object,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -14207,39 +14237,6 @@ class AsyncRoutineRun:
             Union[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"], None],
             record_field(self.info, self._info_root, "status"),
         )
-
-    async def screenshot(
-        self,
-        screenshot_id: str,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Redirects (302) to a freshly signed, time-limited image URL for a screenshot
-        captured during this execution. Owner-gated: 404 if the execution or the
-        screenshot does not belong to the caller.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        await self.api.routines.runs.screenshot(
-            screenshot_id,
-            execution_id=self.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return None
 
     async def abort(
         self,

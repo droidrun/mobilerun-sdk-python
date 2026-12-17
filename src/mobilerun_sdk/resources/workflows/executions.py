@@ -9,39 +9,27 @@ from typing_extensions import Literal
 
 import httpx
 
-from ...._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
-from ...._utils import path_template, maybe_transform, async_maybe_transform
-from ...._compat import cached_property
-from .screenshots import (
-    ScreenshotsResource,
-    AsyncScreenshotsResource,
-    ScreenshotsResourceWithRawResponse,
-    AsyncScreenshotsResourceWithRawResponse,
-    ScreenshotsResourceWithStreamingResponse,
-    AsyncScreenshotsResourceWithStreamingResponse,
-)
-from ...._resource import SyncAPIResource, AsyncAPIResource
-from ...._response import (
+from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
+from ..._utils import path_template, maybe_transform, async_maybe_transform
+from ..._compat import cached_property
+from ..._resource import SyncAPIResource, AsyncAPIResource
+from ..._response import (
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ...._base_client import make_request_options
-from ....types.workflows import execution_list_params, execution_retrieve_params, execution_get_metrics_params
-from ....types.workflows.execution_list_response import ExecutionListResponse
-from ....types.workflows.execution_abort_response import ExecutionAbortResponse
-from ....types.workflows.execution_retrieve_response import ExecutionRetrieveResponse
-from ....types.workflows.execution_get_metrics_response import ExecutionGetMetricsResponse
+from ..._base_client import make_request_options
+from ...types.workflows import execution_list_params, execution_retrieve_params, execution_get_metrics_params
+from ...types.workflows.execution_list_response import ExecutionListResponse
+from ...types.workflows.execution_abort_response import ExecutionAbortResponse
+from ...types.workflows.execution_retrieve_response import ExecutionRetrieveResponse
+from ...types.workflows.execution_get_metrics_response import ExecutionGetMetricsResponse
 
 __all__ = ["ExecutionsResource", "AsyncExecutionsResource"]
 
 
 class ExecutionsResource(SyncAPIResource):
-    @cached_property
-    def screenshots(self) -> ScreenshotsResource:
-        return ScreenshotsResource(self._client)
-
     @cached_property
     def with_raw_response(self) -> ExecutionsResourceWithRawResponse:
         """
@@ -137,7 +125,8 @@ class ExecutionsResource(SyncAPIResource):
         page_size: int | Omit = omit,
         per_flow: int | Omit = omit,
         search: str | Omit = omit,
-        status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
+        status: List[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]]
+        | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -175,6 +164,9 @@ class ExecutionsResource(SyncAPIResource):
               read, flows in request order, newest first within a flow, without pagination.
               Requires `flowId`; only `flowId`, `kind` and `status` may be combined with it. A
               sparse `kind` or `status` filter may scan a flow's history.
+
+          status: Only include these execution statuses. Omit to include all statuses.
+              Comma-separated, at most 100.
 
           extra_headers: Send extra headers
 
@@ -264,6 +256,8 @@ class ExecutionsResource(SyncAPIResource):
         *,
         flow_id: str | Omit = omit,
         from_: Union[str, datetime, None] | Omit = omit,
+        interval: Literal["day"] | Omit = omit,
+        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -275,10 +269,17 @@ class ExecutionsResource(SyncAPIResource):
     ) -> ExecutionGetMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId` (one or more
-        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
+        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
+        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
+        ordered, zero-filled daily `series`.
 
         Args:
+          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
+              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
+
+          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
+              when `interval` is set; cannot be used without `interval`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -298,6 +299,8 @@ class ExecutionsResource(SyncAPIResource):
                     {
                         "flow_id": flow_id,
                         "from_": from_,
+                        "interval": interval,
+                        "timezone": timezone,
                         "to": to,
                         "trigger_id": trigger_id,
                     },
@@ -309,10 +312,6 @@ class ExecutionsResource(SyncAPIResource):
 
 
 class AsyncExecutionsResource(AsyncAPIResource):
-    @cached_property
-    def screenshots(self) -> AsyncScreenshotsResource:
-        return AsyncScreenshotsResource(self._client)
-
     @cached_property
     def with_raw_response(self) -> AsyncExecutionsResourceWithRawResponse:
         """
@@ -410,7 +409,8 @@ class AsyncExecutionsResource(AsyncAPIResource):
         page_size: int | Omit = omit,
         per_flow: int | Omit = omit,
         search: str | Omit = omit,
-        status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
+        status: List[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]]
+        | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -448,6 +448,9 @@ class AsyncExecutionsResource(AsyncAPIResource):
               read, flows in request order, newest first within a flow, without pagination.
               Requires `flowId`; only `flowId`, `kind` and `status` may be combined with it. A
               sparse `kind` or `status` filter may scan a flow's history.
+
+          status: Only include these execution statuses. Omit to include all statuses.
+              Comma-separated, at most 100.
 
           extra_headers: Send extra headers
 
@@ -537,6 +540,8 @@ class AsyncExecutionsResource(AsyncAPIResource):
         *,
         flow_id: str | Omit = omit,
         from_: Union[str, datetime, None] | Omit = omit,
+        interval: Literal["day"] | Omit = omit,
+        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -548,10 +553,17 @@ class AsyncExecutionsResource(AsyncAPIResource):
     ) -> ExecutionGetMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId` (one or more
-        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
+        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
+        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
+        ordered, zero-filled daily `series`.
 
         Args:
+          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
+              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
+
+          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
+              when `interval` is set; cannot be used without `interval`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -571,6 +583,8 @@ class AsyncExecutionsResource(AsyncAPIResource):
                     {
                         "flow_id": flow_id,
                         "from_": from_,
+                        "interval": interval,
+                        "timezone": timezone,
                         "to": to,
                         "trigger_id": trigger_id,
                     },
@@ -606,10 +620,6 @@ class ExecutionsResourceWithRawResponse:
             )
         )
 
-    @cached_property
-    def screenshots(self) -> ScreenshotsResourceWithRawResponse:
-        return ScreenshotsResourceWithRawResponse(self._executions.screenshots)
-
 
 class AsyncExecutionsResourceWithRawResponse:
     def __init__(self, executions: AsyncExecutionsResource) -> None:
@@ -635,10 +645,6 @@ class AsyncExecutionsResourceWithRawResponse:
                 executions.get_metrics,  # pyright: ignore[reportDeprecated],
             )
         )
-
-    @cached_property
-    def screenshots(self) -> AsyncScreenshotsResourceWithRawResponse:
-        return AsyncScreenshotsResourceWithRawResponse(self._executions.screenshots)
 
 
 class ExecutionsResourceWithStreamingResponse:
@@ -666,10 +672,6 @@ class ExecutionsResourceWithStreamingResponse:
             )
         )
 
-    @cached_property
-    def screenshots(self) -> ScreenshotsResourceWithStreamingResponse:
-        return ScreenshotsResourceWithStreamingResponse(self._executions.screenshots)
-
 
 class AsyncExecutionsResourceWithStreamingResponse:
     def __init__(self, executions: AsyncExecutionsResource) -> None:
@@ -695,7 +697,3 @@ class AsyncExecutionsResourceWithStreamingResponse:
                 executions.get_metrics,  # pyright: ignore[reportDeprecated],
             )
         )
-
-    @cached_property
-    def screenshots(self) -> AsyncScreenshotsResourceWithStreamingResponse:
-        return AsyncScreenshotsResourceWithStreamingResponse(self._executions.screenshots)

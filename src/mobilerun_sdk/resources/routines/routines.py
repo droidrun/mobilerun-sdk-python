@@ -596,14 +596,11 @@ class RoutinesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RoutineCapacityResponse:
         """
-        Returns the environment routine limit and remaining capacity for this owner and
-        agent bucket, counting enabled and disabled non-deleted flows. Omit agentId (or
-        use unassigned) for the unassigned bucket. This is advisory; create and clone
-        enforce admission under a bucket lock.
+        Counts enabled routines of the owner against the plan's `routines` grant.
+        Advisory; the write path decides.
 
         Args:
-          agent_id: Agent bucket UUID or unassigned. Omit on list to include every bucket; omit on
-              capacity for unassigned.
+          agent_id: Agent UUID or unassigned. Ignored for owner-wide capacity.
 
           extra_headers: Send extra headers
 
@@ -1609,14 +1606,11 @@ class AsyncRoutinesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RoutineCapacityResponse:
         """
-        Returns the environment routine limit and remaining capacity for this owner and
-        agent bucket, counting enabled and disabled non-deleted flows. Omit agentId (or
-        use unassigned) for the unassigned bucket. This is advisory; create and clone
-        enforce admission under a bucket lock.
+        Counts enabled routines of the owner against the plan's `routines` grant.
+        Advisory; the write path decides.
 
         Args:
-          agent_id: Agent bucket UUID or unassigned. Omit on list to include every bucket; omit on
-              capacity for unassigned.
+          agent_id: Agent UUID or unassigned. Ignored for owner-wide capacity.
 
           extra_headers: Send extra headers
 
