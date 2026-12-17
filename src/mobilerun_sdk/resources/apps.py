@@ -153,9 +153,10 @@ class AppsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppDeleteResponse:
-        """Deletes an uploaded app by ID.
+        """Deletes your uploads for this app.
 
-        Removes its files and metadata.
+        Keeps available Store versions in your
+        library. If you have no uploads, nothing changes.
 
         Args:
           extra_headers: Send extra headers
@@ -194,10 +195,12 @@ class AppsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppConfirmUploadResponse:
-        """
-        Verifies the uploaded files and sets the app version status to available.
-        Idempotent: replaying confirmation for an already-available version returns the
-        same successful response without re-verifying the files.
+        """Verifies uploads before making the version available.
+
+        For Android APKs, upload a
+        standalone APK or a complete set. Missing splits return 400
+        upload_missing_splits. Malformed or mismatched APKs return 400
+        upload_invalid_apk. Replaying a successful confirmation skips verification.
 
         Args:
           extra_headers: Send extra headers
@@ -529,9 +532,10 @@ class AsyncAppsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppDeleteResponse:
-        """Deletes an uploaded app by ID.
+        """Deletes your uploads for this app.
 
-        Removes its files and metadata.
+        Keeps available Store versions in your
+        library. If you have no uploads, nothing changes.
 
         Args:
           extra_headers: Send extra headers
@@ -570,10 +574,12 @@ class AsyncAppsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppConfirmUploadResponse:
-        """
-        Verifies the uploaded files and sets the app version status to available.
-        Idempotent: replaying confirmation for an already-available version returns the
-        same successful response without re-verifying the files.
+        """Verifies uploads before making the version available.
+
+        For Android APKs, upload a
+        standalone APK or a complete set. Missing splits return 400
+        upload_missing_splits. Malformed or mismatched APKs return 400
+        upload_invalid_apk. Replaying a successful confirmation skips verification.
 
         Args:
           extra_headers: Send extra headers

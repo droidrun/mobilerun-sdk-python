@@ -812,13 +812,36 @@ class AsyncCredentialPackageManager:
         self,
         id: str,
         *,
+        credential_name: str | Omit = omit,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ]
+        | Omit = omit,
+        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncCredentialPackage:
         info = await self.api.credentials.packages.list(
-            id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            id,
+            credential_name=credential_name,
+            field_type=field_type,
+            values=values,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
         )
         rows = info.data or []
         object_id = rows[0].package_name if rows else id
@@ -946,6 +969,22 @@ class AsyncCredentialManager:
     def list(
         self,
         *,
+        credential_name: str | Omit = omit,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ]
+        | Omit = omit,
+        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -954,6 +993,9 @@ class AsyncCredentialManager:
         async def load() -> AsyncObjectPage[AsyncCredential, CredentialsPackageListResponse]:
             __page = await self.api.credentials.packages.list(
                 self.package_name,
+                credential_name=credential_name,
+                field_type=field_type,
+                values=values,
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
@@ -1088,6 +1130,7 @@ class AsyncDeviceManager:
         location: SharedParamsLocation | Omit = omit,
         name: str | Omit = omit,
         proxy: device_create_params.Proxy | Omit = omit,
+        region: str | Omit = omit,
         timezone: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -1133,6 +1176,8 @@ class AsyncDeviceManager:
               in the request body overrides the template's. Cannot be combined with profileId,
               apps or androidVersion. Omit it to create from the request alone.
 
+          region: Hardware region; omitted selects the default.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1159,6 +1204,7 @@ class AsyncDeviceManager:
             location=location,
             name=name,
             proxy=proxy,
+            region=region,
             timezone=timezone,
             extra_headers=extra_headers,
             extra_query=extra_query,
@@ -1203,6 +1249,7 @@ class AsyncDeviceManager:
         page_size: int | Omit = omit,
         platform: Literal["android", "ios"] | Omit = omit,
         provider_id: str | Omit = omit,
+        region: str | Omit = omit,
         search: str | Omit = omit,
         state: Optional[
             List[
@@ -1242,6 +1289,7 @@ class AsyncDeviceManager:
                 page_size=page_size,
                 platform=platform,
                 provider_id=provider_id,
+                region=region,
                 search=search,
                 state=state,
                 type=type,
@@ -5554,7 +5602,11 @@ class AsyncApp:
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppDeleteResponse:
-        """Deletes an uploaded app by ID. Removes its files and metadata."""
+        """Deletes your uploads for this app.
+
+        Keeps available Store versions in your
+        library. If you have no uploads, nothing changes.
+        """
         result = await self.api.apps.delete(
             self.id,
             extra_headers=extra_headers,
@@ -5709,13 +5761,36 @@ class AsyncCredentialPackage:
     async def refresh(
         self,
         *,
+        credential_name: str | Omit = omit,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ]
+        | Omit = omit,
+        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CredentialsPackageListResponse:
         result = await self.api.credentials.packages.list(
-            self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            self.id,
+            credential_name=credential_name,
+            field_type=field_type,
+            values=values,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
         )
         self.info = result
         return result
@@ -10938,9 +11013,9 @@ class AsyncConnectProxy:
         Answers whether new connections through the proxy are allowed right now, by the
         same check the gateway applies to a SOCKS5 connection. A proxy that is not
         billed by prepaid traffic is always usable. The balance of a prepaid proxy is
-        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`); while it
-        cannot be read yet the proxy is reported usable with reason
-        `BALANCE_UNAVAILABLE`, so callers can fail open.
+        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`). When the
+        balance cannot be read, the quota endpoint returns `usable: true` with
+        `BALANCE_UNAVAILABLE`. The gateway may still refuse the connection.
         """
         result = await self.api.connect.proxies.quota(
             self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
