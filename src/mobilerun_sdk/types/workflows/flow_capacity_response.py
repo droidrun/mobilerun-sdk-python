@@ -14,6 +14,8 @@ class Data(BaseModel):
 
     status: Literal["available", "exhausted"]
 
+    used: int
+
 
 class FlowCapacityResponse(BaseModel):
     data: Data
