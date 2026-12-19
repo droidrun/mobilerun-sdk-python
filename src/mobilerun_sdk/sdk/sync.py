@@ -435,6 +435,7 @@ class _SDKCredentials:
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
+        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -443,9 +444,12 @@ class _SDKCredentials:
         """
         Returns a paginated list of all credentials belonging to the authenticated user
         across every package. Accepts standard pagination query parameters and responds
-        with the credential items plus pagination metadata.
+        with the credential items plus pagination metadata. Use values=false to list
+        native fields without values.
 
         Args:
+          values: Set false to omit field values.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -457,6 +461,7 @@ class _SDKCredentials:
         result = self.api.credentials.list(
             page=page,
             page_size=page_size,
+            values=values,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
