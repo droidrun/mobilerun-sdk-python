@@ -14165,39 +14165,6 @@ class RoutineRun:
             record_field(self.info, self._info_root, "status"),
         )
 
-    def screenshot(
-        self,
-        screenshot_id: str,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Redirects (302) to a freshly signed, time-limited image URL for a screenshot
-        captured during this execution. Owner-gated: 404 if the execution or the
-        screenshot does not belong to the caller.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        self.api.routines.runs.screenshot(
-            screenshot_id,
-            execution_id=self.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return None
-
     def abort(
         self,
         *,
