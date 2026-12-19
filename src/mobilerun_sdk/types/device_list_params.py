@@ -46,6 +46,9 @@ class DeviceListParams(TypedDict, total=False):
 
     provider_id: Annotated[str, PropertyInfo(alias="providerId")]
 
+    region: str
+    """Filter by hardware region."""
+
     search: str
     """
     Case-insensitive search: matches devices whose name contains the term or whose
@@ -63,6 +66,7 @@ class DeviceListParams(TypedDict, total=False):
                 "resetting",
                 "terminated",
                 "maintenance",
+                "stopping",
                 "stopped",
                 "unknown",
             ]
@@ -71,7 +75,7 @@ class DeviceListParams(TypedDict, total=False):
     """Filter by current device state.
 
     Comma-separated (state=ready,stopped). Defaults to every state except terminated
-    and unknown, so stopped and maintenance devices are listed; pass
+    and unknown, so stopping, stopped and maintenance devices are listed; pass
     state=terminated or state=unknown to see those.
     """
 

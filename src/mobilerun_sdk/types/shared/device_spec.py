@@ -9,7 +9,15 @@ from ..._models import BaseModel
 from .device_carrier import DeviceCarrier
 from .device_identifiers import DeviceIdentifiers
 
-__all__ = ["DeviceSpec", "Proxy", "ProxyConnect", "ProxySocks5"]
+__all__ = ["DeviceSpec", "Proxy", "ProxyByo", "ProxyConnect", "ProxySocks5"]
+
+
+class ProxyByo(BaseModel):
+    id: str
+    """
+    Id of a BYO proxy saved in your account (GET /proxies); its credentials are
+    fetched server-side.
+    """
 
 
 class ProxyConnect(BaseModel):
@@ -34,6 +42,8 @@ class ProxySocks5(BaseModel):
 
 
 class Proxy(BaseModel):
+    byo: Optional[ProxyByo] = None
+
     connect: Optional[ProxyConnect] = None
 
     name: Optional[str] = None
@@ -66,5 +76,8 @@ class DeviceSpec(BaseModel):
     name: Optional[str] = None
 
     proxy: Optional[Proxy] = None
+
+    region: Optional[str] = None
+    """Hardware region; omitted selects the default."""
 
     timezone: Optional[str] = None
