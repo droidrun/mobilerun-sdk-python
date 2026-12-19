@@ -29,6 +29,7 @@ class TestCredentials:
         credential = client.credentials.list(
             page=1,
             page_size=1,
+            values="true",
         )
         assert_matches_type(CredentialListResponse, credential, path=["response"])
 
@@ -72,6 +73,7 @@ class TestAsyncCredentials:
         credential = await async_client.credentials.list(
             page=1,
             page_size=1,
+            values="true",
         )
         assert_matches_type(CredentialListResponse, credential, path=["response"])
 
