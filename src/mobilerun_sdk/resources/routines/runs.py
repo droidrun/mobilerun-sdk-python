@@ -8,7 +8,7 @@ from typing_extensions import Literal
 
 import httpx
 
-from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, SequenceNotStr, omit, not_given
+from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
@@ -290,49 +290,6 @@ class RunsResource(SyncAPIResource):
             cast_to=RunMetricsResponse,
         )
 
-    def screenshot(
-        self,
-        screenshot_id: str,
-        *,
-        execution_id: str,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Redirects (302) to a freshly signed, time-limited image URL for a screenshot
-        captured during this execution. Owner-gated: 404 if the execution or the
-        screenshot does not belong to the caller.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not execution_id:
-            raise ValueError(f"Expected a non-empty value for `execution_id` but received {execution_id!r}")
-        if not screenshot_id:
-            raise ValueError(f"Expected a non-empty value for `screenshot_id` but received {screenshot_id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return self._get(
-            path_template(
-                "/routines/runs/{execution_id}/screenshots/{screenshot_id}",
-                execution_id=execution_id,
-                screenshot_id=screenshot_id,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=NoneType,
-        )
-
 
 class AsyncRunsResource(AsyncAPIResource):
     @cached_property
@@ -596,49 +553,6 @@ class AsyncRunsResource(AsyncAPIResource):
             cast_to=RunMetricsResponse,
         )
 
-    async def screenshot(
-        self,
-        screenshot_id: str,
-        *,
-        execution_id: str,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Redirects (302) to a freshly signed, time-limited image URL for a screenshot
-        captured during this execution. Owner-gated: 404 if the execution or the
-        screenshot does not belong to the caller.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not execution_id:
-            raise ValueError(f"Expected a non-empty value for `execution_id` but received {execution_id!r}")
-        if not screenshot_id:
-            raise ValueError(f"Expected a non-empty value for `screenshot_id` but received {screenshot_id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return await self._get(
-            path_template(
-                "/routines/runs/{execution_id}/screenshots/{screenshot_id}",
-                execution_id=execution_id,
-                screenshot_id=screenshot_id,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=NoneType,
-        )
-
 
 class RunsResourceWithRawResponse:
     def __init__(self, runs: RunsResource) -> None:
@@ -655,9 +569,6 @@ class RunsResourceWithRawResponse:
         )
         self.metrics = to_raw_response_wrapper(
             runs.metrics,
-        )
-        self.screenshot = to_raw_response_wrapper(
-            runs.screenshot,
         )
 
 
@@ -677,9 +588,6 @@ class AsyncRunsResourceWithRawResponse:
         self.metrics = async_to_raw_response_wrapper(
             runs.metrics,
         )
-        self.screenshot = async_to_raw_response_wrapper(
-            runs.screenshot,
-        )
 
 
 class RunsResourceWithStreamingResponse:
@@ -698,9 +606,6 @@ class RunsResourceWithStreamingResponse:
         self.metrics = to_streamed_response_wrapper(
             runs.metrics,
         )
-        self.screenshot = to_streamed_response_wrapper(
-            runs.screenshot,
-        )
 
 
 class AsyncRunsResourceWithStreamingResponse:
@@ -718,7 +623,4 @@ class AsyncRunsResourceWithStreamingResponse:
         )
         self.metrics = async_to_streamed_response_wrapper(
             runs.metrics,
-        )
-        self.screenshot = async_to_streamed_response_wrapper(
-            runs.screenshot,
         )

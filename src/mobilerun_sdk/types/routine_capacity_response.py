@@ -1,5 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
+from typing import Optional
 from typing_extensions import Literal
 
 from .._models import BaseModel
@@ -8,9 +9,9 @@ __all__ = ["RoutineCapacityResponse", "Data"]
 
 
 class Data(BaseModel):
-    included: int
+    included: Optional[int] = None
 
-    remaining: int
+    remaining: Optional[int] = None
 
     status: Literal["available", "exhausted"]
 

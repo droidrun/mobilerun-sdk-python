@@ -9,39 +9,27 @@ from typing_extensions import Literal
 
 import httpx
 
-from ...._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
-from ...._utils import path_template, maybe_transform, async_maybe_transform
-from ...._compat import cached_property
-from .screenshots import (
-    ScreenshotsResource,
-    AsyncScreenshotsResource,
-    ScreenshotsResourceWithRawResponse,
-    AsyncScreenshotsResourceWithRawResponse,
-    ScreenshotsResourceWithStreamingResponse,
-    AsyncScreenshotsResourceWithStreamingResponse,
-)
-from ...._resource import SyncAPIResource, AsyncAPIResource
-from ...._response import (
+from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
+from ..._utils import path_template, maybe_transform, async_maybe_transform
+from ..._compat import cached_property
+from ..._resource import SyncAPIResource, AsyncAPIResource
+from ..._response import (
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ...._base_client import make_request_options
-from ....types.workflows import execution_list_params, execution_retrieve_params, execution_get_metrics_params
-from ....types.workflows.execution_list_response import ExecutionListResponse
-from ....types.workflows.execution_abort_response import ExecutionAbortResponse
-from ....types.workflows.execution_retrieve_response import ExecutionRetrieveResponse
-from ....types.workflows.execution_get_metrics_response import ExecutionGetMetricsResponse
+from ..._base_client import make_request_options
+from ...types.workflows import execution_list_params, execution_retrieve_params, execution_get_metrics_params
+from ...types.workflows.execution_list_response import ExecutionListResponse
+from ...types.workflows.execution_abort_response import ExecutionAbortResponse
+from ...types.workflows.execution_retrieve_response import ExecutionRetrieveResponse
+from ...types.workflows.execution_get_metrics_response import ExecutionGetMetricsResponse
 
 __all__ = ["ExecutionsResource", "AsyncExecutionsResource"]
 
 
 class ExecutionsResource(SyncAPIResource):
-    @cached_property
-    def screenshots(self) -> ScreenshotsResource:
-        return ScreenshotsResource(self._client)
-
     @cached_property
     def with_raw_response(self) -> ExecutionsResourceWithRawResponse:
         """
@@ -309,10 +297,6 @@ class ExecutionsResource(SyncAPIResource):
 
 
 class AsyncExecutionsResource(AsyncAPIResource):
-    @cached_property
-    def screenshots(self) -> AsyncScreenshotsResource:
-        return AsyncScreenshotsResource(self._client)
-
     @cached_property
     def with_raw_response(self) -> AsyncExecutionsResourceWithRawResponse:
         """
@@ -606,10 +590,6 @@ class ExecutionsResourceWithRawResponse:
             )
         )
 
-    @cached_property
-    def screenshots(self) -> ScreenshotsResourceWithRawResponse:
-        return ScreenshotsResourceWithRawResponse(self._executions.screenshots)
-
 
 class AsyncExecutionsResourceWithRawResponse:
     def __init__(self, executions: AsyncExecutionsResource) -> None:
@@ -635,10 +615,6 @@ class AsyncExecutionsResourceWithRawResponse:
                 executions.get_metrics,  # pyright: ignore[reportDeprecated],
             )
         )
-
-    @cached_property
-    def screenshots(self) -> AsyncScreenshotsResourceWithRawResponse:
-        return AsyncScreenshotsResourceWithRawResponse(self._executions.screenshots)
 
 
 class ExecutionsResourceWithStreamingResponse:
@@ -666,10 +642,6 @@ class ExecutionsResourceWithStreamingResponse:
             )
         )
 
-    @cached_property
-    def screenshots(self) -> ScreenshotsResourceWithStreamingResponse:
-        return ScreenshotsResourceWithStreamingResponse(self._executions.screenshots)
-
 
 class AsyncExecutionsResourceWithStreamingResponse:
     def __init__(self, executions: AsyncExecutionsResource) -> None:
@@ -695,7 +667,3 @@ class AsyncExecutionsResourceWithStreamingResponse:
                 executions.get_metrics,  # pyright: ignore[reportDeprecated],
             )
         )
-
-    @cached_property
-    def screenshots(self) -> AsyncScreenshotsResourceWithStreamingResponse:
-        return AsyncScreenshotsResourceWithStreamingResponse(self._executions.screenshots)

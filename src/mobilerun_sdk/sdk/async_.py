@@ -224,6 +224,7 @@ from ..types.agents.request_list_response import RequestListResponse
 from ..types.connect.proxy_quota_response import ProxyQuotaResponse
 from ..types.connect.user_create_response import UserCreateResponse
 from ..types.connect.user_update_response import UserUpdateResponse
+from ..types.credential_retrieve_response import CredentialRetrieveResponse
 from ..types.devices.esim_status_response import EsimStatusResponse
 from ..types.devices.number_bind_response import NumberBindResponse
 from ..types.routines.batch_list_response import BatchListResponse
@@ -312,6 +313,7 @@ from ..types.workflows.trigger_delete_response import TriggerDeleteResponse
 from ..types.workflows.trigger_update_response import TriggerUpdateResponse
 from ..types.compute.function_retrieve_response import FunctionRetrieveResponse
 from ..types.compute.function_runtimes_response import FunctionRuntimesResponse
+from ..types.credential_retrieve_field_response import CredentialRetrieveFieldResponse
 from ..types.devices.app_list_installs_response import AppListInstallsResponse
 from ..types.routine_file_list_folders_response import RoutineFileListFoldersResponse
 from ..types.routines.batch_list_items_response import BatchListItemsResponse
@@ -445,6 +447,33 @@ class _AsyncSDKCredentials:
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}()"
 
+    async def retrieve(
+        self,
+        credential_id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> CredentialRetrieveResponse:
+        """
+        Returns one credential by its id: package, name, label and the field types,
+        never values. Unknown ids and ids of another owner answer 404.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.credentials.retrieve(
+            credential_id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        )
+        return result
+
     async def list(
         self,
         *,
@@ -472,6 +501,63 @@ class _AsyncSDKCredentials:
         result = await self.api.credentials.list(
             page=page,
             page_size=page_size,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+    async def retrieve_field(
+        self,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ],
+        *,
+        credential_id: str,
+        app: str,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> CredentialRetrieveFieldResponse:
+        """
+        Returns the credential by id reduced to the one field of the given `fieldType`,
+        with its value. Only credentials with values stored in Mobilerun are served: 404
+        when the id is unknown, belongs to another owner, the credential is linked
+        (1Password or wallet), or has no such field. `app` (required) is the app package
+        in the foreground: the owner compares it, in the stored folder form, with the
+        credential's package and answers 409 credential_app_mismatch without a value
+        unless it matches or the credential is in all_apps; payment cards are always
+        refused with 409. Every call writes an identifiers-only audit log line, and a
+        refusal a second one.
+
+        Args:
+          app: The app package in the foreground (e.g. com.example.app). The value is only
+              returned for a credential stored under this app or in all_apps.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = await self.api.credentials.retrieve_field(
+            field_type,
+            credential_id=credential_id,
+            app=app,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
@@ -14132,39 +14218,6 @@ class AsyncRoutineRun:
             Union[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"], None],
             record_field(self.info, self._info_root, "status"),
         )
-
-    async def screenshot(
-        self,
-        screenshot_id: str,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Redirects (302) to a freshly signed, time-limited image URL for a screenshot
-        captured during this execution. Owner-gated: 404 if the execution or the
-        screenshot does not belong to the caller.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        await self.api.routines.runs.screenshot(
-            screenshot_id,
-            execution_id=self.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return None
 
     async def abort(
         self,

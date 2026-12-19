@@ -75,12 +75,18 @@ Methods:
 Types:
 
 ```python
-from mobilerun_sdk.types import CredentialListResponse
+from mobilerun_sdk.types import (
+    CredentialRetrieveResponse,
+    CredentialListResponse,
+    CredentialRetrieveFieldResponse,
+)
 ```
 
 Methods:
 
+- <code title="get /credentials/{credentialId}">client.credentials.<a href="./src/mobilerun_sdk/resources/credentials/credentials.py">retrieve</a>(credential_id) -> <a href="./src/mobilerun_sdk/types/credential_retrieve_response.py">CredentialRetrieveResponse</a></code>
 - <code title="get /credentials">client.credentials.<a href="./src/mobilerun_sdk/resources/credentials/credentials.py">list</a>(\*\*<a href="src/mobilerun_sdk/types/credential_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/credential_list_response.py">CredentialListResponse</a></code>
+- <code title="get /credentials/{credentialId}/fields/{fieldType}">client.credentials.<a href="./src/mobilerun_sdk/resources/credentials/credentials.py">retrieve_field</a>(field_type, \*, credential_id, \*\*<a href="src/mobilerun_sdk/types/credential_retrieve_field_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/credential_retrieve_field_response.py">CredentialRetrieveFieldResponse</a></code>
 
 ## Packages
 
@@ -1106,16 +1112,10 @@ from mobilerun_sdk.types.workflows import (
 
 Methods:
 
-- <code title="get /executions/{executionId}">client.workflows.executions.<a href="./src/mobilerun_sdk/resources/workflows/executions/executions.py">retrieve</a>(execution_id, \*\*<a href="src/mobilerun_sdk/types/workflows/execution_retrieve_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/workflows/execution_retrieve_response.py">ExecutionRetrieveResponse</a></code>
-- <code title="get /executions">client.workflows.executions.<a href="./src/mobilerun_sdk/resources/workflows/executions/executions.py">list</a>(\*\*<a href="src/mobilerun_sdk/types/workflows/execution_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/workflows/execution_list_response.py">ExecutionListResponse</a></code>
-- <code title="post /executions/{executionId}/abort">client.workflows.executions.<a href="./src/mobilerun_sdk/resources/workflows/executions/executions.py">abort</a>(execution_id) -> <a href="./src/mobilerun_sdk/types/workflows/execution_abort_response.py">ExecutionAbortResponse</a></code>
-- <code title="get /executions/metrics">client.workflows.executions.<a href="./src/mobilerun_sdk/resources/workflows/executions/executions.py">get_metrics</a>(\*\*<a href="src/mobilerun_sdk/types/workflows/execution_get_metrics_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/workflows/execution_get_metrics_response.py">ExecutionGetMetricsResponse</a></code>
-
-### Screenshots
-
-Methods:
-
-- <code title="get /executions/{executionId}/screenshots/{screenshotId}">client.workflows.executions.screenshots.<a href="./src/mobilerun_sdk/resources/workflows/executions/screenshots.py">retrieve</a>(screenshot_id, \*, execution_id) -> None</code>
+- <code title="get /executions/{executionId}">client.workflows.executions.<a href="./src/mobilerun_sdk/resources/workflows/executions.py">retrieve</a>(execution_id, \*\*<a href="src/mobilerun_sdk/types/workflows/execution_retrieve_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/workflows/execution_retrieve_response.py">ExecutionRetrieveResponse</a></code>
+- <code title="get /executions">client.workflows.executions.<a href="./src/mobilerun_sdk/resources/workflows/executions.py">list</a>(\*\*<a href="src/mobilerun_sdk/types/workflows/execution_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/workflows/execution_list_response.py">ExecutionListResponse</a></code>
+- <code title="post /executions/{executionId}/abort">client.workflows.executions.<a href="./src/mobilerun_sdk/resources/workflows/executions.py">abort</a>(execution_id) -> <a href="./src/mobilerun_sdk/types/workflows/execution_abort_response.py">ExecutionAbortResponse</a></code>
+- <code title="get /executions/metrics">client.workflows.executions.<a href="./src/mobilerun_sdk/resources/workflows/executions.py">get_metrics</a>(\*\*<a href="src/mobilerun_sdk/types/workflows/execution_get_metrics_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/workflows/execution_get_metrics_response.py">ExecutionGetMetricsResponse</a></code>
 
 ## Timezones
 
@@ -1324,7 +1324,6 @@ Methods:
 - <code title="get /routines/runs">client.routines.runs.<a href="./src/mobilerun_sdk/resources/routines/runs.py">list</a>(\*\*<a href="src/mobilerun_sdk/types/routines/run_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/run_list_response.py">RunListResponse</a></code>
 - <code title="post /routines/runs/{executionId}/abort">client.routines.runs.<a href="./src/mobilerun_sdk/resources/routines/runs.py">abort</a>(execution_id) -> <a href="./src/mobilerun_sdk/types/routines/run_abort_response.py">RunAbortResponse</a></code>
 - <code title="get /routines/runs/metrics">client.routines.runs.<a href="./src/mobilerun_sdk/resources/routines/runs.py">metrics</a>(\*\*<a href="src/mobilerun_sdk/types/routines/run_metrics_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/run_metrics_response.py">RunMetricsResponse</a></code>
-- <code title="get /routines/runs/{executionId}/screenshots/{screenshotId}">client.routines.runs.<a href="./src/mobilerun_sdk/resources/routines/runs.py">screenshot</a>(screenshot_id, \*, execution_id) -> None</code>
 
 ## Batches
 

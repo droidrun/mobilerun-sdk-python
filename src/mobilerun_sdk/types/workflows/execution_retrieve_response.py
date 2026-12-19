@@ -98,11 +98,7 @@ class DataArtifact(BaseModel):
     """
 
     screenshot_id: Optional[str] = FieldInfo(alias="screenshotId", default=None)
-    """
-    Legacy screenshot id; image via GET
-    /executions/{executionId}/screenshots/{screenshotId}. Null for every files-api
-    artifact.
-    """
+    """Legacy screenshot id. Null for every files-api artifact."""
 
     step_id: Optional[str] = FieldInfo(alias="stepId", default=None)
     """The step that produced the file; null when that step has no stored row."""
@@ -411,8 +407,7 @@ class Data(BaseModel):
     """Deprecated: use artifacts.
 
     Compatibility projection of legacy screenshots and screenshot artifacts, ordered
-    by seq. Use artifacts for File metadata. Image bytes are never returned here —
-    fetch a fresh signed URL via GET /executions/{id}/screenshots/{screenshotId}.
+    by seq. Use artifacts for File metadata. Image bytes are never returned here.
     """
 
     started_at: Optional[datetime] = FieldInfo(alias="startedAt", default=None)
