@@ -6,6 +6,7 @@ from uuid import UUID
 from typing import Any, AsyncIterator, cast
 
 from ..sdk import AsyncCredential
+from .._utils import is_list
 from .._client import AsyncMobilerun
 from ..sdk._common import next_object_page
 from ..types.credential_list_response import Item
@@ -18,16 +19,16 @@ __all__ = ["list_credentials", "get_credential", "read_credential_field"]
 def _metadata(client: AsyncMobilerun, row: Item | Detail | Data) -> AsyncCredential:
     # Construct a fresh snapshot. A server may return values or extra fields even on metadata reads.
     if (
-        not isinstance(row.id, str)
-        or not isinstance(row.package_name, str)
+        not isinstance(cast(object, row.id), str)
+        or not isinstance(cast(object, row.package_name), str)
         or not row.package_name
-        or not isinstance(row.credential_name, str)
+        or not isinstance(cast(object, row.credential_name), str)
         or not row.credential_name
         or any(
-            value is not None and not isinstance(value, str)
+            value is not None and not isinstance(cast(object, value), str)
             for value in (row.source, row.label, row.owner_id, row.created_by, row.user_id, row.secret_path)
         )
-        or not isinstance(row.fields, list)
+        or not is_list(cast(object, row.fields))
         or any(not isinstance(getattr(item, "field_type", None), str) for item in row.fields)
     ):
         raise ValueError("invalid credential metadata")
@@ -85,9 +86,9 @@ async def read_credential_field(credential: AsyncCredential, field: str, app: st
     client = credential.api.with_options(max_retries=0)
     response = await client.credentials.retrieve_field(cast(Any, field), credential_id=canonical, app=app)
     row = response.data
-    if str(row.id).lower() != canonical or not isinstance(row.fields, list) or len(row.fields) != 1:
+    if str(row.id).lower() != canonical or not is_list(cast(object, row.fields)) or len(row.fields) != 1:
         raise ValueError("unexpected credential field")
     item = row.fields[0]
-    if getattr(item, "field_type", None) != field or not isinstance(item.value, str) or not item.value:
+    if getattr(item, "field_type", None) != field or not isinstance(cast(object, item.value), str) or not item.value:
         raise ValueError("unexpected credential field")
     return item.value
