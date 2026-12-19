@@ -18,6 +18,8 @@ from mobilerun_sdk.types import (
     DeviceRetrieveResponse,
     DeviceWaitReadyResponse,
     DeviceFingerprintResponse,
+    DeviceStateHistoryResponse,
+    DeviceUpdateIdleTimeoutResponse,
     DeviceRetrieveCapabilitiesResponse,
 )
 from mobilerun_sdk._utils import parse_datetime
@@ -81,6 +83,7 @@ class TestDevices:
             },
             name="name",
             proxy={
+                "byo": {"id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"},
                 "connect": {
                     "id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     "country": "SE",
@@ -521,6 +524,43 @@ class TestDevices:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_state_history(self, client: Mobilerun) -> None:
+        device = client.devices.state_history(
+            from_=parse_datetime("2019-12-27T18:11:19.117Z"),
+            to=parse_datetime("2019-12-27T18:11:19.117Z"),
+        )
+        assert_matches_type(DeviceStateHistoryResponse, device, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_state_history(self, client: Mobilerun) -> None:
+        response = client.devices.with_raw_response.state_history(
+            from_=parse_datetime("2019-12-27T18:11:19.117Z"),
+            to=parse_datetime("2019-12-27T18:11:19.117Z"),
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        device = response.parse()
+        assert_matches_type(DeviceStateHistoryResponse, device, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_state_history(self, client: Mobilerun) -> None:
+        with client.devices.with_streaming_response.state_history(
+            from_=parse_datetime("2019-12-27T18:11:19.117Z"),
+            to=parse_datetime("2019-12-27T18:11:19.117Z"),
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            device = response.parse()
+            assert_matches_type(DeviceStateHistoryResponse, device, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_method_stop(self, client: Mobilerun) -> None:
         device = client.devices.stop(
             "deviceId",
@@ -651,6 +691,52 @@ class TestDevices:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_update_idle_timeout(self, client: Mobilerun) -> None:
+        device = client.devices.update_idle_timeout(
+            device_id="deviceId",
+            minutes=0,
+        )
+        assert_matches_type(DeviceUpdateIdleTimeoutResponse, device, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_update_idle_timeout(self, client: Mobilerun) -> None:
+        response = client.devices.with_raw_response.update_idle_timeout(
+            device_id="deviceId",
+            minutes=0,
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        device = response.parse()
+        assert_matches_type(DeviceUpdateIdleTimeoutResponse, device, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_update_idle_timeout(self, client: Mobilerun) -> None:
+        with client.devices.with_streaming_response.update_idle_timeout(
+            device_id="deviceId",
+            minutes=0,
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            device = response.parse()
+            assert_matches_type(DeviceUpdateIdleTimeoutResponse, device, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_update_idle_timeout(self, client: Mobilerun) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `device_id` but received ''"):
+            client.devices.with_raw_response.update_idle_timeout(
+                device_id="",
+                minutes=0,
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_method_wait_ready(self, client: Mobilerun) -> None:
         device = client.devices.wait_ready(
             "deviceId",
@@ -748,6 +834,7 @@ class TestAsyncDevices:
             },
             name="name",
             proxy={
+                "byo": {"id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"},
                 "connect": {
                     "id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                     "country": "SE",
@@ -1188,6 +1275,43 @@ class TestAsyncDevices:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    async def test_method_state_history(self, async_client: AsyncMobilerun) -> None:
+        device = await async_client.devices.state_history(
+            from_=parse_datetime("2019-12-27T18:11:19.117Z"),
+            to=parse_datetime("2019-12-27T18:11:19.117Z"),
+        )
+        assert_matches_type(DeviceStateHistoryResponse, device, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_state_history(self, async_client: AsyncMobilerun) -> None:
+        response = await async_client.devices.with_raw_response.state_history(
+            from_=parse_datetime("2019-12-27T18:11:19.117Z"),
+            to=parse_datetime("2019-12-27T18:11:19.117Z"),
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        device = await response.parse()
+        assert_matches_type(DeviceStateHistoryResponse, device, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_state_history(self, async_client: AsyncMobilerun) -> None:
+        async with async_client.devices.with_streaming_response.state_history(
+            from_=parse_datetime("2019-12-27T18:11:19.117Z"),
+            to=parse_datetime("2019-12-27T18:11:19.117Z"),
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            device = await response.parse()
+            assert_matches_type(DeviceStateHistoryResponse, device, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     async def test_method_stop(self, async_client: AsyncMobilerun) -> None:
         device = await async_client.devices.stop(
             "deviceId",
@@ -1314,6 +1438,52 @@ class TestAsyncDevices:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `device_id` but received ''"):
             await async_client.devices.with_raw_response.terminate(
                 device_id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_update_idle_timeout(self, async_client: AsyncMobilerun) -> None:
+        device = await async_client.devices.update_idle_timeout(
+            device_id="deviceId",
+            minutes=0,
+        )
+        assert_matches_type(DeviceUpdateIdleTimeoutResponse, device, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_update_idle_timeout(self, async_client: AsyncMobilerun) -> None:
+        response = await async_client.devices.with_raw_response.update_idle_timeout(
+            device_id="deviceId",
+            minutes=0,
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        device = await response.parse()
+        assert_matches_type(DeviceUpdateIdleTimeoutResponse, device, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_update_idle_timeout(self, async_client: AsyncMobilerun) -> None:
+        async with async_client.devices.with_streaming_response.update_idle_timeout(
+            device_id="deviceId",
+            minutes=0,
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            device = await response.parse()
+            assert_matches_type(DeviceUpdateIdleTimeoutResponse, device, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_update_idle_timeout(self, async_client: AsyncMobilerun) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `device_id` but received ''"):
+            await async_client.devices.with_raw_response.update_idle_timeout(
+                device_id="",
+                minutes=0,
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
