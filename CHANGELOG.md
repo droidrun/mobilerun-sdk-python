@@ -1,5 +1,20 @@
 # Changelog
 
+## [6.8.0](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.6.0...v6.8.0) (2026-12-19)
+
+
+### Features
+
+* **credentials:** expose credential reads ([e86f6db](https://github.com/droidrun/mobilerun-sdk-python/commit/e86f6db6507c58f7e9acefa3802673637d8bcd50))
+* **sdk:** proxy quota and rotate ([8bc093d](https://github.com/droidrun/mobilerun-sdk-python/commit/8bc093de43da3eaade7bcc72fb1fb7e7b7e51a43))
+
+
+### Chores
+
+* **contract:** sync openapi.json ([c3ccbab](https://github.com/droidrun/mobilerun-sdk-python/commit/c3ccbab9f3f9248c90bd4375bba1bf445f91c500))
+* release 6.8.0 ([c893616](https://github.com/droidrun/mobilerun-sdk-python/commit/c8936162d42a253b192ac14a96aadadc7d3c51d4))
+* **sdk:** unmap number bindings ([f943ee8](https://github.com/droidrun/mobilerun-sdk-python/commit/f943ee8a38ee9d8c17aa632de9aff4d0094f520b))
+
 ## [6.6.0](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.5.0...v6.6.0) (2026-12-11)
 
 
