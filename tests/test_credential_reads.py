@@ -161,7 +161,7 @@ async def test_missing_pagination_flag() -> None:
 
 
 async def test_repeated_page() -> None:
-    response = {
+    response: dict[str, object] = {
         "items": [],
         "pagination": {"page": 1, "pages": 3, "hasNext": True, "hasPrev": False, "pageSize": 1, "total": 3},
     }
