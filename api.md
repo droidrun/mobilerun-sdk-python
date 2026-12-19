@@ -75,12 +75,18 @@ Methods:
 Types:
 
 ```python
-from mobilerun_sdk.types import CredentialListResponse
+from mobilerun_sdk.types import (
+    CredentialRetrieveResponse,
+    CredentialListResponse,
+    CredentialRetrieveFieldResponse,
+)
 ```
 
 Methods:
 
+- <code title="get /credentials/{credentialId}">client.credentials.<a href="./src/mobilerun_sdk/resources/credentials/credentials.py">retrieve</a>(credential_id) -> <a href="./src/mobilerun_sdk/types/credential_retrieve_response.py">CredentialRetrieveResponse</a></code>
 - <code title="get /credentials">client.credentials.<a href="./src/mobilerun_sdk/resources/credentials/credentials.py">list</a>(\*\*<a href="src/mobilerun_sdk/types/credential_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/credential_list_response.py">CredentialListResponse</a></code>
+- <code title="get /credentials/{credentialId}/fields/{fieldType}">client.credentials.<a href="./src/mobilerun_sdk/resources/credentials/credentials.py">retrieve_field</a>(field_type, \*, credential_id, \*\*<a href="src/mobilerun_sdk/types/credential_retrieve_field_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/credential_retrieve_field_response.py">CredentialRetrieveFieldResponse</a></code>
 
 ## Packages
 
