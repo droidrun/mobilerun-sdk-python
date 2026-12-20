@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from typing_extensions import Literal
+
 import httpx
 
-from ...types import credential_list_params
+from ...types import credential_list_params, credential_retrieve_field_params
 from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from ..._utils import maybe_transform, async_maybe_transform
+from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import (
@@ -33,6 +35,8 @@ from .onepassword.onepassword import (
     AsyncOnepasswordResourceWithStreamingResponse,
 )
 from ...types.credential_list_response import CredentialListResponse
+from ...types.credential_retrieve_response import CredentialRetrieveResponse
+from ...types.credential_retrieve_field_response import CredentialRetrieveFieldResponse
 
 __all__ = ["CredentialsResource", "AsyncCredentialsResource"]
 
@@ -64,6 +68,40 @@ class CredentialsResource(SyncAPIResource):
         For more information, see https://www.github.com/droidrun/mobilerun-sdk-python#with_streaming_response
         """
         return CredentialsResourceWithStreamingResponse(self)
+
+    def retrieve(
+        self,
+        credential_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> CredentialRetrieveResponse:
+        """
+        Returns one credential by its id: package, name, label and the field types,
+        never values. Unknown ids and ids of another owner answer 404.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not credential_id:
+            raise ValueError(f"Expected a non-empty value for `credential_id` but received {credential_id!r}")
+        return self._get(
+            path_template("/credentials/{credential_id}", credential_id=credential_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=CredentialRetrieveResponse,
+        )
 
     def list(
         self,
@@ -109,6 +147,72 @@ class CredentialsResource(SyncAPIResource):
             cast_to=CredentialListResponse,
         )
 
+    def retrieve_field(
+        self,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ],
+        *,
+        credential_id: str,
+        app: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> CredentialRetrieveFieldResponse:
+        """
+        Returns the credential by id reduced to the one field of the given `fieldType`,
+        with its value. Only credentials with values stored in Mobilerun are served: 404
+        when the id is unknown, belongs to another owner, the credential is linked
+        (1Password or wallet), or has no such field. `app` (required) is the app package
+        in the foreground: the owner compares it, in the stored folder form, with the
+        credential's package and answers 409 credential_app_mismatch without a value
+        unless it matches or the credential is in all_apps; payment cards are always
+        refused with 409. Every call writes an identifiers-only audit log line, and a
+        refusal a second one.
+
+        Args:
+          app: The app package in the foreground (e.g. com.example.app). The value is only
+              returned for a credential stored under this app or in all_apps.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not credential_id:
+            raise ValueError(f"Expected a non-empty value for `credential_id` but received {credential_id!r}")
+        if not field_type:
+            raise ValueError(f"Expected a non-empty value for `field_type` but received {field_type!r}")
+        return self._get(
+            path_template(
+                "/credentials/{credential_id}/fields/{field_type}", credential_id=credential_id, field_type=field_type
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"app": app}, credential_retrieve_field_params.CredentialRetrieveFieldParams),
+            ),
+            cast_to=CredentialRetrieveFieldResponse,
+        )
+
 
 class AsyncCredentialsResource(AsyncAPIResource):
     @cached_property
@@ -137,6 +241,40 @@ class AsyncCredentialsResource(AsyncAPIResource):
         For more information, see https://www.github.com/droidrun/mobilerun-sdk-python#with_streaming_response
         """
         return AsyncCredentialsResourceWithStreamingResponse(self)
+
+    async def retrieve(
+        self,
+        credential_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> CredentialRetrieveResponse:
+        """
+        Returns one credential by its id: package, name, label and the field types,
+        never values. Unknown ids and ids of another owner answer 404.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not credential_id:
+            raise ValueError(f"Expected a non-empty value for `credential_id` but received {credential_id!r}")
+        return await self._get(
+            path_template("/credentials/{credential_id}", credential_id=credential_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=CredentialRetrieveResponse,
+        )
 
     async def list(
         self,
@@ -182,13 +320,87 @@ class AsyncCredentialsResource(AsyncAPIResource):
             cast_to=CredentialListResponse,
         )
 
+    async def retrieve_field(
+        self,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ],
+        *,
+        credential_id: str,
+        app: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> CredentialRetrieveFieldResponse:
+        """
+        Returns the credential by id reduced to the one field of the given `fieldType`,
+        with its value. Only credentials with values stored in Mobilerun are served: 404
+        when the id is unknown, belongs to another owner, the credential is linked
+        (1Password or wallet), or has no such field. `app` (required) is the app package
+        in the foreground: the owner compares it, in the stored folder form, with the
+        credential's package and answers 409 credential_app_mismatch without a value
+        unless it matches or the credential is in all_apps; payment cards are always
+        refused with 409. Every call writes an identifiers-only audit log line, and a
+        refusal a second one.
+
+        Args:
+          app: The app package in the foreground (e.g. com.example.app). The value is only
+              returned for a credential stored under this app or in all_apps.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not credential_id:
+            raise ValueError(f"Expected a non-empty value for `credential_id` but received {credential_id!r}")
+        if not field_type:
+            raise ValueError(f"Expected a non-empty value for `field_type` but received {field_type!r}")
+        return await self._get(
+            path_template(
+                "/credentials/{credential_id}/fields/{field_type}", credential_id=credential_id, field_type=field_type
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"app": app}, credential_retrieve_field_params.CredentialRetrieveFieldParams
+                ),
+            ),
+            cast_to=CredentialRetrieveFieldResponse,
+        )
+
 
 class CredentialsResourceWithRawResponse:
     def __init__(self, credentials: CredentialsResource) -> None:
         self._credentials = credentials
 
+        self.retrieve = to_raw_response_wrapper(
+            credentials.retrieve,
+        )
         self.list = to_raw_response_wrapper(
             credentials.list,
+        )
+        self.retrieve_field = to_raw_response_wrapper(
+            credentials.retrieve_field,
         )
 
     @cached_property
@@ -204,8 +416,14 @@ class AsyncCredentialsResourceWithRawResponse:
     def __init__(self, credentials: AsyncCredentialsResource) -> None:
         self._credentials = credentials
 
+        self.retrieve = async_to_raw_response_wrapper(
+            credentials.retrieve,
+        )
         self.list = async_to_raw_response_wrapper(
             credentials.list,
+        )
+        self.retrieve_field = async_to_raw_response_wrapper(
+            credentials.retrieve_field,
         )
 
     @cached_property
@@ -221,8 +439,14 @@ class CredentialsResourceWithStreamingResponse:
     def __init__(self, credentials: CredentialsResource) -> None:
         self._credentials = credentials
 
+        self.retrieve = to_streamed_response_wrapper(
+            credentials.retrieve,
+        )
         self.list = to_streamed_response_wrapper(
             credentials.list,
+        )
+        self.retrieve_field = to_streamed_response_wrapper(
+            credentials.retrieve_field,
         )
 
     @cached_property
@@ -238,8 +462,14 @@ class AsyncCredentialsResourceWithStreamingResponse:
     def __init__(self, credentials: AsyncCredentialsResource) -> None:
         self._credentials = credentials
 
+        self.retrieve = async_to_streamed_response_wrapper(
+            credentials.retrieve,
+        )
         self.list = async_to_streamed_response_wrapper(
             credentials.list,
+        )
+        self.retrieve_field = async_to_streamed_response_wrapper(
+            credentials.retrieve_field,
         )
 
     @cached_property
