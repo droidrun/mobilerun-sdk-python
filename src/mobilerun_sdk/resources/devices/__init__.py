@@ -56,14 +56,6 @@ from .tasks import (
     TasksResourceWithStreamingResponse,
     AsyncTasksResourceWithStreamingResponse,
 )
-from .number import (
-    NumberResource,
-    AsyncNumberResource,
-    NumberResourceWithRawResponse,
-    AsyncNumberResourceWithRawResponse,
-    NumberResourceWithStreamingResponse,
-    AsyncNumberResourceWithStreamingResponse,
-)
 from .actions import (
     ActionsResource,
     AsyncActionsResource,
@@ -312,12 +304,6 @@ __all__ = [
     "AsyncTrafficSessionsResourceWithRawResponse",
     "TrafficSessionsResourceWithStreamingResponse",
     "AsyncTrafficSessionsResourceWithStreamingResponse",
-    "NumberResource",
-    "AsyncNumberResource",
-    "NumberResourceWithRawResponse",
-    "AsyncNumberResourceWithRawResponse",
-    "NumberResourceWithStreamingResponse",
-    "AsyncNumberResourceWithStreamingResponse",
     "DevicesResource",
     "AsyncDevicesResource",
     "DevicesResourceWithRawResponse",

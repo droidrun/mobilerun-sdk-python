@@ -543,24 +543,6 @@ Methods:
 - <code title="get /devices/{deviceId}/traffic/sessions">client.devices.traffic_sessions.<a href="./src/mobilerun_sdk/resources/devices/traffic_sessions.py">list</a>(device_id, \*\*<a href="src/mobilerun_sdk/types/devices/traffic_session_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/devices/traffic_session_list_response.py">TrafficSessionListResponse</a></code>
 - <code title="delete /devices/{deviceId}/traffic/sessions/{sessionId}">client.devices.traffic_sessions.<a href="./src/mobilerun_sdk/resources/devices/traffic_sessions.py">delete</a>(session_id, \*, device_id) -> <a href="./src/mobilerun_sdk/types/devices/traffic_session_delete_response.py">TrafficSessionDeleteResponse</a></code>
 
-## Number
-
-Types:
-
-```python
-from mobilerun_sdk.types.devices import (
-    NumberRetrieveResponse,
-    NumberBindResponse,
-    NumberUnbindResponse,
-)
-```
-
-Methods:
-
-- <code title="get /devices/{deviceId}/number">client.devices.number.<a href="./src/mobilerun_sdk/resources/devices/number.py">retrieve</a>(device_id) -> <a href="./src/mobilerun_sdk/types/devices/number_retrieve_response.py">NumberRetrieveResponse</a></code>
-- <code title="post /devices/{deviceId}/number">client.devices.number.<a href="./src/mobilerun_sdk/resources/devices/number.py">bind</a>(device_id, \*\*<a href="src/mobilerun_sdk/types/devices/number_bind_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/devices/number_bind_response.py">NumberBindResponse</a></code>
-- <code title="delete /devices/{deviceId}/number">client.devices.number.<a href="./src/mobilerun_sdk/resources/devices/number.py">unbind</a>(device_id) -> <a href="./src/mobilerun_sdk/types/devices/number_unbind_response.py">NumberUnbindResponse</a></code>
-
 # StreamTokens
 
 Types:
