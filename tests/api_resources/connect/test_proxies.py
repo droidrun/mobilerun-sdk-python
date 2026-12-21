@@ -14,6 +14,8 @@ from mobilerun_sdk.types.connect import (
     ProxyBuyResponse,
     ProxyListResponse,
     ProxyPingResponse,
+    ProxyQuotaResponse,
+    ProxyRotateResponse,
     ProxyUpdateResponse,
     ProxyCheckoutResponse,
     ProxyRetrieveResponse,
@@ -133,6 +135,7 @@ class TestProxies:
             country="country",
             page=1,
             page_size=1,
+            type=["dedicated_residential"],
         )
         assert_matches_type(ProxyListResponse, proxy, path=["response"])
 
@@ -173,6 +176,7 @@ class TestProxies:
         proxy = client.connect.proxies.buy(
             country="country",
             type="dedicated_residential",
+            feature="feature",
             name="name",
         )
         assert_matches_type(ProxyBuyResponse, proxy, path=["response"])
@@ -448,6 +452,90 @@ class TestProxies:
                 "",
             )
 
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_quota(self, client: Mobilerun) -> None:
+        proxy = client.connect.proxies.quota(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(ProxyQuotaResponse, proxy, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_quota(self, client: Mobilerun) -> None:
+        response = client.connect.proxies.with_raw_response.quota(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        proxy = response.parse()
+        assert_matches_type(ProxyQuotaResponse, proxy, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_quota(self, client: Mobilerun) -> None:
+        with client.connect.proxies.with_streaming_response.quota(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            proxy = response.parse()
+            assert_matches_type(ProxyQuotaResponse, proxy, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_quota(self, client: Mobilerun) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            client.connect.proxies.with_raw_response.quota(
+                "",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_rotate(self, client: Mobilerun) -> None:
+        proxy = client.connect.proxies.rotate(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(ProxyRotateResponse, proxy, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_rotate(self, client: Mobilerun) -> None:
+        response = client.connect.proxies.with_raw_response.rotate(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        proxy = response.parse()
+        assert_matches_type(ProxyRotateResponse, proxy, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_rotate(self, client: Mobilerun) -> None:
+        with client.connect.proxies.with_streaming_response.rotate(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            proxy = response.parse()
+            assert_matches_type(ProxyRotateResponse, proxy, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_rotate(self, client: Mobilerun) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            client.connect.proxies.with_raw_response.rotate(
+                "",
+            )
+
 
 class TestAsyncProxies:
     parametrize = pytest.mark.parametrize(
@@ -560,6 +648,7 @@ class TestAsyncProxies:
             country="country",
             page=1,
             page_size=1,
+            type=["dedicated_residential"],
         )
         assert_matches_type(ProxyListResponse, proxy, path=["response"])
 
@@ -600,6 +689,7 @@ class TestAsyncProxies:
         proxy = await async_client.connect.proxies.buy(
             country="country",
             type="dedicated_residential",
+            feature="feature",
             name="name",
         )
         assert_matches_type(ProxyBuyResponse, proxy, path=["response"])
@@ -872,5 +962,89 @@ class TestAsyncProxies:
     async def test_path_params_ping(self, async_client: AsyncMobilerun) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             await async_client.connect.proxies.with_raw_response.ping(
+                "",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_quota(self, async_client: AsyncMobilerun) -> None:
+        proxy = await async_client.connect.proxies.quota(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(ProxyQuotaResponse, proxy, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_quota(self, async_client: AsyncMobilerun) -> None:
+        response = await async_client.connect.proxies.with_raw_response.quota(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        proxy = await response.parse()
+        assert_matches_type(ProxyQuotaResponse, proxy, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_quota(self, async_client: AsyncMobilerun) -> None:
+        async with async_client.connect.proxies.with_streaming_response.quota(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            proxy = await response.parse()
+            assert_matches_type(ProxyQuotaResponse, proxy, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_quota(self, async_client: AsyncMobilerun) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            await async_client.connect.proxies.with_raw_response.quota(
+                "",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_rotate(self, async_client: AsyncMobilerun) -> None:
+        proxy = await async_client.connect.proxies.rotate(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(ProxyRotateResponse, proxy, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_rotate(self, async_client: AsyncMobilerun) -> None:
+        response = await async_client.connect.proxies.with_raw_response.rotate(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        proxy = await response.parse()
+        assert_matches_type(ProxyRotateResponse, proxy, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_rotate(self, async_client: AsyncMobilerun) -> None:
+        async with async_client.connect.proxies.with_streaming_response.rotate(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            proxy = await response.parse()
+            assert_matches_type(ProxyRotateResponse, proxy, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_rotate(self, async_client: AsyncMobilerun) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            await async_client.connect.proxies.with_raw_response.rotate(
                 "",
             )
