@@ -182,7 +182,7 @@ from ..types.device_retrieve_response import DeviceRetrieveResponse
 from ..types.device_set_name_response import DeviceSetNameResponse
 from ..types.mailbox_restart_response import MailboxRestartResponse
 from ..types.number_capacity_response import NumberCapacityResponse
-from ..types.number_retrieve_response import NumberRetrieveResponse as TypesNumberRetrieveResponse
+from ..types.number_retrieve_response import NumberRetrieveResponse
 from ..types.routine_dry_run_response import RoutineDryRunResponse
 from ..types.routine_unblock_response import RoutineUnblockResponse
 from ..types.task_get_status_response import TaskGetStatusResponse
@@ -226,7 +226,6 @@ from ..types.connect.user_create_response import UserCreateResponse
 from ..types.connect.user_update_response import UserUpdateResponse
 from ..types.credential_retrieve_response import CredentialRetrieveResponse
 from ..types.devices.esim_status_response import EsimStatusResponse
-from ..types.devices.number_bind_response import NumberBindResponse
 from ..types.routines.batch_list_response import BatchListResponse
 from ..types.routines.state_list_response import StateListResponse
 from ..types.shared_params.device_carrier import DeviceCarrier
@@ -258,7 +257,6 @@ from ..types.connect.user_retrieve_response import UserRetrieveResponse
 from ..types.devices.clipboard_get_response import ClipboardGetResponse
 from ..types.devices.esim.apn_list_response import ApnListResponse
 from ..types.devices.esim_activate_response import EsimActivateResponse
-from ..types.devices.number_unbind_response import NumberUnbindResponse
 from ..types.routines.batch_cancel_response import BatchCancelResponse
 from ..types.routines.batch_create_response import BatchCreateResponse
 from ..types.routines.batch_update_response import BatchUpdateResponse
@@ -287,7 +285,6 @@ from ..types.agents.request_retrieve_response import RequestRetrieveResponse
 from ..types.compute.function_create_response import FunctionCreateResponse
 from ..types.compute.function_source_response import FunctionSourceResponse
 from ..types.compute.function_update_response import FunctionUpdateResponse
-from ..types.devices.number_retrieve_response import NumberRetrieveResponse as DevicesNumberRetrieveResponse
 from ..types.devices.recording_start_response import RecordingStartResponse
 from ..types.devices.screenshot_list_response import ScreenshotListResponse as DevicesScreenshotListResponse
 from ..types.devices.screenshot_save_response import ScreenshotSaveResponse
@@ -7938,128 +7935,6 @@ class _AsyncDeviceKiosk:
         return None
 
 
-class _AsyncDeviceNumber:
-    def __init__(self, api: AsyncMobilerun, owner: AsyncDevice) -> None:
-        self.api = api
-        self._owner = owner
-
-    @override
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}()"
-
-    async def retrieve(
-        self,
-        *,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> DevicesNumberRetrieveResponse:
-        """
-        Returns the cloud number bound to the device and the SIM line the device
-        presents (carrier, number).
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        result = await self.api.devices.number.retrieve(
-            self._owner.id,
-            x_device_display_id=x_device_display_id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return result
-
-    async def bind(
-        self,
-        *,
-        number_id: str,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> NumberBindResponse:
-        """Binds one of your cloud numbers to the device.
-
-        The device's SIM shows the number
-        and every SMS it receives is delivered into the device's messages app. Available
-        on devices whose capabilities report telephony. A number can be bound to one
-        device, and a device holds one number; unbind first to move it.
-
-        Args:
-          number_id: The cloud number's id.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.devices.number.bind(
-            self._owner.id,
-            number_id=number_id,
-            x_device_display_id=x_device_display_id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    async def unbind(
-        self,
-        *,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> NumberUnbindResponse:
-        """Releases the number bound to the device.
-
-        The device returns to its own default
-        line; SMS to the number stop reaching the device.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = await self.api.devices.number.unbind(
-            self._owner.id,
-            x_device_display_id=x_device_display_id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-
 AsyncDeviceInfo = Union[
     DeviceCreateResponse,
     DeviceRetrieveResponse,
@@ -8103,7 +7978,6 @@ class AsyncDevice:
         self.kiosk = _AsyncDeviceKiosk(api, owner)
         self.recordings = AsyncRecordingManager(api, owner.id)
         self.traffic_sessions = AsyncTrafficSessionManager(api, owner.id)
-        self.number = _AsyncDeviceNumber(api, owner)
 
     @override
     def __repr__(self) -> str:
@@ -14219,39 +14093,6 @@ class AsyncRoutineRun:
             record_field(self.info, self._info_root, "status"),
         )
 
-    async def screenshot(
-        self,
-        screenshot_id: str,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Redirects (302) to a freshly signed, time-limited image URL for a screenshot
-        captured during this execution. Owner-gated: 404 if the execution or the
-        screenshot does not belong to the caller.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        await self.api.routines.runs.screenshot(
-            screenshot_id,
-            execution_id=self.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return None
-
     async def abort(
         self,
         *,
@@ -15305,7 +15146,7 @@ class _AsyncPhoneNumberMessages:
         return result
 
 
-AsyncPhoneNumberInfo = Union[NumberCreateResponse, TypesNumberRetrieveResponse, __types_number_list_response.Item]
+AsyncPhoneNumberInfo = Union[NumberCreateResponse, NumberRetrieveResponse, __types_number_list_response.Item]
 
 
 class AsyncPhoneNumber:
@@ -15338,7 +15179,7 @@ class AsyncPhoneNumber:
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> TypesNumberRetrieveResponse:
+    ) -> NumberRetrieveResponse:
         result = await self.api.numbers.retrieve(
             self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
         )
@@ -15497,12 +15338,12 @@ class AsyncPhoneNumber:
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
-    ) -> TypesNumberRetrieveResponse:
+    ) -> NumberRetrieveResponse:
         """Wait for the number to become active. awaiting_payment means checkout is not completed; the last response carried by WaitFailureError includes the checkout URL in data.checkoutUrl (data.checkout_url in Python)."""
 
         poll_api = self.api.with_options(max_retries=0)
 
-        async def poll(remaining: float) -> TypesNumberRetrieveResponse:
+        async def poll(remaining: float) -> NumberRetrieveResponse:
             result = await poll_api.numbers.retrieve(
                 self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=remaining
             )
