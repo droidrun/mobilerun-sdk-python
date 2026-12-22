@@ -56,14 +56,6 @@ from .tasks import (
     TasksResourceWithStreamingResponse,
     AsyncTasksResourceWithStreamingResponse,
 )
-from .number import (
-    NumberResource,
-    AsyncNumberResource,
-    NumberResourceWithRawResponse,
-    AsyncNumberResourceWithRawResponse,
-    NumberResourceWithStreamingResponse,
-    AsyncNumberResourceWithStreamingResponse,
-)
 from .actions import (
     ActionsResource,
     AsyncActionsResource,
@@ -168,13 +160,13 @@ from .screenshots import (
     ScreenshotsResourceWithStreamingResponse,
     AsyncScreenshotsResourceWithStreamingResponse,
 )
-from .number_bindings import (
-    NumberBindingsResource,
-    AsyncNumberBindingsResource,
-    NumberBindingsResourceWithRawResponse,
-    AsyncNumberBindingsResourceWithRawResponse,
-    NumberBindingsResourceWithStreamingResponse,
-    AsyncNumberBindingsResourceWithStreamingResponse,
+from .idle_timeout import (
+    IdleTimeoutResource,
+    AsyncIdleTimeoutResource,
+    IdleTimeoutResourceWithRawResponse,
+    AsyncIdleTimeoutResourceWithRawResponse,
+    IdleTimeoutResourceWithStreamingResponse,
+    AsyncIdleTimeoutResourceWithStreamingResponse,
 )
 from .traffic_sessions import (
     TrafficSessionsResource,
@@ -186,6 +178,12 @@ from .traffic_sessions import (
 )
 
 __all__ = [
+    "IdleTimeoutResource",
+    "AsyncIdleTimeoutResource",
+    "IdleTimeoutResourceWithRawResponse",
+    "AsyncIdleTimeoutResourceWithRawResponse",
+    "IdleTimeoutResourceWithStreamingResponse",
+    "AsyncIdleTimeoutResourceWithStreamingResponse",
     "ActionsResource",
     "AsyncActionsResource",
     "ActionsResourceWithRawResponse",
@@ -306,18 +304,6 @@ __all__ = [
     "AsyncTrafficSessionsResourceWithRawResponse",
     "TrafficSessionsResourceWithStreamingResponse",
     "AsyncTrafficSessionsResourceWithStreamingResponse",
-    "NumberResource",
-    "AsyncNumberResource",
-    "NumberResourceWithRawResponse",
-    "AsyncNumberResourceWithRawResponse",
-    "NumberResourceWithStreamingResponse",
-    "AsyncNumberResourceWithStreamingResponse",
-    "NumberBindingsResource",
-    "AsyncNumberBindingsResource",
-    "NumberBindingsResourceWithRawResponse",
-    "AsyncNumberBindingsResourceWithRawResponse",
-    "NumberBindingsResourceWithStreamingResponse",
-    "AsyncNumberBindingsResourceWithStreamingResponse",
     "DevicesResource",
     "AsyncDevicesResource",
     "DevicesResourceWithRawResponse",

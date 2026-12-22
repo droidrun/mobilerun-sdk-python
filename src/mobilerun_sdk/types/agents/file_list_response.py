@@ -11,12 +11,61 @@ from ..._models import BaseModel
 __all__ = [
     "FileListResponse",
     "File",
+    "FileFile",
+    "FileFileAttachedTo",
     "FileCollectionStatus",
     "FileCollectionStatusUnionMember0",
     "FileCollectionStatusUnionMember0Records",
     "FileCollectionStatusUnionMember1",
-    "Quota",
 ]
+
+
+class FileFileAttachedTo(BaseModel):
+    id: str
+
+    type: str
+
+
+class FileFile(BaseModel):
+    id: str
+
+    attached_to: Optional[FileFileAttachedTo] = FieldInfo(alias="attachedTo", default=None)
+
+    billed: bool
+
+    created_at: datetime = FieldInfo(alias="createdAt")
+
+    created_by: Optional[str] = FieldInfo(alias="createdBy", default=None)
+
+    deletable: bool
+    """Whether the owner may delete this File through DELETE /files/{id}"""
+
+    deleted_at: Optional[datetime] = FieldInfo(alias="deletedAt", default=None)
+
+    delete_reason: Optional[Literal["expired", "user", "resource", "abandoned"]] = FieldInfo(
+        alias="deleteReason", default=None
+    )
+
+    expires_at: Optional[datetime] = FieldInfo(alias="expiresAt", default=None)
+
+    filename: str
+
+    md5: Optional[str] = None
+
+    mime_type: str = FieldInfo(alias="mimeType")
+
+    purpose: str
+    """Purpose name, see the purposes list."""
+
+    sha256: Optional[str] = None
+
+    size_bytes: float = FieldInfo(alias="sizeBytes")
+
+    source: Literal["user", "agent", "workflow", "system"]
+
+    status: Literal["pending", "ready", "deleting", "deleted"]
+
+    url: str
 
 
 class FileCollectionStatusUnionMember0Records(BaseModel):
@@ -56,6 +105,7 @@ FileCollectionStatus: TypeAlias = Union[FileCollectionStatusUnionMember0, FileCo
 
 class File(BaseModel):
     created_at: datetime = FieldInfo(alias="createdAt")
+    """Deprecated: use file.createdAt."""
 
     created_by: Literal["user", "agent", "workflow"] = FieldInfo(alias="createdBy")
 
@@ -63,13 +113,25 @@ class File(BaseModel):
 
     enabled: bool
 
+    file: Optional[FileFile] = None
+
     file_id: str = FieldInfo(alias="fileId")
 
     filename: str
+    """Deprecated: use file.filename."""
 
     mime_type: str = FieldInfo(alias="mimeType")
+    """Deprecated: use file.mimeType."""
 
     size_bytes: float = FieldInfo(alias="sizeBytes")
+    """Deprecated: use file.sizeBytes."""
+
+    vision_eligible: bool = FieldInfo(alias="visionEligible")
+    """
+    True when the agent receives this file as an image (supported image type within
+    the size limit). Not a promise that it is attached to the next turn (per-turn
+    limit).
+    """
 
     zone: Literal["user", "agent", "workflow", "skills"]
 
@@ -78,17 +140,5 @@ class File(BaseModel):
     collection_status: Optional[FileCollectionStatus] = FieldInfo(alias="collectionStatus", default=None)
 
 
-class Quota(BaseModel):
-    included_bytes: Optional[int] = FieldInfo(alias="includedBytes", default=None)
-
-    max_bytes: Optional[int] = FieldInfo(alias="maxBytes", default=None)
-
-    overage_allowed: bool = FieldInfo(alias="overageAllowed")
-
-    used_bytes: int = FieldInfo(alias="usedBytes")
-
-
 class FileListResponse(BaseModel):
     files: List[File]
-
-    quota: Quota
