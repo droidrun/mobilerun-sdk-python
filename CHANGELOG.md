@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.8.3](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.8.2...v6.8.3) (2026-12-22)
+
+
+### Chores
+
+* **sdk:** regenerate from ce36a99 ([b930c5c](https://github.com/droidrun/mobilerun-sdk-python/commit/b930c5c7a88db79fb2ed6685837ad2bd789c1911))
+
 ## [6.8.2](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.8.0...v6.8.2) (2026-12-22)
 
 
