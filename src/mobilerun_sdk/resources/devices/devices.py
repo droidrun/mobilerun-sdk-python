@@ -93,6 +93,14 @@ from .profile import (
 )
 from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import is_given, path_template, maybe_transform, strip_not_given, async_maybe_transform
+from .elements import (
+    ElementsResource,
+    AsyncElementsResource,
+    ElementsResourceWithRawResponse,
+    AsyncElementsResourceWithRawResponse,
+    ElementsResourceWithStreamingResponse,
+    AsyncElementsResourceWithStreamingResponse,
+)
 from .keyboard import (
     KeyboardResource,
     AsyncKeyboardResource,
@@ -228,6 +236,10 @@ class DevicesResource(SyncAPIResource):
     @cached_property
     def apps(self) -> AppsResource:
         return AppsResource(self._client)
+
+    @cached_property
+    def elements(self) -> ElementsResource:
+        return ElementsResource(self._client)
 
     @cached_property
     def esim(self) -> EsimResource:
@@ -1192,6 +1204,10 @@ class AsyncDevicesResource(AsyncAPIResource):
     @cached_property
     def apps(self) -> AsyncAppsResource:
         return AsyncAppsResource(self._client)
+
+    @cached_property
+    def elements(self) -> AsyncElementsResource:
+        return AsyncElementsResource(self._client)
 
     @cached_property
     def esim(self) -> AsyncEsimResource:
@@ -2214,6 +2230,10 @@ class DevicesResourceWithRawResponse:
         return AppsResourceWithRawResponse(self._devices.apps)
 
     @cached_property
+    def elements(self) -> ElementsResourceWithRawResponse:
+        return ElementsResourceWithRawResponse(self._devices.elements)
+
+    @cached_property
     def esim(self) -> EsimResourceWithRawResponse:
         return EsimResourceWithRawResponse(self._devices.esim)
 
@@ -2352,6 +2372,10 @@ class AsyncDevicesResourceWithRawResponse:
     @cached_property
     def apps(self) -> AsyncAppsResourceWithRawResponse:
         return AsyncAppsResourceWithRawResponse(self._devices.apps)
+
+    @cached_property
+    def elements(self) -> AsyncElementsResourceWithRawResponse:
+        return AsyncElementsResourceWithRawResponse(self._devices.elements)
 
     @cached_property
     def esim(self) -> AsyncEsimResourceWithRawResponse:
@@ -2494,6 +2518,10 @@ class DevicesResourceWithStreamingResponse:
         return AppsResourceWithStreamingResponse(self._devices.apps)
 
     @cached_property
+    def elements(self) -> ElementsResourceWithStreamingResponse:
+        return ElementsResourceWithStreamingResponse(self._devices.elements)
+
+    @cached_property
     def esim(self) -> EsimResourceWithStreamingResponse:
         return EsimResourceWithStreamingResponse(self._devices.esim)
 
@@ -2632,6 +2660,10 @@ class AsyncDevicesResourceWithStreamingResponse:
     @cached_property
     def apps(self) -> AsyncAppsResourceWithStreamingResponse:
         return AsyncAppsResourceWithStreamingResponse(self._devices.apps)
+
+    @cached_property
+    def elements(self) -> AsyncElementsResourceWithStreamingResponse:
+        return AsyncElementsResourceWithStreamingResponse(self._devices.elements)
 
     @cached_property
     def esim(self) -> AsyncEsimResourceWithStreamingResponse:

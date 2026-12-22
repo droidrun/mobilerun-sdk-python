@@ -70,6 +70,24 @@ Methods:
 - <code title="post /apps/{id}/mark-failed">client.apps.<a href="./src/mobilerun_sdk/resources/apps.py">mark_failed</a>(id) -> <a href="./src/mobilerun_sdk/types/app_mark_failed_response.py">AppMarkFailedResponse</a></code>
 - <code title="get /apps/storage-usage">client.apps.<a href="./src/mobilerun_sdk/resources/apps.py">storage_usage</a>() -> <a href="./src/mobilerun_sdk/types/app_storage_usage_response.py">AppStorageUsageResponse</a></code>
 
+# Commerce
+
+Types:
+
+```python
+from mobilerun_sdk.types import (
+    CommerceBalanceResponse,
+    CommerceCatalogResponse,
+    CommerceDevicesResponse,
+)
+```
+
+Methods:
+
+- <code title="get /commerce/balance">client.commerce.<a href="./src/mobilerun_sdk/resources/commerce.py">balance</a>() -> <a href="./src/mobilerun_sdk/types/commerce_balance_response.py">CommerceBalanceResponse</a></code>
+- <code title="get /commerce/catalog">client.commerce.<a href="./src/mobilerun_sdk/resources/commerce.py">catalog</a>(\*\*<a href="src/mobilerun_sdk/types/commerce_catalog_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/commerce_catalog_response.py">CommerceCatalogResponse</a></code>
+- <code title="get /commerce/devices">client.commerce.<a href="./src/mobilerun_sdk/resources/commerce.py">devices</a>() -> <a href="./src/mobilerun_sdk/types/commerce_devices_response.py">CommerceDevicesResponse</a></code>
+
 # Credentials
 
 Types:
@@ -284,6 +302,18 @@ Methods:
 - <code title="delete /devices/{deviceId}/apps/{packageName}/permissions/{permission}">client.devices.apps.<a href="./src/mobilerun_sdk/resources/devices/apps.py">revoke_permission</a>(permission, \*, device_id, package_name) -> None</code>
 - <code title="put /devices/{deviceId}/apps/{packageName}">client.devices.apps.<a href="./src/mobilerun_sdk/resources/devices/apps.py">start</a>(package_name, \*, device_id, \*\*<a href="src/mobilerun_sdk/types/devices/app_start_params.py">params</a>) -> None</code>
 - <code title="patch /devices/{deviceId}/apps/{packageName}">client.devices.apps.<a href="./src/mobilerun_sdk/resources/devices/apps.py">stop</a>(package_name, \*, device_id, \*\*<a href="src/mobilerun_sdk/types/devices/app_stop_params.py">params</a>) -> None</code>
+
+## Elements
+
+Types:
+
+```python
+from mobilerun_sdk.types.devices import ElementFindResult, ElementMatch
+```
+
+Methods:
+
+- <code title="post /devices/{deviceId}/elements/find">client.devices.elements.<a href="./src/mobilerun_sdk/resources/devices/elements.py">find</a>(device_id, \*\*<a href="src/mobilerun_sdk/types/devices/element_find_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/devices/element_find_result.py">ElementFindResult</a></code>
 
 ## Esim
 
@@ -1337,6 +1367,49 @@ Methods:
 - <code title="post /routines/{flowId}/batches/{batchId}/cancel">client.routines.batches.<a href="./src/mobilerun_sdk/resources/routines/batches.py">cancel</a>(batch_id, \*, flow_id) -> <a href="./src/mobilerun_sdk/types/routines/batch_cancel_response.py">BatchCancelResponse</a></code>
 - <code title="get /routines/{flowId}/batches/{batchId}/items">client.routines.batches.<a href="./src/mobilerun_sdk/resources/routines/batches.py">list_items</a>(batch_id, \*, flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/batch_list_items_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/batch_list_items_response.py">BatchListItemsResponse</a></code>
 - <code title="get /routines/{flowId}/batches/{batchId}/results">client.routines.batches.<a href="./src/mobilerun_sdk/resources/routines/batches.py">results</a>(batch_id, \*, flow_id) -> <a href="./src/mobilerun_sdk/types/routines/batch_item_with_result.py">JSONLDecoder[BatchItemWithResult]</a></code>
+
+## BatchSchedules
+
+Types:
+
+```python
+from mobilerun_sdk.types.routines import (
+    BatchSchedule,
+    BatchScheduleCronRule,
+    BatchScheduleOccurrence,
+    BatchScheduleOnceRule,
+    BatchScheduleRecurringRule,
+    BatchScheduleSummary,
+    BatchScheduleCreateResponse,
+    BatchScheduleRetrieveResponse,
+    BatchScheduleUpdateResponse,
+    BatchScheduleListResponse,
+)
+```
+
+Methods:
+
+- <code title="post /routines/{flowId}/batch-schedules">client.routines.batch_schedules.<a href="./src/mobilerun_sdk/resources/routines/batch_schedules/batch_schedules.py">create</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/batch_schedule_create_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/batch_schedule_create_response.py">BatchScheduleCreateResponse</a></code>
+- <code title="get /routines/{flowId}/batch-schedules/{scheduleId}">client.routines.batch_schedules.<a href="./src/mobilerun_sdk/resources/routines/batch_schedules/batch_schedules.py">retrieve</a>(schedule_id, \*, flow_id) -> <a href="./src/mobilerun_sdk/types/routines/batch_schedule_retrieve_response.py">BatchScheduleRetrieveResponse</a></code>
+- <code title="patch /routines/{flowId}/batch-schedules/{scheduleId}">client.routines.batch_schedules.<a href="./src/mobilerun_sdk/resources/routines/batch_schedules/batch_schedules.py">update</a>(schedule_id, \*, flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/batch_schedule_update_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/batch_schedule_update_response.py">BatchScheduleUpdateResponse</a></code>
+- <code title="get /routines/{flowId}/batch-schedules">client.routines.batch_schedules.<a href="./src/mobilerun_sdk/resources/routines/batch_schedules/batch_schedules.py">list</a>(flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/batch_schedule_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/batch_schedule_list_response.py">BatchScheduleListResponse</a></code>
+- <code title="delete /routines/{flowId}/batch-schedules/{scheduleId}">client.routines.batch_schedules.<a href="./src/mobilerun_sdk/resources/routines/batch_schedules/batch_schedules.py">delete</a>(schedule_id, \*, flow_id) -> None</code>
+
+### Occurrences
+
+Types:
+
+```python
+from mobilerun_sdk.types.routines.batch_schedules import (
+    OccurrenceUpdateResponse,
+    OccurrenceListResponse,
+)
+```
+
+Methods:
+
+- <code title="patch /routines/{flowId}/batch-schedules/{scheduleId}/occurrences/{occurrenceId}">client.routines.batch_schedules.occurrences.<a href="./src/mobilerun_sdk/resources/routines/batch_schedules/occurrences.py">update</a>(occurrence_id, \*, flow_id, schedule_id, \*\*<a href="src/mobilerun_sdk/types/routines/batch_schedules/occurrence_update_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/batch_schedules/occurrence_update_response.py">OccurrenceUpdateResponse</a></code>
+- <code title="get /routines/{flowId}/batch-schedules/{scheduleId}/occurrences">client.routines.batch_schedules.occurrences.<a href="./src/mobilerun_sdk/resources/routines/batch_schedules/occurrences.py">list</a>(schedule_id, \*, flow_id, \*\*<a href="src/mobilerun_sdk/types/routines/batch_schedules/occurrence_list_params.py">params</a>) -> <a href="./src/mobilerun_sdk/types/routines/batch_schedules/occurrence_list_response.py">OccurrenceListResponse</a></code>
 
 ## ScheduledRuns
 

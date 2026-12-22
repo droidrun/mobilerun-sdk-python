@@ -88,6 +88,14 @@ from .profile import (
     ProfileResourceWithStreamingResponse,
     AsyncProfileResourceWithStreamingResponse,
 )
+from .elements import (
+    ElementsResource,
+    AsyncElementsResource,
+    ElementsResourceWithRawResponse,
+    AsyncElementsResourceWithRawResponse,
+    ElementsResourceWithStreamingResponse,
+    AsyncElementsResourceWithStreamingResponse,
+)
 from .keyboard import (
     KeyboardResource,
     AsyncKeyboardResource,
@@ -196,6 +204,12 @@ __all__ = [
     "AsyncAppsResourceWithRawResponse",
     "AppsResourceWithStreamingResponse",
     "AsyncAppsResourceWithStreamingResponse",
+    "ElementsResource",
+    "AsyncElementsResource",
+    "ElementsResourceWithRawResponse",
+    "AsyncElementsResourceWithRawResponse",
+    "ElementsResourceWithStreamingResponse",
+    "AsyncElementsResourceWithStreamingResponse",
     "EsimResource",
     "AsyncEsimResource",
     "EsimResourceWithRawResponse",

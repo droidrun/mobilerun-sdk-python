@@ -98,7 +98,10 @@ from ..types.routines import (
     batch_create_params,
     action_create_params,
     action_replace_params,
+    batch_schedule_summary as __types_routines_batch_schedule_summary,
     delivery_update_params,
+    batch_schedule_create_params,
+    batch_schedule_update_params,
 )
 from ..types.webhooks import delivery_list_for_webhook_response as __types_webhooks_delivery_list_for_webhook_response
 from .._decoders.jsonl import JSONLDecoder
@@ -202,6 +205,7 @@ from ..types.compute.run_cancel_response import RunCancelResponse
 from ..types.connect.proxy_list_response import ProxyListResponse as ConnectProxyListResponse
 from ..types.connect.proxy_ping_response import ProxyPingResponse
 from ..types.device_fingerprint_response import DeviceFingerprintResponse
+from ..types.devices.element_find_result import ElementFindResult
 from ..types.mailbox_disconnect_response import MailboxDisconnectResponse
 from ..types.routines.run_abort_response import RunAbortResponse
 from ..types.agents.file_confirm_response import FileConfirmResponse
@@ -324,6 +328,7 @@ from ..types.connect.proxy_ensure_healthy_response import ProxyEnsureHealthyResp
 from ..types.credentials.package_list_all_response import PackageListAllResponse
 from ..types.device_retrieve_capabilities_response import DeviceRetrieveCapabilitiesResponse
 from ..types.devices.traffic_session_list_response import TrafficSessionListResponse
+from ..types.routines.batch_schedule_list_response import BatchScheduleListResponse
 from ..types.routines.state_list_versions_response import StateListVersionsResponse
 from ..types.agents.request_list_for_agent_response import RequestListForAgentResponse
 from ..types.connect.user_list_connections_response import UserListConnectionsResponse
@@ -340,11 +345,14 @@ from ..types.devices.action_overlay_visible_response import ActionOverlayVisible
 from ..types.devices.browser_execute_script_response import BrowserExecuteScriptResponse
 from ..types.devices.traffic_session_create_response import TrafficSessionCreateResponse
 from ..types.devices.traffic_session_delete_response import TrafficSessionDeleteResponse
+from ..types.routines.batch_schedule_create_response import BatchScheduleCreateResponse
+from ..types.routines.batch_schedule_update_response import BatchScheduleUpdateResponse
 from ..types.workflows.actions.service_list_response import ServiceListResponse
 from ..types.messages.conversation_mark_read_response import ConversationMarkReadResponse
 from ..types.compute.functions.version_create_response import VersionCreateResponse
 from ..types.credentials.packages.link_create_response import LinkCreateResponse
 from ..types.devices.traffic_session_retrieve_response import TrafficSessionRetrieveResponse
+from ..types.routines.batch_schedule_retrieve_response import BatchScheduleRetrieveResponse
 from ..types.webhooks.integration_list_targets_response import IntegrationListTargetsResponse
 from ..types.workflows.action_catalog_retrieve_response import ActionCatalogRetrieveResponse
 from ..types.agents.request_retrieve_by_session_response import RequestRetrieveBySessionResponse
@@ -358,6 +366,8 @@ from ..types.credentials.packages.credential_create_response import CredentialCr
 from ..types.credentials.packages.credential_delete_response import CredentialDeleteResponse
 from ..types.credentials.packages.credential_update_response import CredentialUpdateResponse
 from ..types.workflows.actions.service_list_methods_response import ServiceListMethodsResponse
+from ..types.routines.batch_schedules.occurrence_list_response import OccurrenceListResponse
+from ..types.routines.batch_schedules.occurrence_update_response import OccurrenceUpdateResponse
 from ..types.credentials.packages.credentials.field_create_response import FieldCreateResponse
 from ..types.credentials.packages.credentials.field_delete_response import FieldDeleteResponse
 from ..types.credentials.packages.credentials.field_update_response import FieldUpdateResponse
@@ -388,6 +398,7 @@ class MobilerunSDK:
         )
         self.ai = self.api.ai
         self.apps = AppManager(self.api)
+        self.commerce = self.api.commerce
         self.credentials = _SDKCredentials(self.api)
         self.devices = DeviceManager(self.api)
         self.stream_tokens = self.api.stream_tokens
@@ -4625,6 +4636,7 @@ class RoutineBatchManager:
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
+        schedule_id: str | Omit = omit,
         status: Literal["pending", "running", "suspended", "succeeded", "failed", "cancelled"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -4636,6 +4648,7 @@ class RoutineBatchManager:
                 self.flow_id,
                 page=page,
                 page_size=page_size,
+                schedule_id=schedule_id,
                 status=status,
                 extra_headers=extra_headers,
                 extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
@@ -4644,6 +4657,127 @@ class RoutineBatchManager:
             )
             return PagedObjectPage(
                 [RoutineBatch(self.api, self.flow_id, item.id, item, info_root="") for item in (__page.items or [])],
+                __page,
+                lambda: next_object_page(
+                    __page.pagination.page, __page.pagination.has_next, __page.pagination.pages, __number
+                ),
+                load,
+            )
+
+        return load(int(page) if isinstance(page, (int, float)) else None)
+
+
+class RoutineBatchScheduleManager:
+    def __init__(self, api: Mobilerun, flow_id: str) -> None:
+        self.api = api
+        self._flow_id = flow_id
+
+    @property
+    def flow_id(self) -> str:
+        return self._flow_id
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    def from_id(self, id: str) -> RoutineBatchSchedule:
+        return RoutineBatchSchedule(self.api, self.flow_id, id)
+
+    def get(
+        self,
+        id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> RoutineBatchSchedule:
+        info = self.api.routines.batch_schedules.retrieve(
+            id,
+            flow_id=self.flow_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return RoutineBatchSchedule(self.api, self.flow_id, id, info, info_root="data")
+
+    def create(
+        self,
+        *,
+        batch_template: batch_schedule_create_params.BatchTemplate,
+        name: str,
+        rules: Iterable[batch_schedule_create_params.Rule],
+        time_zone: str,
+        starting_deadline_seconds: int | Omit = omit,
+        suspend: bool | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> RoutineBatchSchedule:
+        """Saves a batch template and nominal start rules.
+
+        Coincident rules start one
+        batch. Occurrences are independent: after an outage or resume, every occurrence
+        within its starting deadline starts its own batch. Supports Idempotency-Key; a
+        replay returns the current schedule with the original 201 status.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        info = self.api.routines.batch_schedules.create(
+            self.flow_id,
+            batch_template=batch_template,
+            name=name,
+            rules=rules,
+            time_zone=time_zone,
+            starting_deadline_seconds=starting_deadline_seconds,
+            suspend=suspend,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        object = RoutineBatchSchedule(self.api, self.flow_id, info.data.id, info, owned=True, info_root="data")
+
+        return object
+
+    def list(
+        self,
+        *,
+        page: int | Omit = omit,
+        page_size: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> PagedObjectPage[RoutineBatchSchedule, BatchScheduleListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[RoutineBatchSchedule, BatchScheduleListResponse]:
+            __page = self.api.routines.batch_schedules.list(
+                self.flow_id,
+                page=page,
+                page_size=page_size,
+                extra_headers=extra_headers,
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
+                extra_body=extra_body,
+                timeout=timeout,
+            )
+            return PagedObjectPage(
+                [
+                    RoutineBatchSchedule(self.api, self.flow_id, item.id, item, info_root="")
+                    for item in (__page.items or [])
+                ],
                 __page,
                 lambda: next_object_page(
                     __page.pagination.page, __page.pagination.has_next, __page.pagination.pages, __number
@@ -6512,6 +6646,102 @@ class _DeviceApps:
         return None
 
 
+class _DeviceElements:
+    def __init__(self, api: Mobilerun, owner: Device) -> None:
+        self.api = api
+        self._owner = owner
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    def find(
+        self,
+        *,
+        id: str | Omit = omit,
+        any_contains: str | Omit = omit,
+        description: str | Omit = omit,
+        description_contains: str | Omit = omit,
+        index: int | Omit = omit,
+        limit: int | Omit = omit,
+        on_screen: bool | Omit = omit,
+        text: str | Omit = omit,
+        text_contains: str | Omit = omit,
+        wait_ms: int | Omit = omit,
+        x_device_display_id: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ElementFindResult:
+        """Find elements in the main accessibility tree using literal AND criteria.
+
+        Returns
+        pre-order matches and freshness metadata; optionally waits for at least one
+        match. Does not search the keyboard tree or prove occlusion.
+
+        Args:
+          id: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          any_contains: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          description: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          description_contains: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          index: Zero-based pre-order index among matches, after onScreen filtering where
+              applicable.
+
+          on_screen: Filter to valid bounds intersecting the screen and enclosing scroll containers.
+              Does not prove visibility or enabled state.
+
+          text: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          text_contains: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          wait_ms: Lookup budget including state reads. 0 means one read (at most 10 seconds);
+              positive values wait 250 ms between reads. The input acknowledgement is
+              separate.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = self.api.devices.elements.find(
+            self._owner.id,
+            id=id,
+            any_contains=any_contains,
+            description=description,
+            description_contains=description_contains,
+            index=index,
+            limit=limit,
+            on_screen=on_screen,
+            text=text,
+            text_contains=text_contains,
+            wait_ms=wait_ms,
+            x_device_display_id=x_device_display_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+
 class _DeviceEsimApn:
     def __init__(self, api: Mobilerun, owner: Device) -> None:
         self.api = api
@@ -7927,6 +8157,7 @@ class Device:
         owner = self
         self.actions = _DeviceActions(api, owner)
         self.apps = _DeviceApps(api, owner)
+        self.elements = _DeviceElements(api, owner)
         self.esim = _DeviceEsim(api, owner)
         self.files = _DeviceFiles(api, owner)
         self.keyboard = _DeviceKeyboard(api, owner)
@@ -13519,6 +13750,7 @@ class Routine:
         owner = self
         self.runs = _RoutineRuns(api, owner)
         self.batches = RoutineBatchManager(api, owner.id)
+        self.batch_schedules = RoutineBatchScheduleManager(api, owner.id)
         self.scheduled_runs = _RoutineScheduledRuns(api, owner)
         self.state = _RoutineState(api, owner)
         self.actions = _RoutineActions(api, owner)
@@ -14342,6 +14574,236 @@ class RoutineBatch:
         return result
 
     def __enter__(self) -> RoutineBatch:
+        return self
+
+    def __exit__(
+        self,
+        exc_type: Optional[builtins.type[BaseException]],
+        exc: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
+        return None
+
+
+class _RoutineBatchScheduleOccurrences:
+    def __init__(self, api: Mobilerun, owner: RoutineBatchSchedule) -> None:
+        self.api = api
+        self._owner = owner
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    def update(
+        self,
+        occurrence_id: str,
+        *,
+        status: Literal["planned", "paused", "skipped"],
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> OccurrenceUpdateResponse:
+        """
+        Only planned, paused or skipped occurrences within their starting deadline are
+        editable.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = self.api.routines.batch_schedules.occurrences.update(
+            occurrence_id,
+            flow_id=self._owner.flow_id,
+            schedule_id=self._owner.id,
+            status=status,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    def list(
+        self,
+        *,
+        page: int | Omit = omit,
+        page_size: int | Omit = omit,
+        status: Literal["upcoming", "all"] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> OccurrenceListResponse:
+        """Upcoming editable occurrences by default, ordered by nominal time.
+
+        Use
+        status=all for history.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = self.api.routines.batch_schedules.occurrences.list(
+            self._owner.id,
+            flow_id=self._owner.flow_id,
+            page=page,
+            page_size=page_size,
+            status=status,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+
+RoutineBatchScheduleInfo = Union[
+    BatchScheduleCreateResponse,
+    BatchScheduleRetrieveResponse,
+    __types_routines_batch_schedule_summary.BatchScheduleSummary,
+]
+
+
+class RoutineBatchSchedule:
+    def __init__(
+        self,
+        api: Mobilerun,
+        flow_id: str,
+        id: str,
+        info: Optional[RoutineBatchScheduleInfo] = None,
+        *,
+        owned: bool = False,
+        info_root: str = "data",
+    ) -> None:
+        self.api = api
+        self.id = id
+        self._flow_id = flow_id
+        self.info: Optional[RoutineBatchScheduleInfo] = info
+        self._info_root = info_root
+        self._owned = owned
+        owner = self
+        self.occurrences = _RoutineBatchScheduleOccurrences(api, owner)
+
+    @override
+    def __repr__(self) -> str:
+        fields = f", name={self.name!r}" if self.info is not None else ""
+        return f"{self.__class__.__name__}(id={self.id!r}{fields})"
+
+    @property
+    def flow_id(self) -> str:
+        return self._flow_id
+
+    def refresh(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BatchScheduleRetrieveResponse:
+        result = self.api.routines.batch_schedules.retrieve(
+            self.id,
+            flow_id=self.flow_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        self.info = result
+        self._info_root = "data"
+        return result
+
+    @property
+    def name(self) -> Union[str, None]:
+        """Reads the last response without making a request."""
+        return cast(Union[str, None], record_field(self.info, self._info_root, "name"))
+
+    def update(
+        self,
+        *,
+        batch_template: batch_schedule_update_params.BatchTemplate | Omit = omit,
+        name: str | Omit = omit,
+        rules: Iterable[batch_schedule_update_params.Rule] | Omit = omit,
+        starting_deadline_seconds: int | Omit = omit,
+        suspend: bool | Omit = omit,
+        time_zone: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> BatchScheduleUpdateResponse:
+        """
+        Rule changes materialise independent occurrences for the next 30 days, up to 50.
+        Retained times keep their pause or skip choices. Suspension pauses firing
+        without changing occurrences. Occurrences are independent: after an outage or
+        resume, every occurrence within its starting deadline starts its own batch.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = self.api.routines.batch_schedules.update(
+            self.id,
+            flow_id=self.flow_id,
+            batch_template=batch_template,
+            name=name,
+            rules=rules,
+            starting_deadline_seconds=starting_deadline_seconds,
+            suspend=suspend,
+            time_zone=time_zone,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    def delete(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> None:
+        """Stops future occurrences. Batches that already started keep running."""
+        self.api.routines.batch_schedules.delete(
+            self.id,
+            flow_id=self.flow_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return None
+
+    def __enter__(self) -> RoutineBatchSchedule:
         return self
 
     def __exit__(
@@ -15352,6 +15814,7 @@ RoutineFileListPage = PagedObjectPage[RoutineFile, RoutineFileListResponse]
 RoutineListPage = PagedObjectPage[Routine, RoutineListResponse]
 RoutineRunListPage = PagedObjectPage[RoutineRun, RoutinesRunListResponse]
 RoutineBatchListPage = PagedObjectPage[RoutineBatch, BatchListResponse]
+RoutineBatchScheduleListPage = PagedObjectPage[RoutineBatchSchedule, BatchScheduleListResponse]
 FileObjectListPage = PagedObjectPage[FileObject, TypesFileListResponse]
 AgentListPage = ObjectPage[Agent, __types_agent_list_response.AgentListResponse]
 AgentRequestListPage = ObjectPage[AgentRequest, RequestListResponse]

@@ -212,6 +212,7 @@ class TestBatches:
             flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             page=1,
             page_size=1,
+            schedule_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             status="pending",
         )
         assert_matches_type(BatchListResponse, batch, path=["response"])
@@ -613,6 +614,7 @@ class TestAsyncBatches:
             flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             page=1,
             page_size=1,
+            schedule_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             status="pending",
         )
         assert_matches_type(BatchListResponse, batch, path=["response"])

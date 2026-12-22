@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from .a11_y_node import A11YNode as A11YNode
+from .element_match import ElementMatch as ElementMatch
 from .app_list_params import AppListParams as AppListParams
 from .app_stop_params import AppStopParams as AppStopParams
 from .state_ui_params import StateUiParams as StateUiParams
@@ -21,6 +22,8 @@ from .file_list_response import FileListResponse as FileListResponse
 from .file_upload_params import FileUploadParams as FileUploadParams
 from .task_list_response import TaskListResponse as TaskListResponse
 from .action_swipe_params import ActionSwipeParams as ActionSwipeParams
+from .element_find_params import ElementFindParams as ElementFindParams
+from .element_find_result import ElementFindResult as ElementFindResult
 from .keyboard_key_params import KeyboardKeyParams as KeyboardKeyParams
 from .kiosk_enable_params import KioskEnableParams as KioskEnableParams
 from .language_set_params import LanguageSetParams as LanguageSetParams

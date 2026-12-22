@@ -96,6 +96,14 @@ from .proxies import (
     ProxiesResourceWithStreamingResponse,
     AsyncProxiesResourceWithStreamingResponse,
 )
+from .commerce import (
+    CommerceResource,
+    AsyncCommerceResource,
+    CommerceResourceWithRawResponse,
+    AsyncCommerceResourceWithRawResponse,
+    CommerceResourceWithStreamingResponse,
+    AsyncCommerceResourceWithStreamingResponse,
+)
 from .identity import (
     IdentityResource,
     AsyncIdentityResource,
@@ -198,6 +206,12 @@ __all__ = [
     "AsyncAppsResourceWithRawResponse",
     "AppsResourceWithStreamingResponse",
     "AsyncAppsResourceWithStreamingResponse",
+    "CommerceResource",
+    "AsyncCommerceResource",
+    "CommerceResourceWithRawResponse",
+    "AsyncCommerceResourceWithRawResponse",
+    "CommerceResourceWithStreamingResponse",
+    "AsyncCommerceResourceWithStreamingResponse",
     "CredentialsResource",
     "AsyncCredentialsResource",
     "CredentialsResourceWithRawResponse",
