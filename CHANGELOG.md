@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.8.2](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.8.0...v6.8.2) (2026-12-22)
+
+
+### Features
+
+* **sdk:** add schedules, commerce, element search ([0612316](https://github.com/droidrun/mobilerun-sdk-python/commit/0612316701e03570f347a5f6017722d17263725d))
+
+
+### Chores
+
+* release 6.8.2 ([0015434](https://github.com/droidrun/mobilerun-sdk-python/commit/0015434f1227870390c64258c0ebd47f01f38a11))
+* **sdk:** regenerate from 72eb436 ([238b8d3](https://github.com/droidrun/mobilerun-sdk-python/commit/238b8d35f0f2887effa94d98619575521e0f84d4))
+
 ## [6.8.0](https://github.com/droidrun/mobilerun-sdk-python/compare/v6.6.0...v6.8.0) (2026-12-19)
 
 
