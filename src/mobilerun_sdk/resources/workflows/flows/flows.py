@@ -556,11 +556,14 @@ class FlowsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FlowCapacityResponse:
         """
-        Counts enabled routines of the owner against the plan's `routines` grant.
-        Advisory; the write path decides.
+        Returns the environment routine limit and remaining capacity for this owner and
+        agent bucket, counting enabled and disabled non-deleted flows. Omit agentId (or
+        use unassigned) for the unassigned bucket. This is advisory; create and clone
+        enforce admission under a bucket lock.
 
         Args:
-          agent_id: Agent UUID or unassigned. Ignored for owner-wide capacity.
+          agent_id: Agent bucket UUID or unassigned. Omit on list to include every bucket; omit on
+              capacity for unassigned.
 
           extra_headers: Send extra headers
 
@@ -646,7 +649,7 @@ class FlowsResource(SyncAPIResource):
     def create_from_document(
         self,
         *,
-        document: object,
+        document: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -869,7 +872,7 @@ class FlowsResource(SyncAPIResource):
         self,
         flow_id: str,
         *,
-        document: object,
+        document: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1304,7 +1307,7 @@ class FlowsResource(SyncAPIResource):
     def validate_document(
         self,
         *,
-        document: object,
+        document: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1896,11 +1899,14 @@ class AsyncFlowsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FlowCapacityResponse:
         """
-        Counts enabled routines of the owner against the plan's `routines` grant.
-        Advisory; the write path decides.
+        Returns the environment routine limit and remaining capacity for this owner and
+        agent bucket, counting enabled and disabled non-deleted flows. Omit agentId (or
+        use unassigned) for the unassigned bucket. This is advisory; create and clone
+        enforce admission under a bucket lock.
 
         Args:
-          agent_id: Agent UUID or unassigned. Ignored for owner-wide capacity.
+          agent_id: Agent bucket UUID or unassigned. Omit on list to include every bucket; omit on
+              capacity for unassigned.
 
           extra_headers: Send extra headers
 
@@ -1986,7 +1992,7 @@ class AsyncFlowsResource(AsyncAPIResource):
     async def create_from_document(
         self,
         *,
-        document: object,
+        document: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -2213,7 +2219,7 @@ class AsyncFlowsResource(AsyncAPIResource):
         self,
         flow_id: str,
         *,
-        document: object,
+        document: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -2650,7 +2656,7 @@ class AsyncFlowsResource(AsyncAPIResource):
     async def validate_document(
         self,
         *,
-        document: object,
+        document: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,

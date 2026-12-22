@@ -46,9 +46,6 @@ class DeviceListParams(TypedDict, total=False):
 
     provider_id: Annotated[str, PropertyInfo(alias="providerId")]
 
-    region: str
-    """Filter by hardware region."""
-
     search: str
     """
     Case-insensitive search: matches devices whose name contains the term or whose

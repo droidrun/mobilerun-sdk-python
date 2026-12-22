@@ -36,7 +36,7 @@ class TestRoutines:
     @parametrize
     def test_method_create(self, client: Mobilerun) -> None:
         routine = client.routines.create(
-            name="Daily report",
+            name="x",
         )
         assert_matches_type(RoutineCreateResponse, routine, path=["response"])
 
@@ -44,7 +44,7 @@ class TestRoutines:
     @parametrize
     def test_method_create_with_all_params(self, client: Mobilerun) -> None:
         routine = client.routines.create(
-            name="Daily report",
+            name="x",
             actions=[
                 {
                     "action_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -111,7 +111,7 @@ class TestRoutines:
                 },
                 "timezone": "timezone",
             },
-            trigger_id="3f2b8c4e-5a1d-4e6f-9b7a-2c1d0e9f8a7b",
+            trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
         assert_matches_type(RoutineCreateResponse, routine, path=["response"])
 
@@ -119,7 +119,7 @@ class TestRoutines:
     @parametrize
     def test_raw_response_create(self, client: Mobilerun) -> None:
         response = client.routines.with_raw_response.create(
-            name="Daily report",
+            name="x",
         )
 
         assert response.is_closed is True
@@ -131,7 +131,7 @@ class TestRoutines:
     @parametrize
     def test_streaming_response_create(self, client: Mobilerun) -> None:
         with client.routines.with_streaming_response.create(
-            name="Daily report",
+            name="x",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -1042,7 +1042,7 @@ class TestAsyncRoutines:
     @parametrize
     async def test_method_create(self, async_client: AsyncMobilerun) -> None:
         routine = await async_client.routines.create(
-            name="Daily report",
+            name="x",
         )
         assert_matches_type(RoutineCreateResponse, routine, path=["response"])
 
@@ -1050,7 +1050,7 @@ class TestAsyncRoutines:
     @parametrize
     async def test_method_create_with_all_params(self, async_client: AsyncMobilerun) -> None:
         routine = await async_client.routines.create(
-            name="Daily report",
+            name="x",
             actions=[
                 {
                     "action_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -1117,7 +1117,7 @@ class TestAsyncRoutines:
                 },
                 "timezone": "timezone",
             },
-            trigger_id="3f2b8c4e-5a1d-4e6f-9b7a-2c1d0e9f8a7b",
+            trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
         assert_matches_type(RoutineCreateResponse, routine, path=["response"])
 
@@ -1125,7 +1125,7 @@ class TestAsyncRoutines:
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncMobilerun) -> None:
         response = await async_client.routines.with_raw_response.create(
-            name="Daily report",
+            name="x",
         )
 
         assert response.is_closed is True
@@ -1137,7 +1137,7 @@ class TestAsyncRoutines:
     @parametrize
     async def test_streaming_response_create(self, async_client: AsyncMobilerun) -> None:
         async with async_client.routines.with_streaming_response.create(
-            name="Daily report",
+            name="x",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"

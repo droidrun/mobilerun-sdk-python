@@ -586,9 +586,9 @@ class ProxiesResource(SyncAPIResource):
         Answers whether new connections through the proxy are allowed right now, by the
         same check the gateway applies to a SOCKS5 connection. A proxy that is not
         billed by prepaid traffic is always usable. The balance of a prepaid proxy is
-        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`). When the
-        balance cannot be read, the quota endpoint returns `usable: true` with
-        `BALANCE_UNAVAILABLE`. The gateway may still refuse the connection.
+        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`); while it
+        cannot be read yet the proxy is reported usable with reason
+        `BALANCE_UNAVAILABLE`, so callers can fail open.
 
         Args:
           extra_headers: Send extra headers
@@ -1209,9 +1209,9 @@ class AsyncProxiesResource(AsyncAPIResource):
         Answers whether new connections through the proxy are allowed right now, by the
         same check the gateway applies to a SOCKS5 connection. A proxy that is not
         billed by prepaid traffic is always usable. The balance of a prepaid proxy is
-        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`). When the
-        balance cannot be read, the quota endpoint returns `usable: true` with
-        `BALANCE_UNAVAILABLE`. The gateway may still refuse the connection.
+        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`); while it
+        cannot be read yet the proxy is reported usable with reason
+        `BALANCE_UNAVAILABLE`, so callers can fail open.
 
         Args:
           extra_headers: Send extra headers

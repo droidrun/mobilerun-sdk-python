@@ -35,7 +35,7 @@ class ItemField(BaseModel):
         "cc_name",
     ] = FieldInfo(alias="fieldType")
 
-    value: Optional[str] = None
+    value: str
 
 
 class ItemLinkUnionMember0FieldMap(BaseModel):

@@ -15,11 +15,15 @@ __all__ = [
     "DataArtifactFile",
     "DataArtifactFileAttachedTo",
     "DataDelivery",
+    "DataFile",
+    "DataFileFile",
+    "DataFileFileAttachedTo",
     "DataProgress",
     "DataProgressStep",
     "DataRecording",
     "DataRepair",
     "DataRepairVerdict",
+    "DataScreenshot",
 ]
 
 
@@ -84,7 +88,8 @@ class DataArtifact(BaseModel):
     or a file files-api no longer returns).
     """
 
-    file_id: str = FieldInfo(alias="fileId")
+    file_id: Optional[str] = FieldInfo(alias="fileId", default=None)
+    """Null for a legacy screenshot that has no files-api File; use screenshotId."""
 
     kind: str
     """The producer's role for the file: `output`, `screenshot`, `recording` or `log`.
@@ -92,15 +97,11 @@ class DataArtifact(BaseModel):
     A kind added later is returned as it came.
     """
 
+    screenshot_id: Optional[str] = FieldInfo(alias="screenshotId", default=None)
+    """Legacy screenshot id. Null for every files-api artifact."""
+
     step_id: Optional[str] = FieldInfo(alias="stepId", default=None)
     """The step that produced the file; null when that step has no stored row."""
-
-    step_index: Optional[int] = FieldInfo(alias="stepIndex", default=None)
-    """
-    Index of the top-level entry in progress.steps whose step produced the file
-    (steps inside a loop report the loop's index); null for outputs without an
-    origin step.
-    """
 
 
 class DataDelivery(BaseModel):
@@ -123,6 +124,79 @@ class DataDelivery(BaseModel):
     step_index: Optional[int] = FieldInfo(alias="stepIndex", default=None)
 
     web_url: Optional[str] = FieldInfo(alias="webUrl", default=None)
+
+
+class DataFileFileAttachedTo(BaseModel):
+    id: str
+
+    type: str
+
+
+class DataFileFile(BaseModel):
+    """The stored file as files-api describes it.
+
+    Null when there is no files-api file for this entry (an older entry without one, or a file files-api no longer returns).
+    """
+
+    id: str
+
+    attached_to: Optional[DataFileFileAttachedTo] = FieldInfo(alias="attachedTo", default=None)
+
+    billed: bool
+
+    created_at: datetime = FieldInfo(alias="createdAt")
+
+    created_by: Optional[str] = FieldInfo(alias="createdBy", default=None)
+
+    deletable: bool
+    """Whether the owner may delete this File through DELETE /files/{id}"""
+
+    deleted_at: Optional[datetime] = FieldInfo(alias="deletedAt", default=None)
+
+    delete_reason: Optional[Literal["expired", "user", "resource", "abandoned"]] = FieldInfo(
+        alias="deleteReason", default=None
+    )
+
+    expires_at: Optional[datetime] = FieldInfo(alias="expiresAt", default=None)
+
+    filename: str
+
+    md5: Optional[str] = None
+
+    mime_type: str = FieldInfo(alias="mimeType")
+
+    purpose: str
+    """Purpose name, see the purposes list."""
+
+    sha256: Optional[str] = None
+
+    size_bytes: float = FieldInfo(alias="sizeBytes")
+
+    source: Literal["user", "agent", "workflow", "system"]
+
+    status: Literal["pending", "ready", "deleting", "deleted"]
+
+    url: str
+
+
+class DataFile(BaseModel):
+    file: Optional[DataFileFile] = None
+    """The stored file as files-api describes it.
+
+    Null when there is no files-api file for this entry (an older entry without one,
+    or a file files-api no longer returns).
+    """
+
+    file_id: str = FieldInfo(alias="fileId")
+
+    filename: str
+    """Deprecated: use file.filename."""
+
+    mime_type: str = FieldInfo(alias="mimeType")
+    """Deprecated: use file.mimeType."""
+
+    size_bytes: int = FieldInfo(alias="sizeBytes")
+    """Deprecated: use file.sizeBytes."""
 
 
 class DataProgressStep(BaseModel):
@@ -220,6 +294,24 @@ class DataRepair(BaseModel):
     verdict: Optional[DataRepairVerdict] = None
 
 
+class DataScreenshot(BaseModel):
+    id: str
+
+    captured_at: Optional[datetime] = FieldInfo(alias="capturedAt", default=None)
+
+    iteration_index: int = FieldInfo(alias="iterationIndex")
+
+    mime_type: str = FieldInfo(alias="mimeType")
+
+    seq: int
+
+    source: Literal["task", "agent", "recording"]
+
+    step_index: int = FieldInfo(alias="stepIndex")
+
+    step_name: str = FieldInfo(alias="stepName")
+
+
 class Data(BaseModel):
     id: str
 
@@ -230,8 +322,11 @@ class Data(BaseModel):
 
     artifacts: List[DataArtifact]
     """
-    Every File of this run, ordered by origin step then insertion, with its producer
-    kind.
+    Every file of this run: the files the steps produced, the uploads and agent
+    outputs of runs from before artifacts (`output`, no `stepId`, listed once), and
+    the legacy screenshots of runs that stored them before screenshots became Files.
+    Those come after the other artifacts in the order of `files`; screenshots follow
+    in capture order.
     """
 
     batch_id: Optional[str] = FieldInfo(alias="batchId", default=None)
@@ -264,6 +359,14 @@ class Data(BaseModel):
     error: Optional[str] = None
 
     event_id: Optional[str] = FieldInfo(alias="eventId", default=None)
+
+    files: List[DataFile]
+    """Deprecated: use artifacts.
+
+    Files produced by files.upload steps, plus files an agent.run step reported on
+    its terminal response (agent-created output or a workflow upload minted during
+    the turn); derived server-side at read time.
+    """
 
     finished_at: Optional[datetime] = FieldInfo(alias="finishedAt", default=None)
 
@@ -299,6 +402,13 @@ class Data(BaseModel):
     """
 
     repair: Optional[DataRepair] = None
+
+    screenshots: List[DataScreenshot]
+    """Deprecated: use artifacts.
+
+    Compatibility projection of legacy screenshots and screenshot artifacts, ordered
+    by seq. Use artifacts for File metadata. Image bytes are never returned here.
+    """
 
     started_at: Optional[datetime] = FieldInfo(alias="startedAt", default=None)
     """When the execution started running.

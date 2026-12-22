@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing_extensions import Literal, Annotated, TypedDict
+from typing_extensions import Annotated, TypedDict
 
 from .._utils import PropertyInfo
 
@@ -13,6 +13,3 @@ class CredentialListParams(TypedDict, total=False):
     page: int
 
     page_size: Annotated[int, PropertyInfo(alias="pageSize")]
-
-    values: Literal["true", "false"]
-    """Set false to omit field values."""

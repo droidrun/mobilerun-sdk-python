@@ -108,7 +108,7 @@ class TestExecutions:
                 page_size=1,
                 per_flow=1,
                 search="x",
-                status=["pending"],
+                status="pending",
                 to=parse_datetime("2019-12-27T18:11:19.117Z"),
                 trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             )
@@ -201,8 +201,6 @@ class TestExecutions:
             execution = client.workflows.executions.get_metrics(
                 flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 from_=parse_datetime("2019-12-27T18:11:19.117Z"),
-                interval="day",
-                timezone="timezone",
                 to=parse_datetime("2019-12-27T18:11:19.117Z"),
                 trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             )
@@ -322,7 +320,7 @@ class TestAsyncExecutions:
                 page_size=1,
                 per_flow=1,
                 search="x",
-                status=["pending"],
+                status="pending",
                 to=parse_datetime("2019-12-27T18:11:19.117Z"),
                 trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             )
@@ -415,8 +413,6 @@ class TestAsyncExecutions:
             execution = await async_client.workflows.executions.get_metrics(
                 flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 from_=parse_datetime("2019-12-27T18:11:19.117Z"),
-                interval="day",
-                timezone="timezone",
                 to=parse_datetime("2019-12-27T18:11:19.117Z"),
                 trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             )

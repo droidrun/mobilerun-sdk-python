@@ -12,4 +12,7 @@ __all__ = ["RoutineCapacityParams"]
 
 class RoutineCapacityParams(TypedDict, total=False):
     agent_id: Annotated[Union[str, Literal["unassigned"]], PropertyInfo(alias="agentId")]
-    """Agent UUID or unassigned. Ignored for owner-wide capacity."""
+    """Agent bucket UUID or unassigned.
+
+    Omit on list to include every bucket; omit on capacity for unassigned.
+    """

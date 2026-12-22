@@ -108,8 +108,6 @@ class Data(BaseModel):
     artifact. Final once the run ended.
     """
 
-    bindings: Optional[Dict[str, Union[str, List[str]]]] = None
-
     device_id: Optional[str] = FieldInfo(alias="deviceId", default=None)
 
     duration_ms: Optional[int] = FieldInfo(alias="durationMs", default=None)

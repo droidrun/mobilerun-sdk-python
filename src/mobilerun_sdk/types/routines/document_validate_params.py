@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, TypedDict
+from typing_extensions import TypedDict
 
 __all__ = ["DocumentValidateParams"]
 
 
 class DocumentValidateParams(TypedDict, total=False):
-    document: Required[object]
+    document: object
     """Routine document; format at GET /flows/document-schema"""

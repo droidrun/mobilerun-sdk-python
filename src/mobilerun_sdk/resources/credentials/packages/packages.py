@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing_extensions import Literal
-
 import httpx
 
 from .links import (
@@ -14,7 +12,7 @@ from .links import (
     LinksResourceWithStreamingResponse,
     AsyncLinksResourceWithStreamingResponse,
 )
-from ...._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ...._types import Body, Query, Headers, NotGiven, not_given
 from ...._utils import path_template, maybe_transform, async_maybe_transform
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
@@ -25,7 +23,7 @@ from ...._response import (
     async_to_streamed_response_wrapper,
 )
 from ...._base_client import make_request_options
-from ....types.credentials import package_list_params, package_create_params
+from ....types.credentials import package_create_params
 from .credentials.credentials import (
     CredentialsResource,
     AsyncCredentialsResource,
@@ -114,22 +112,6 @@ class PackagesResource(SyncAPIResource):
         self,
         package_name: str,
         *,
-        credential_name: str | Omit = omit,
-        field_type: Literal[
-            "email",
-            "username",
-            "password",
-            "api_token",
-            "phone_number",
-            "two_factor_secret",
-            "backup_codes",
-            "cc_number",
-            "cc_exp",
-            "cc_csc",
-            "cc_name",
-        ]
-        | Omit = omit,
-        values: Literal["true", "false"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -137,18 +119,12 @@ class PackagesResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PackageListResponse:
-        """By default, returns all credentials in this package with native values.
+        """Returns all credentials stored under the given `packageName`.
 
-        Filter
-        by credentialName and optionally fieldType. Unknown names return an empty list.
-        Linked credentials always have empty fields. Use values=false to list native
-        fields without values.
+        Each credential
+        includes its name, secret path, and the list of fields it holds.
 
         Args:
-          field_type: Requires credentialName. Missing fields return [].
-
-          values: Set false to omit field values.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -162,18 +138,7 @@ class PackagesResource(SyncAPIResource):
         return self._get(
             path_template("/credentials/packages/{package_name}", package_name=package_name),
             options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                query=maybe_transform(
-                    {
-                        "credential_name": credential_name,
-                        "field_type": field_type,
-                        "values": values,
-                    },
-                    package_list_params.PackageListParams,
-                ),
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=PackageListResponse,
         )
@@ -275,22 +240,6 @@ class AsyncPackagesResource(AsyncAPIResource):
         self,
         package_name: str,
         *,
-        credential_name: str | Omit = omit,
-        field_type: Literal[
-            "email",
-            "username",
-            "password",
-            "api_token",
-            "phone_number",
-            "two_factor_secret",
-            "backup_codes",
-            "cc_number",
-            "cc_exp",
-            "cc_csc",
-            "cc_name",
-        ]
-        | Omit = omit,
-        values: Literal["true", "false"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -298,18 +247,12 @@ class AsyncPackagesResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PackageListResponse:
-        """By default, returns all credentials in this package with native values.
+        """Returns all credentials stored under the given `packageName`.
 
-        Filter
-        by credentialName and optionally fieldType. Unknown names return an empty list.
-        Linked credentials always have empty fields. Use values=false to list native
-        fields without values.
+        Each credential
+        includes its name, secret path, and the list of fields it holds.
 
         Args:
-          field_type: Requires credentialName. Missing fields return [].
-
-          values: Set false to omit field values.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -323,18 +266,7 @@ class AsyncPackagesResource(AsyncAPIResource):
         return await self._get(
             path_template("/credentials/packages/{package_name}", package_name=package_name),
             options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                query=await async_maybe_transform(
-                    {
-                        "credential_name": credential_name,
-                        "field_type": field_type,
-                        "values": values,
-                    },
-                    package_list_params.PackageListParams,
-                ),
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=PackageListResponse,
         )

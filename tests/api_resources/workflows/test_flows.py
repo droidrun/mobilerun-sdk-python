@@ -47,7 +47,7 @@ class TestFlows:
     def test_method_create(self, client: Mobilerun) -> None:
         with pytest.warns(DeprecationWarning):
             flow = client.workflows.flows.create(
-                name="Daily report",
+                name="x",
             )
 
         assert_matches_type(FlowCreateResponse, flow, path=["response"])
@@ -57,7 +57,7 @@ class TestFlows:
     def test_method_create_with_all_params(self, client: Mobilerun) -> None:
         with pytest.warns(DeprecationWarning):
             flow = client.workflows.flows.create(
-                name="Daily report",
+                name="x",
                 actions=[
                     {
                         "action_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -124,7 +124,7 @@ class TestFlows:
                     },
                     "timezone": "timezone",
                 },
-                trigger_id="3f2b8c4e-5a1d-4e6f-9b7a-2c1d0e9f8a7b",
+                trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             )
 
         assert_matches_type(FlowCreateResponse, flow, path=["response"])
@@ -134,7 +134,7 @@ class TestFlows:
     def test_raw_response_create(self, client: Mobilerun) -> None:
         with pytest.warns(DeprecationWarning):
             response = client.workflows.flows.with_raw_response.create(
-                name="Daily report",
+                name="x",
             )
 
         assert response.is_closed is True
@@ -147,7 +147,7 @@ class TestFlows:
     def test_streaming_response_create(self, client: Mobilerun) -> None:
         with pytest.warns(DeprecationWarning):
             with client.workflows.flows.with_streaming_response.create(
-                name="Daily report",
+                name="x",
             ) as response:
                 assert not response.is_closed
                 assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -585,40 +585,16 @@ class TestFlows:
     @parametrize
     def test_method_create_from_document(self, client: Mobilerun) -> None:
         with pytest.warns(DeprecationWarning):
+            flow = client.workflows.flows.create_from_document()
+
+        assert_matches_type(FlowCreateFromDocumentResponse, flow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_create_from_document_with_all_params(self, client: Mobilerun) -> None:
+        with pytest.warns(DeprecationWarning):
             flow = client.workflows.flows.create_from_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
+                document={},
             )
 
         assert_matches_type(FlowCreateFromDocumentResponse, flow, path=["response"])
@@ -627,41 +603,7 @@ class TestFlows:
     @parametrize
     def test_raw_response_create_from_document(self, client: Mobilerun) -> None:
         with pytest.warns(DeprecationWarning):
-            response = client.workflows.flows.with_raw_response.create_from_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
-            )
+            response = client.workflows.flows.with_raw_response.create_from_document()
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -672,41 +614,7 @@ class TestFlows:
     @parametrize
     def test_streaming_response_create_from_document(self, client: Mobilerun) -> None:
         with pytest.warns(DeprecationWarning):
-            with client.workflows.flows.with_streaming_response.create_from_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
-            ) as response:
+            with client.workflows.flows.with_streaming_response.create_from_document() as response:
                 assert not response.is_closed
                 assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
@@ -915,39 +823,17 @@ class TestFlows:
         with pytest.warns(DeprecationWarning):
             flow = client.workflows.flows.replace_document(
                 flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
+            )
+
+        assert_matches_type(FlowReplaceDocumentResponse, flow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_replace_document_with_all_params(self, client: Mobilerun) -> None:
+        with pytest.warns(DeprecationWarning):
+            flow = client.workflows.flows.replace_document(
+                flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                document={},
             )
 
         assert_matches_type(FlowReplaceDocumentResponse, flow, path=["response"])
@@ -958,39 +844,6 @@ class TestFlows:
         with pytest.warns(DeprecationWarning):
             response = client.workflows.flows.with_raw_response.replace_document(
                 flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
             )
 
         assert response.is_closed is True
@@ -1004,39 +857,6 @@ class TestFlows:
         with pytest.warns(DeprecationWarning):
             with client.workflows.flows.with_streaming_response.replace_document(
                 flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
             ) as response:
                 assert not response.is_closed
                 assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -1053,39 +873,6 @@ class TestFlows:
             with pytest.raises(ValueError, match=r"Expected a non-empty value for `flow_id` but received ''"):
                 client.workflows.flows.with_raw_response.replace_document(
                     flow_id="",
-                    document={
-                        "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                        "name": "Save a note as a file",
-                        "on": {
-                            "custom": {
-                                "inputs": {
-                                    "properties": {"text": {"type": "string"}},
-                                    "required": ["text"],
-                                    "type": "object",
-                                }
-                            }
-                        },
-                        "steps": [
-                            {
-                                "id": "save",
-                                "uses": "files.upload",
-                                "with": {
-                                    "content": "{{event.payload.text}}",
-                                    "filename": "note.txt",
-                                    "mimeType": "text/plain",
-                                },
-                            },
-                            {
-                                "id": "notify",
-                                "uses": "webhooks.send",
-                                "with": {
-                                    "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                    "endpointId": "00000000-0000-0000-0000-000000000000",
-                                },
-                            },
-                        ],
-                        "version": 1,
-                    },
                 )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -1626,40 +1413,16 @@ class TestFlows:
     @parametrize
     def test_method_validate_document(self, client: Mobilerun) -> None:
         with pytest.warns(DeprecationWarning):
+            flow = client.workflows.flows.validate_document()
+
+        assert_matches_type(FlowValidateDocumentResponse, flow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_validate_document_with_all_params(self, client: Mobilerun) -> None:
+        with pytest.warns(DeprecationWarning):
             flow = client.workflows.flows.validate_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
+                document={},
             )
 
         assert_matches_type(FlowValidateDocumentResponse, flow, path=["response"])
@@ -1668,41 +1431,7 @@ class TestFlows:
     @parametrize
     def test_raw_response_validate_document(self, client: Mobilerun) -> None:
         with pytest.warns(DeprecationWarning):
-            response = client.workflows.flows.with_raw_response.validate_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
-            )
+            response = client.workflows.flows.with_raw_response.validate_document()
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -1713,41 +1442,7 @@ class TestFlows:
     @parametrize
     def test_streaming_response_validate_document(self, client: Mobilerun) -> None:
         with pytest.warns(DeprecationWarning):
-            with client.workflows.flows.with_streaming_response.validate_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
-            ) as response:
+            with client.workflows.flows.with_streaming_response.validate_document() as response:
                 assert not response.is_closed
                 assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
@@ -1831,7 +1526,7 @@ class TestAsyncFlows:
     async def test_method_create(self, async_client: AsyncMobilerun) -> None:
         with pytest.warns(DeprecationWarning):
             flow = await async_client.workflows.flows.create(
-                name="Daily report",
+                name="x",
             )
 
         assert_matches_type(FlowCreateResponse, flow, path=["response"])
@@ -1841,7 +1536,7 @@ class TestAsyncFlows:
     async def test_method_create_with_all_params(self, async_client: AsyncMobilerun) -> None:
         with pytest.warns(DeprecationWarning):
             flow = await async_client.workflows.flows.create(
-                name="Daily report",
+                name="x",
                 actions=[
                     {
                         "action_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -1908,7 +1603,7 @@ class TestAsyncFlows:
                     },
                     "timezone": "timezone",
                 },
-                trigger_id="3f2b8c4e-5a1d-4e6f-9b7a-2c1d0e9f8a7b",
+                trigger_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             )
 
         assert_matches_type(FlowCreateResponse, flow, path=["response"])
@@ -1918,7 +1613,7 @@ class TestAsyncFlows:
     async def test_raw_response_create(self, async_client: AsyncMobilerun) -> None:
         with pytest.warns(DeprecationWarning):
             response = await async_client.workflows.flows.with_raw_response.create(
-                name="Daily report",
+                name="x",
             )
 
         assert response.is_closed is True
@@ -1931,7 +1626,7 @@ class TestAsyncFlows:
     async def test_streaming_response_create(self, async_client: AsyncMobilerun) -> None:
         with pytest.warns(DeprecationWarning):
             async with async_client.workflows.flows.with_streaming_response.create(
-                name="Daily report",
+                name="x",
             ) as response:
                 assert not response.is_closed
                 assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -2369,40 +2064,16 @@ class TestAsyncFlows:
     @parametrize
     async def test_method_create_from_document(self, async_client: AsyncMobilerun) -> None:
         with pytest.warns(DeprecationWarning):
+            flow = await async_client.workflows.flows.create_from_document()
+
+        assert_matches_type(FlowCreateFromDocumentResponse, flow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_create_from_document_with_all_params(self, async_client: AsyncMobilerun) -> None:
+        with pytest.warns(DeprecationWarning):
             flow = await async_client.workflows.flows.create_from_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
+                document={},
             )
 
         assert_matches_type(FlowCreateFromDocumentResponse, flow, path=["response"])
@@ -2411,41 +2082,7 @@ class TestAsyncFlows:
     @parametrize
     async def test_raw_response_create_from_document(self, async_client: AsyncMobilerun) -> None:
         with pytest.warns(DeprecationWarning):
-            response = await async_client.workflows.flows.with_raw_response.create_from_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
-            )
+            response = await async_client.workflows.flows.with_raw_response.create_from_document()
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -2456,41 +2093,7 @@ class TestAsyncFlows:
     @parametrize
     async def test_streaming_response_create_from_document(self, async_client: AsyncMobilerun) -> None:
         with pytest.warns(DeprecationWarning):
-            async with async_client.workflows.flows.with_streaming_response.create_from_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
-            ) as response:
+            async with async_client.workflows.flows.with_streaming_response.create_from_document() as response:
                 assert not response.is_closed
                 assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
@@ -2699,39 +2302,17 @@ class TestAsyncFlows:
         with pytest.warns(DeprecationWarning):
             flow = await async_client.workflows.flows.replace_document(
                 flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
+            )
+
+        assert_matches_type(FlowReplaceDocumentResponse, flow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_replace_document_with_all_params(self, async_client: AsyncMobilerun) -> None:
+        with pytest.warns(DeprecationWarning):
+            flow = await async_client.workflows.flows.replace_document(
+                flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                document={},
             )
 
         assert_matches_type(FlowReplaceDocumentResponse, flow, path=["response"])
@@ -2742,39 +2323,6 @@ class TestAsyncFlows:
         with pytest.warns(DeprecationWarning):
             response = await async_client.workflows.flows.with_raw_response.replace_document(
                 flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
             )
 
         assert response.is_closed is True
@@ -2788,39 +2336,6 @@ class TestAsyncFlows:
         with pytest.warns(DeprecationWarning):
             async with async_client.workflows.flows.with_streaming_response.replace_document(
                 flow_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
             ) as response:
                 assert not response.is_closed
                 assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -2837,39 +2352,6 @@ class TestAsyncFlows:
             with pytest.raises(ValueError, match=r"Expected a non-empty value for `flow_id` but received ''"):
                 await async_client.workflows.flows.with_raw_response.replace_document(
                     flow_id="",
-                    document={
-                        "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                        "name": "Save a note as a file",
-                        "on": {
-                            "custom": {
-                                "inputs": {
-                                    "properties": {"text": {"type": "string"}},
-                                    "required": ["text"],
-                                    "type": "object",
-                                }
-                            }
-                        },
-                        "steps": [
-                            {
-                                "id": "save",
-                                "uses": "files.upload",
-                                "with": {
-                                    "content": "{{event.payload.text}}",
-                                    "filename": "note.txt",
-                                    "mimeType": "text/plain",
-                                },
-                            },
-                            {
-                                "id": "notify",
-                                "uses": "webhooks.send",
-                                "with": {
-                                    "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                    "endpointId": "00000000-0000-0000-0000-000000000000",
-                                },
-                            },
-                        ],
-                        "version": 1,
-                    },
                 )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -3410,40 +2892,16 @@ class TestAsyncFlows:
     @parametrize
     async def test_method_validate_document(self, async_client: AsyncMobilerun) -> None:
         with pytest.warns(DeprecationWarning):
+            flow = await async_client.workflows.flows.validate_document()
+
+        assert_matches_type(FlowValidateDocumentResponse, flow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_validate_document_with_all_params(self, async_client: AsyncMobilerun) -> None:
+        with pytest.warns(DeprecationWarning):
             flow = await async_client.workflows.flows.validate_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
+                document={},
             )
 
         assert_matches_type(FlowValidateDocumentResponse, flow, path=["response"])
@@ -3452,41 +2910,7 @@ class TestAsyncFlows:
     @parametrize
     async def test_raw_response_validate_document(self, async_client: AsyncMobilerun) -> None:
         with pytest.warns(DeprecationWarning):
-            response = await async_client.workflows.flows.with_raw_response.validate_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
-            )
+            response = await async_client.workflows.flows.with_raw_response.validate_document()
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -3497,41 +2921,7 @@ class TestAsyncFlows:
     @parametrize
     async def test_streaming_response_validate_document(self, async_client: AsyncMobilerun) -> None:
         with pytest.warns(DeprecationWarning):
-            async with async_client.workflows.flows.with_streaming_response.validate_document(
-                document={
-                    "$schema": "https://api.mobilerun.ai/v1/flows/document-schema",
-                    "name": "Save a note as a file",
-                    "on": {
-                        "custom": {
-                            "inputs": {
-                                "properties": {"text": {"type": "string"}},
-                                "required": ["text"],
-                                "type": "object",
-                            }
-                        }
-                    },
-                    "steps": [
-                        {
-                            "id": "save",
-                            "uses": "files.upload",
-                            "with": {
-                                "content": "{{event.payload.text}}",
-                                "filename": "note.txt",
-                                "mimeType": "text/plain",
-                            },
-                        },
-                        {
-                            "id": "notify",
-                            "uses": "webhooks.send",
-                            "with": {
-                                "data": {"fileId": "{{steps.save.body.fileId}}"},
-                                "endpointId": "00000000-0000-0000-0000-000000000000",
-                            },
-                        },
-                    ],
-                    "version": 1,
-                },
-            ) as response:
+            async with async_client.workflows.flows.with_streaming_response.validate_document() as response:
                 assert not response.is_closed
                 assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 

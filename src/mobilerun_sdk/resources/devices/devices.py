@@ -350,7 +350,6 @@ class DevicesResource(SyncAPIResource):
         location: Location | Omit = omit,
         name: str | Omit = omit,
         proxy: device_create_params.Proxy | Omit = omit,
-        region: str | Omit = omit,
         timezone: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -393,8 +392,6 @@ class DevicesResource(SyncAPIResource):
               in the request body overrides the template's. Cannot be combined with profileId,
               apps or androidVersion. Omit it to create from the request alone.
 
-          region: Hardware region; omitted selects the default.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -419,7 +416,6 @@ class DevicesResource(SyncAPIResource):
                     "location": location,
                     "name": name,
                     "proxy": proxy,
-                    "region": region,
                     "timezone": timezone,
                 },
                 device_create_params.DeviceCreateParams,
@@ -495,7 +491,6 @@ class DevicesResource(SyncAPIResource):
         page_size: int | Omit = omit,
         platform: Literal["android", "ios"] | Omit = omit,
         provider_id: str | Omit = omit,
-        region: str | Omit = omit,
         search: str | Omit = omit,
         state: Optional[
             List[
@@ -542,8 +537,6 @@ class DevicesResource(SyncAPIResource):
 
           platform: Filter by the device's platform as served in the platform field.
 
-          region: Filter by hardware region.
-
           search: Case-insensitive search: matches devices whose name contains the term or whose
               ID starts with it. Combined with all other filters.
 
@@ -583,7 +576,6 @@ class DevicesResource(SyncAPIResource):
                         "page_size": page_size,
                         "platform": platform,
                         "provider_id": provider_id,
-                        "region": region,
                         "search": search,
                         "state": state,
                         "type": type,
@@ -1326,7 +1318,6 @@ class AsyncDevicesResource(AsyncAPIResource):
         location: Location | Omit = omit,
         name: str | Omit = omit,
         proxy: device_create_params.Proxy | Omit = omit,
-        region: str | Omit = omit,
         timezone: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1369,8 +1360,6 @@ class AsyncDevicesResource(AsyncAPIResource):
               in the request body overrides the template's. Cannot be combined with profileId,
               apps or androidVersion. Omit it to create from the request alone.
 
-          region: Hardware region; omitted selects the default.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1395,7 +1384,6 @@ class AsyncDevicesResource(AsyncAPIResource):
                     "location": location,
                     "name": name,
                     "proxy": proxy,
-                    "region": region,
                     "timezone": timezone,
                 },
                 device_create_params.DeviceCreateParams,
@@ -1471,7 +1459,6 @@ class AsyncDevicesResource(AsyncAPIResource):
         page_size: int | Omit = omit,
         platform: Literal["android", "ios"] | Omit = omit,
         provider_id: str | Omit = omit,
-        region: str | Omit = omit,
         search: str | Omit = omit,
         state: Optional[
             List[
@@ -1518,8 +1505,6 @@ class AsyncDevicesResource(AsyncAPIResource):
 
           platform: Filter by the device's platform as served in the platform field.
 
-          region: Filter by hardware region.
-
           search: Case-insensitive search: matches devices whose name contains the term or whose
               ID starts with it. Combined with all other filters.
 
@@ -1559,7 +1544,6 @@ class AsyncDevicesResource(AsyncAPIResource):
                         "page_size": page_size,
                         "platform": platform,
                         "provider_id": provider_id,
-                        "region": region,
                         "search": search,
                         "state": state,
                         "type": type,

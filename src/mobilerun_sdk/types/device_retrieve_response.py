@@ -91,9 +91,6 @@ class DeviceRetrieveResponse(BaseModel):
 
     provider_id: Optional[str] = FieldInfo(alias="providerId", default=None)
 
-    region: Optional[str] = None
-    """Hardware region (GET /regions)."""
-
     stop_reason: Optional[
         Literal[
             "STOP_REQUESTED",
@@ -104,9 +101,6 @@ class DeviceRetrieveResponse(BaseModel):
             "DEVICE_OPERATION_FAILED",
             "DEVICE_LEFT",
             "IDLE_TIMEOUT",
-            "PROXY_UNREACHABLE",
-            "PROXY_DENIED",
-            "CONNECT_PROXY_DATA_EXHAUSTED",
         ]
     ] = FieldInfo(alias="stopReason", default=None)
     """Why the device was last stopped.

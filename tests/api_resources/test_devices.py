@@ -97,7 +97,6 @@ class TestDevices:
                     "user": "user",
                 },
             },
-            region="region",
             timezone="timezone",
         )
         assert_matches_type(DeviceCreateResponse, device, path=["response"])
@@ -188,7 +187,6 @@ class TestDevices:
             page_size=0,
             platform="android",
             provider_id="providerId",
-            region="region",
             search="search",
             state=["creating"],
             type="android_cloud_phone",
@@ -850,7 +848,6 @@ class TestAsyncDevices:
                     "user": "user",
                 },
             },
-            region="region",
             timezone="timezone",
         )
         assert_matches_type(DeviceCreateResponse, device, path=["response"])
@@ -941,7 +938,6 @@ class TestAsyncDevices:
             page_size=0,
             platform="android",
             provider_id="providerId",
-            region="region",
             search="search",
             state=["creating"],
             type="android_cloud_phone",

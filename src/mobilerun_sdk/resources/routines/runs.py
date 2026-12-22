@@ -122,8 +122,7 @@ class RunsResource(SyncAPIResource):
         page_size: int | Omit = omit,
         per_flow: int | Omit = omit,
         search: str | Omit = omit,
-        status: List[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]]
-        | Omit = omit,
+        status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -161,9 +160,6 @@ class RunsResource(SyncAPIResource):
               read, flows in request order, newest first within a flow, without pagination.
               Requires `flowId`; only `flowId`, `kind` and `status` may be combined with it. A
               sparse `kind` or `status` filter may scan a flow's history.
-
-          status: Only include these execution statuses. Omit to include all statuses.
-              Comma-separated, at most 100.
 
           extra_headers: Send extra headers
 
@@ -251,8 +247,6 @@ class RunsResource(SyncAPIResource):
         *,
         flow_id: str | Omit = omit,
         from_: Union[str, datetime, None] | Omit = omit,
-        interval: Literal["day"] | Omit = omit,
-        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -264,17 +258,10 @@ class RunsResource(SyncAPIResource):
     ) -> RunMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
-        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
-        ordered, zero-filled daily `series`.
+        duration, and the last execution time. Can be scoped by `flowId` (one or more
+        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
 
         Args:
-          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
-              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
-
-          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
-              when `interval` is set; cannot be used without `interval`.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -294,8 +281,6 @@ class RunsResource(SyncAPIResource):
                     {
                         "flow_id": flow_id,
                         "from_": from_,
-                        "interval": interval,
-                        "timezone": timezone,
                         "to": to,
                         "trigger_id": trigger_id,
                     },
@@ -400,8 +385,7 @@ class AsyncRunsResource(AsyncAPIResource):
         page_size: int | Omit = omit,
         per_flow: int | Omit = omit,
         search: str | Omit = omit,
-        status: List[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]]
-        | Omit = omit,
+        status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -439,9 +423,6 @@ class AsyncRunsResource(AsyncAPIResource):
               read, flows in request order, newest first within a flow, without pagination.
               Requires `flowId`; only `flowId`, `kind` and `status` may be combined with it. A
               sparse `kind` or `status` filter may scan a flow's history.
-
-          status: Only include these execution statuses. Omit to include all statuses.
-              Comma-separated, at most 100.
 
           extra_headers: Send extra headers
 
@@ -529,8 +510,6 @@ class AsyncRunsResource(AsyncAPIResource):
         *,
         flow_id: str | Omit = omit,
         from_: Union[str, datetime, None] | Omit = omit,
-        interval: Literal["day"] | Omit = omit,
-        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -542,17 +521,10 @@ class AsyncRunsResource(AsyncAPIResource):
     ) -> RunMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
-        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
-        ordered, zero-filled daily `series`.
+        duration, and the last execution time. Can be scoped by `flowId` (one or more
+        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
 
         Args:
-          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
-              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
-
-          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
-              when `interval` is set; cannot be used without `interval`.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -572,8 +544,6 @@ class AsyncRunsResource(AsyncAPIResource):
                     {
                         "flow_id": flow_id,
                         "from_": from_,
-                        "interval": interval,
-                        "timezone": timezone,
                         "to": to,
                         "trigger_id": trigger_id,
                     },

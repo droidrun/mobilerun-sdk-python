@@ -62,11 +62,6 @@ class Data(BaseModel):
     peer_key: Optional[str] = FieldInfo(alias="peerKey", default=None)
 
     peer_number: Optional[str] = FieldInfo(alias="peerNumber", default=None)
-    """The other party: sender for inbound, recipient for outbound.
-
-    A phone number, a sender ID (short code or name), or an e-mail address
-    (iMessage). null when unknown.
-    """
 
     provider_code: Optional[str] = FieldInfo(alias="providerCode", default=None)
 

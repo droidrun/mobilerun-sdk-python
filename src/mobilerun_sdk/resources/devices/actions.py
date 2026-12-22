@@ -281,11 +281,10 @@ class ActionsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> None:
-        """
-        Tap x/y coordinates or use literal selector criteria with an optional bounded
-        wait. Selector tap uses one accessibility snapshot at a time and dispatches
-        exactly once at the visible centre; strict matching is the default. An optional
-        humanize flag uses human-like input where supported.
+        """Taps the device screen at the given x/y coordinates.
+
+        An optional humanize flag
+        routes the tap through human-like input on devices that support it.
 
         Args:
           humanize: Request human-like input where supported by the device. Defaults to false.
@@ -587,11 +586,10 @@ class AsyncActionsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> None:
-        """
-        Tap x/y coordinates or use literal selector criteria with an optional bounded
-        wait. Selector tap uses one accessibility snapshot at a time and dispatches
-        exactly once at the visible centre; strict matching is the default. An optional
-        humanize flag uses human-like input where supported.
+        """Taps the device screen at the given x/y coordinates.
+
+        An optional humanize flag
+        routes the tap through human-like input on devices that support it.
 
         Args:
           humanize: Request human-like input where supported by the device. Defaults to false.

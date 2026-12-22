@@ -77,7 +77,4 @@ class DeviceSpec(BaseModel):
 
     proxy: Optional[Proxy] = None
 
-    region: Optional[str] = None
-    """Hardware region; omitted selects the default."""
-
     timezone: Optional[str] = None

@@ -75,9 +75,6 @@ class DeviceCreateParams(TypedDict, total=False):
 
     proxy: Proxy
 
-    region: str
-    """Hardware region; omitted selects the default."""
-
     timezone: str
 
 

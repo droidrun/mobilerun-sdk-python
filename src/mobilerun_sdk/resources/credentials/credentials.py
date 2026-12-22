@@ -108,7 +108,6 @@ class CredentialsResource(SyncAPIResource):
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
-        values: Literal["true", "false"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -119,12 +118,9 @@ class CredentialsResource(SyncAPIResource):
         """
         Returns a paginated list of all credentials belonging to the authenticated user
         across every package. Accepts standard pagination query parameters and responds
-        with the credential items plus pagination metadata. Use values=false to list
-        native fields without values.
+        with the credential items plus pagination metadata.
 
         Args:
-          values: Set false to omit field values.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -144,7 +140,6 @@ class CredentialsResource(SyncAPIResource):
                     {
                         "page": page,
                         "page_size": page_size,
-                        "values": values,
                     },
                     credential_list_params.CredentialListParams,
                 ),
@@ -286,7 +281,6 @@ class AsyncCredentialsResource(AsyncAPIResource):
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
-        values: Literal["true", "false"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -297,12 +291,9 @@ class AsyncCredentialsResource(AsyncAPIResource):
         """
         Returns a paginated list of all credentials belonging to the authenticated user
         across every package. Accepts standard pagination query parameters and responds
-        with the credential items plus pagination metadata. Use values=false to list
-        native fields without values.
+        with the credential items plus pagination metadata.
 
         Args:
-          values: Set false to omit field values.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -322,7 +313,6 @@ class AsyncCredentialsResource(AsyncAPIResource):
                     {
                         "page": page,
                         "page_size": page_size,
-                        "values": values,
                     },
                     credential_list_params.CredentialListParams,
                 ),

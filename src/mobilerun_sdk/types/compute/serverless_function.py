@@ -22,11 +22,6 @@ __all__ = [
     "LatestVersionManifest",
     "LatestVersionManifestCredential",
     "LatestVersionRequires",
-    "LatestVersionRequiresSlot",
-    "LatestVersionRequiresSlotUnionMember0",
-    "LatestVersionRequiresSlotUnionMember1",
-    "LatestVersionRequiresSlotUnionMember2",
-    "LatestVersionRequiresSlotUnionMember3",
 ]
 
 
@@ -131,50 +126,6 @@ class LatestVersionManifest(BaseModel):
     scopes: Optional[List[str]] = None
 
 
-class LatestVersionRequiresSlotUnionMember0(BaseModel):
-    kind: Literal["mailbox"]
-
-    many: bool
-
-    name: str
-
-
-class LatestVersionRequiresSlotUnionMember1(BaseModel):
-    kind: Literal["mailboxes"]
-
-    many: Literal[False]
-
-    name: str
-
-
-class LatestVersionRequiresSlotUnionMember2(BaseModel):
-    kind: Literal["credential"]
-
-    many: bool
-
-    name: str
-
-    package: str
-
-
-class LatestVersionRequiresSlotUnionMember3(BaseModel):
-    kind: Literal["credentials"]
-
-    many: Literal[False]
-
-    name: str
-
-    package: str
-
-
-LatestVersionRequiresSlot: TypeAlias = Union[
-    LatestVersionRequiresSlotUnionMember0,
-    LatestVersionRequiresSlotUnionMember1,
-    LatestVersionRequiresSlotUnionMember2,
-    LatestVersionRequiresSlotUnionMember3,
-]
-
-
 class LatestVersionRequires(BaseModel):
     """
     What the function declares it needs; null for a version inspected by an older runtime.
@@ -203,8 +154,6 @@ class LatestVersionRequires(BaseModel):
     Label of the mailbox the function binds with binding(label=...); absent when it
     takes the owner's only mailbox or uses none.
     """
-
-    slots: Optional[List[LatestVersionRequiresSlot]] = None
 
 
 class LatestVersion(BaseModel):

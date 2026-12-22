@@ -40,12 +40,6 @@ class DataActions(BaseModel):
     False once a cancellation is already scheduled; the DELETE stays idempotent.
     """
 
-    return_: bool = FieldInfo(alias="return")
-    """An active included number with a return grant.
-
-    Limits and eligibility apply on return.
-    """
-
     send: bool
     """
     True when this number passes the send gate of POST

@@ -85,11 +85,5 @@ class StateUiResponse(BaseModel):
     schema_: Optional[str] = FieldInfo(alias="$schema", default=None)
     """A URL to the JSON Schema for this object."""
 
-    degraded: Optional[bool] = None
-
-    degraded_reason: Optional[str] = FieldInfo(alias="degradedReason", default=None)
-
-    snapshot_age_ms: Optional[int] = FieldInfo(alias="snapshotAgeMs", default=None)
-
 
 from .a11_y_node import A11YNode

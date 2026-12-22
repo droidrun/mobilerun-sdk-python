@@ -7,7 +7,7 @@ from typing_extensions import Literal
 
 import httpx
 
-from ...._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
+from ...._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from ...._utils import path_template, maybe_transform, async_maybe_transform
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
@@ -50,7 +50,6 @@ class RunsResource(SyncAPIResource):
         function_id: str,
         *,
         input: Dict[str, object],
-        bindings: Dict[str, Union[str, SequenceNotStr[str]]] | Omit = omit,
         device_id: str | Omit = omit,
         timeout_s: int | Omit = omit,
         version: Union[Literal["latest"], int] | Omit = omit,
@@ -92,7 +91,6 @@ class RunsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "input": input,
-                    "bindings": bindings,
                     "device_id": device_id,
                     "timeout_s": timeout_s,
                     "version": version,
@@ -186,7 +184,6 @@ class AsyncRunsResource(AsyncAPIResource):
         function_id: str,
         *,
         input: Dict[str, object],
-        bindings: Dict[str, Union[str, SequenceNotStr[str]]] | Omit = omit,
         device_id: str | Omit = omit,
         timeout_s: int | Omit = omit,
         version: Union[Literal["latest"], int] | Omit = omit,
@@ -228,7 +225,6 @@ class AsyncRunsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "input": input,
-                    "bindings": bindings,
                     "device_id": device_id,
                     "timeout_s": timeout_s,
                     "version": version,

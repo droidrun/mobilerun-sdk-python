@@ -472,7 +472,6 @@ class _SDKCredentials:
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
-        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -481,12 +480,9 @@ class _SDKCredentials:
         """
         Returns a paginated list of all credentials belonging to the authenticated user
         across every package. Accepts standard pagination query parameters and responds
-        with the credential items plus pagination metadata. Use values=false to list
-        native fields without values.
+        with the credential items plus pagination metadata.
 
         Args:
-          values: Set false to omit field values.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -498,7 +494,6 @@ class _SDKCredentials:
         result = self.api.credentials.list(
             page=page,
             page_size=page_size,
-            values=values,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
@@ -894,36 +889,13 @@ class CredentialPackageManager:
         self,
         id: str,
         *,
-        credential_name: str | Omit = omit,
-        field_type: Literal[
-            "email",
-            "username",
-            "password",
-            "api_token",
-            "phone_number",
-            "two_factor_secret",
-            "backup_codes",
-            "cc_number",
-            "cc_exp",
-            "cc_csc",
-            "cc_name",
-        ]
-        | Omit = omit,
-        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CredentialPackage:
         info = self.api.credentials.packages.list(
-            id,
-            credential_name=credential_name,
-            field_type=field_type,
-            values=values,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
+            id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
         )
         rows = info.data or []
         object_id = rows[0].package_name if rows else id
@@ -1049,22 +1021,6 @@ class CredentialManager:
     def list(
         self,
         *,
-        credential_name: str | Omit = omit,
-        field_type: Literal[
-            "email",
-            "username",
-            "password",
-            "api_token",
-            "phone_number",
-            "two_factor_secret",
-            "backup_codes",
-            "cc_number",
-            "cc_exp",
-            "cc_csc",
-            "cc_name",
-        ]
-        | Omit = omit,
-        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -1073,9 +1029,6 @@ class CredentialManager:
         def load() -> PagedObjectPage[Credential, CredentialsPackageListResponse]:
             __page = self.api.credentials.packages.list(
                 self.package_name,
-                credential_name=credential_name,
-                field_type=field_type,
-                values=values,
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
@@ -1210,7 +1163,6 @@ class DeviceManager:
         location: SharedParamsLocation | Omit = omit,
         name: str | Omit = omit,
         proxy: device_create_params.Proxy | Omit = omit,
-        region: str | Omit = omit,
         timezone: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -1256,8 +1208,6 @@ class DeviceManager:
               in the request body overrides the template's. Cannot be combined with profileId,
               apps or androidVersion. Omit it to create from the request alone.
 
-          region: Hardware region; omitted selects the default.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1284,7 +1234,6 @@ class DeviceManager:
             location=location,
             name=name,
             proxy=proxy,
-            region=region,
             timezone=timezone,
             extra_headers=extra_headers,
             extra_query=extra_query,
@@ -1329,7 +1278,6 @@ class DeviceManager:
         page_size: int | Omit = omit,
         platform: Literal["android", "ios"] | Omit = omit,
         provider_id: str | Omit = omit,
-        region: str | Omit = omit,
         search: str | Omit = omit,
         state: Optional[
             List[
@@ -1369,7 +1317,6 @@ class DeviceManager:
                 page_size=page_size,
                 platform=platform,
                 provider_id=provider_id,
-                region=region,
                 search=search,
                 state=state,
                 type=type,
@@ -3904,12 +3851,6 @@ class RoutineFileManager:
         were deleted.
 
         Args:
-          execution_id: Delete the files saved by this run. Send exactly one of `folder` or
-              `executionId`.
-
-          folder: Delete the files of this exact folder. Send exactly one of `folder` or
-              `executionId`.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -3979,7 +3920,7 @@ class _RoutineManagerDocument:
     def create(
         self,
         *,
-        document: object,
+        document: object | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -4055,7 +3996,7 @@ class _RoutineManagerDocument:
     def validate(
         self,
         *,
-        document: object,
+        document: object | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -4273,11 +4214,14 @@ class RoutineManager:
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RoutineCapacityResponse:
         """
-        Counts enabled routines of the owner against the plan's `routines` grant.
-        Advisory; the write path decides.
+        Returns the environment routine limit and remaining capacity for this owner and
+        agent bucket, counting enabled and disabled non-deleted flows. Omit agentId (or
+        use unassigned) for the unassigned bucket. This is advisory; create and clone
+        enforce admission under a bucket lock.
 
         Args:
-          agent_id: Agent UUID or unassigned. Ignored for owner-wide capacity.
+          agent_id: Agent bucket UUID or unassigned. Omit on list to include every bucket; omit on
+              capacity for unassigned.
 
           extra_headers: Send extra headers
 
@@ -4496,8 +4440,7 @@ class RoutineRunManager:
         page_size: int | Omit = omit,
         per_flow: int | Omit = omit,
         search: str | Omit = omit,
-        status: List[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]]
-        | Omit = omit,
+        status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -4543,8 +4486,6 @@ class RoutineRunManager:
         *,
         flow_id: str | Omit = omit,
         from_: Union[str, datetime, None] | Omit = omit,
-        interval: Literal["day"] | Omit = omit,
-        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -4554,17 +4495,10 @@ class RoutineRunManager:
     ) -> RunMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
-        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
-        ordered, zero-filled daily `series`.
+        duration, and the last execution time. Can be scoped by `flowId` (one or more
+        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
 
         Args:
-          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
-              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
-
-          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
-              when `interval` is set; cannot be used without `interval`.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -4576,8 +4510,6 @@ class RoutineRunManager:
         result = self.api.routines.runs.metrics(
             flow_id=flow_id,
             from_=from_,
-            interval=interval,
-            timezone=timezone,
             to=to,
             trigger_id=trigger_id,
             extra_headers=extra_headers,
@@ -5810,11 +5742,7 @@ class App:
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppDeleteResponse:
-        """Deletes your uploads for this app.
-
-        Keeps available Store versions in your
-        library. If you have no uploads, nothing changes.
-        """
+        """Deletes an uploaded app by ID. Removes its files and metadata."""
         result = self.api.apps.delete(
             self.id,
             extra_headers=extra_headers,
@@ -5969,36 +5897,13 @@ class CredentialPackage:
     def refresh(
         self,
         *,
-        credential_name: str | Omit = omit,
-        field_type: Literal[
-            "email",
-            "username",
-            "password",
-            "api_token",
-            "phone_number",
-            "two_factor_secret",
-            "backup_codes",
-            "cc_number",
-            "cc_exp",
-            "cc_csc",
-            "cc_name",
-        ]
-        | Omit = omit,
-        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CredentialsPackageListResponse:
         result = self.api.credentials.packages.list(
-            self.id,
-            credential_name=credential_name,
-            field_type=field_type,
-            values=values,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
+            self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
         )
         self.info = result
         return result
@@ -6750,77 +6655,9 @@ class _DeviceElements:
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}()"
 
-    @overload
     def find(
         self,
         *,
-        text: str,
-        id: str | Omit = omit,
-        any_contains: str | Omit = omit,
-        description: str | Omit = omit,
-        description_contains: str | Omit = omit,
-        index: int | Omit = omit,
-        limit: int | Omit = omit,
-        on_screen: bool | Omit = omit,
-        text_contains: str | Omit = omit,
-        wait_ms: int | Omit = omit,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> ElementFindResult: ...
-
-    @overload
-    def find(
-        self,
-        *,
-        id: str,
-        any_contains: str | Omit = omit,
-        description: str | Omit = omit,
-        description_contains: str | Omit = omit,
-        index: int | Omit = omit,
-        limit: int | Omit = omit,
-        on_screen: bool | Omit = omit,
-        text: str | Omit = omit,
-        text_contains: str | Omit = omit,
-        wait_ms: int | Omit = omit,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> ElementFindResult: ...
-
-    @overload
-    def find(
-        self,
-        *,
-        description: str,
-        id: str | Omit = omit,
-        any_contains: str | Omit = omit,
-        description_contains: str | Omit = omit,
-        index: int | Omit = omit,
-        limit: int | Omit = omit,
-        on_screen: bool | Omit = omit,
-        text: str | Omit = omit,
-        text_contains: str | Omit = omit,
-        wait_ms: int | Omit = omit,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> ElementFindResult: ...
-
-    @overload
-    def find(
-        self,
-        *,
-        text_contains: str,
         id: str | Omit = omit,
         any_contains: str | Omit = omit,
         description: str | Omit = omit,
@@ -6829,70 +6666,6 @@ class _DeviceElements:
         limit: int | Omit = omit,
         on_screen: bool | Omit = omit,
         text: str | Omit = omit,
-        wait_ms: int | Omit = omit,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> ElementFindResult: ...
-
-    @overload
-    def find(
-        self,
-        *,
-        description_contains: str,
-        id: str | Omit = omit,
-        any_contains: str | Omit = omit,
-        description: str | Omit = omit,
-        index: int | Omit = omit,
-        limit: int | Omit = omit,
-        on_screen: bool | Omit = omit,
-        text: str | Omit = omit,
-        text_contains: str | Omit = omit,
-        wait_ms: int | Omit = omit,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> ElementFindResult: ...
-
-    @overload
-    def find(
-        self,
-        *,
-        any_contains: str,
-        id: str | Omit = omit,
-        description: str | Omit = omit,
-        description_contains: str | Omit = omit,
-        index: int | Omit = omit,
-        limit: int | Omit = omit,
-        on_screen: bool | Omit = omit,
-        text: str | Omit = omit,
-        text_contains: str | Omit = omit,
-        wait_ms: int | Omit = omit,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> ElementFindResult: ...
-
-    def find(
-        self,
-        *,
-        text: str | Omit = omit,
-        id: str | Omit = omit,
-        any_contains: str | Omit = omit,
-        description: str | Omit = omit,
-        description_contains: str | Omit = omit,
-        index: int | Omit = omit,
-        limit: int | Omit = omit,
-        on_screen: bool | Omit = omit,
         text_contains: str | Omit = omit,
         wait_ms: int | Omit = omit,
         x_device_display_id: int | Omit = omit,
@@ -6909,6 +6682,34 @@ class _DeviceElements:
         match. Does not search the keyboard tree or prove occlusion.
 
         Args:
+          id: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          any_contains: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          description: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          description_contains: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          index: Zero-based pre-order index among matches, after onScreen filtering where
+              applicable.
+
+          on_screen: Filter to valid bounds intersecting the screen and enclosing scroll containers.
+              Does not prove visibility or enabled state.
+
+          text: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          text_contains: Literal criterion; all supplied criteria are ANDed. Contains criteria are
+              case-insensitive substrings.
+
+          wait_ms: Lookup budget including state reads. 0 means one read (at most 10 seconds);
+              positive values wait 250 ms between reads. The input acknowledgement is
+              separate.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -6919,9 +6720,8 @@ class _DeviceElements:
 
           idempotency_key: Specify a custom idempotency key for this request
         """
-        result = cast(Callable[..., ElementFindResult], self.api.devices.elements.find)(
+        result = self.api.devices.elements.find(
             self._owner.id,
-            text=text,
             id=id,
             any_contains=any_contains,
             description=description,
@@ -6929,6 +6729,7 @@ class _DeviceElements:
             index=index,
             limit=limit,
             on_screen=on_screen,
+            text=text,
             text_contains=text_contains,
             wait_ms=wait_ms,
             x_device_display_id=x_device_display_id,
@@ -8836,11 +8637,10 @@ class Device:
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> None:
-        """
-        Tap x/y coordinates or use literal selector criteria with an optional bounded
-        wait. Selector tap uses one accessibility snapshot at a time and dispatches
-        exactly once at the visible centre; strict matching is the default. An optional
-        humanize flag uses human-like input where supported.
+        """Taps the device screen at the given x/y coordinates.
+
+        An optional humanize flag
+        routes the tap through human-like input on devices that support it.
 
         Args:
           humanize: Request human-like input where supported by the device. Defaults to false.
@@ -10290,7 +10090,6 @@ class _ComputeFunctionRuns:
         self,
         *,
         input: Dict[str, object],
-        bindings: Dict[str, Union[str, SequenceNotStr[str]]] | Omit = omit,
         device_id: str | Omit = omit,
         timeout_s: int | Omit = omit,
         version: Union[Literal["latest"], int] | Omit = omit,
@@ -10326,7 +10125,6 @@ class _ComputeFunctionRuns:
         result = self.api.compute.functions.runs.create(
             self._owner.id,
             input=input,
-            bindings=bindings,
             device_id=device_id,
             timeout_s=timeout_s,
             version=version,
@@ -11277,9 +11075,9 @@ class ConnectProxy:
         Answers whether new connections through the proxy are allowed right now, by the
         same check the gateway applies to a SOCKS5 connection. A proxy that is not
         billed by prepaid traffic is always usable. The balance of a prepaid proxy is
-        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`). When the
-        balance cannot be read, the quota endpoint returns `usable: true` with
-        `BALANCE_UNAVAILABLE`. The gateway may still refuse the connection.
+        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`); while it
+        cannot be read yet the proxy is reported usable with reason
+        `BALANCE_UNAVAILABLE`, so callers can fail open.
         """
         result = self.api.connect.proxies.quota(
             self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -13268,8 +13066,6 @@ class _RoutineRuns:
         self,
         *,
         from_: Union[str, datetime, None] | Omit = omit,
-        interval: Literal["day"] | Omit = omit,
-        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -13279,17 +13075,10 @@ class _RoutineRuns:
     ) -> RunMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
-        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
-        ordered, zero-filled daily `series`.
+        duration, and the last execution time. Can be scoped by `flowId` (one or more
+        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
 
         Args:
-          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
-              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
-
-          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
-              when `interval` is set; cannot be used without `interval`.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -13301,8 +13090,6 @@ class _RoutineRuns:
         result = self.api.routines.runs.metrics(
             flow_id=self._owner.id,
             from_=from_,
-            interval=interval,
-            timezone=timezone,
             to=to,
             trigger_id=trigger_id,
             extra_headers=extra_headers,
@@ -13894,7 +13681,7 @@ class _RoutineDocument:
     def replace(
         self,
         *,
-        document: object,
+        document: object | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -15906,30 +15693,27 @@ class PhoneNumber:
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> NumberMessage:
-        """Queues a message from one of the caller's numbers that can send.
+        """Queues an SMS from one of the caller's numbers that can send.
 
-        The recipient
-        can be a phone number or, on numbers whose line is a phone that can address one,
-        an e-mail address (an Apple ID, sent as iMessage). Replaying an Idempotency-Key
-        with the same payload returns the original message, reusing it with a different
-        payload returns 422. 409 capability_unavailable: this number cannot send right
-        now. 422 invalid_recipient / unsupported_destination / body_too_long: the
-        recipient or text does not fit the number. 429 daily_limit_reached: the rolling
-        24 h limit for the account is used up; 429 rate_limited: too many sends by the
-        owner in a short window; 429 number_rate_limited: too many outbound sends from
-        this number in the configured window (all sends from this number count,
-        including those made on your behalf). 403 send_disabled: self-service SMS send
-        is switched off; outbound_sms_not_granted: outbound SMS requires an admin grant.
+        Replaying an
+        Idempotency-Key with the same payload returns the original message, reusing it
+        with a different payload returns 422. 409 capability_unavailable: this number
+        cannot send right now. 422 invalid_recipient / unsupported_destination /
+        body_too_long: the recipient or text does not fit the number. 429
+        daily_limit_reached: the rolling 24 h limit for the account is used up; 429
+        rate_limited: too many sends by the owner in a short window; 429
+        number_rate_limited: too many outbound sends from this number in the configured
+        window (all sends from this number count, including those made on your behalf).
+        403 send_disabled: self-service SMS send is switched off;
+        outbound_sms_not_granted: outbound SMS requires an admin grant.
 
         Args:
           body: SMS body text, up to 1600 characters (longer bodies are rejected with 400). A
               number's own limit may be lower and is answered 422 body_too_long.
 
-          to: Recipient: a phone number (E.164 or a US 10/11-digit number), or an e-mail
-              address (an Apple ID, sent as iMessage) on numbers whose line is a phone that
-              can address one. A phone that cannot ends the message as failed. Destinations
-              the number cannot send to are rejected with 422 unsupported_destination, other
-              values with 422 invalid_recipient.
+          to: Recipient phone number, as E.164 or a US 10/11-digit number. Destinations the
+              number cannot send to are rejected with 422 unsupported_destination, non-numbers
+              with 422 invalid_recipient.
 
           delivery_report: Deprecated: best effort and ignored on most lines. Hosted SIM numbers return no
               carrier delivery report, so their messages end at `sent` and no
