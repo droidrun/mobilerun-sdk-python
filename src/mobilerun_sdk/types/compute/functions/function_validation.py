@@ -1,14 +1,26 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Dict, List, Optional
+from typing import Dict, List, Union, Optional
 from datetime import datetime
-from typing_extensions import Literal
+from typing_extensions import Literal, TypeAlias
 
 from pydantic import Field as FieldInfo
 
 from ...._models import BaseModel
 
-__all__ = ["FunctionValidation", "Error", "ErrorRepair", "Warning", "WarningRepair", "Requires"]
+__all__ = [
+    "FunctionValidation",
+    "Error",
+    "ErrorRepair",
+    "Warning",
+    "WarningRepair",
+    "Requires",
+    "RequiresSlot",
+    "RequiresSlotUnionMember0",
+    "RequiresSlotUnionMember1",
+    "RequiresSlotUnionMember2",
+    "RequiresSlotUnionMember3",
+]
 
 
 class ErrorRepair(BaseModel):
@@ -43,6 +55,47 @@ class Warning(BaseModel):
     repair: Optional[WarningRepair] = None
 
 
+class RequiresSlotUnionMember0(BaseModel):
+    kind: Literal["mailbox"]
+
+    many: bool
+
+    name: str
+
+
+class RequiresSlotUnionMember1(BaseModel):
+    kind: Literal["mailboxes"]
+
+    many: Literal[False]
+
+    name: str
+
+
+class RequiresSlotUnionMember2(BaseModel):
+    kind: Literal["credential"]
+
+    many: bool
+
+    name: str
+
+    package: str
+
+
+class RequiresSlotUnionMember3(BaseModel):
+    kind: Literal["credentials"]
+
+    many: Literal[False]
+
+    name: str
+
+    package: str
+
+
+RequiresSlot: TypeAlias = Union[
+    RequiresSlotUnionMember0, RequiresSlotUnionMember1, RequiresSlotUnionMember2, RequiresSlotUnionMember3
+]
+
+
 class Requires(BaseModel):
     """What the function declares it needs; null for an older runtime."""
 
@@ -69,6 +122,8 @@ class Requires(BaseModel):
     Label of the mailbox the function binds with binding(label=...); absent when it
     takes the owner's only mailbox or uses none.
     """
+
+    slots: Optional[List[RequiresSlot]] = None
 
 
 class FunctionValidation(BaseModel):

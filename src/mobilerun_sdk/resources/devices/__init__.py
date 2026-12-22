@@ -56,14 +56,6 @@ from .tasks import (
     TasksResourceWithStreamingResponse,
     AsyncTasksResourceWithStreamingResponse,
 )
-from .number import (
-    NumberResource,
-    AsyncNumberResource,
-    NumberResourceWithRawResponse,
-    AsyncNumberResourceWithRawResponse,
-    NumberResourceWithStreamingResponse,
-    AsyncNumberResourceWithStreamingResponse,
-)
 from .actions import (
     ActionsResource,
     AsyncActionsResource,
@@ -95,6 +87,14 @@ from .profile import (
     AsyncProfileResourceWithRawResponse,
     ProfileResourceWithStreamingResponse,
     AsyncProfileResourceWithStreamingResponse,
+)
+from .elements import (
+    ElementsResource,
+    AsyncElementsResource,
+    ElementsResourceWithRawResponse,
+    AsyncElementsResourceWithRawResponse,
+    ElementsResourceWithStreamingResponse,
+    AsyncElementsResourceWithStreamingResponse,
 )
 from .keyboard import (
     KeyboardResource,
@@ -204,6 +204,12 @@ __all__ = [
     "AsyncAppsResourceWithRawResponse",
     "AppsResourceWithStreamingResponse",
     "AsyncAppsResourceWithStreamingResponse",
+    "ElementsResource",
+    "AsyncElementsResource",
+    "ElementsResourceWithRawResponse",
+    "AsyncElementsResourceWithRawResponse",
+    "ElementsResourceWithStreamingResponse",
+    "AsyncElementsResourceWithStreamingResponse",
     "EsimResource",
     "AsyncEsimResource",
     "EsimResourceWithRawResponse",
@@ -312,12 +318,6 @@ __all__ = [
     "AsyncTrafficSessionsResourceWithRawResponse",
     "TrafficSessionsResourceWithStreamingResponse",
     "AsyncTrafficSessionsResourceWithStreamingResponse",
-    "NumberResource",
-    "AsyncNumberResource",
-    "NumberResourceWithRawResponse",
-    "AsyncNumberResourceWithRawResponse",
-    "NumberResourceWithStreamingResponse",
-    "AsyncNumberResourceWithStreamingResponse",
     "DevicesResource",
     "AsyncDevicesResource",
     "DevicesResourceWithRawResponse",

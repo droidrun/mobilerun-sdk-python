@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict, Union
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
+from ...._types import SequenceNotStr
 from ...._utils import PropertyInfo
 
 __all__ = ["RunCreateParams"]
@@ -12,6 +13,8 @@ __all__ = ["RunCreateParams"]
 
 class RunCreateParams(TypedDict, total=False):
     input: Required[Dict[str, object]]
+
+    bindings: Dict[str, Union[str, SequenceNotStr[str]]]
 
     device_id: Annotated[str, PropertyInfo(alias="deviceId")]
 

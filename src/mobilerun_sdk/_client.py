@@ -49,6 +49,7 @@ if TYPE_CHECKING:
         devices,
         numbers,
         proxies,
+        commerce,
         identity,
         messages,
         routines,
@@ -66,6 +67,7 @@ if TYPE_CHECKING:
     from .resources.files import FilesResource, AsyncFilesResource
     from .resources.models import ModelsResource, AsyncModelsResource
     from .resources.proxies import ProxiesResource, AsyncProxiesResource
+    from .resources.commerce import CommerceResource, AsyncCommerceResource
     from .resources.identity import IdentityResource, AsyncIdentityResource
     from .resources.store.store import StoreResource, AsyncStoreResource
     from .resources.tasks.tasks import TasksResource, AsyncTasksResource
@@ -170,6 +172,12 @@ class Mobilerun(SyncAPIClient):
         from .resources.apps import AppsResource
 
         return AppsResource(self)
+
+    @cached_property
+    def commerce(self) -> CommerceResource:
+        from .resources.commerce import CommerceResource
+
+        return CommerceResource(self)
 
     @cached_property
     def credentials(self) -> CredentialsResource:
@@ -497,6 +505,12 @@ class AsyncMobilerun(AsyncAPIClient):
         return AsyncAppsResource(self)
 
     @cached_property
+    def commerce(self) -> AsyncCommerceResource:
+        from .resources.commerce import AsyncCommerceResource
+
+        return AsyncCommerceResource(self)
+
+    @cached_property
     def credentials(self) -> AsyncCredentialsResource:
         from .resources.credentials import AsyncCredentialsResource
 
@@ -766,6 +780,12 @@ class MobilerunWithRawResponse:
         return AppsResourceWithRawResponse(self._client.apps)
 
     @cached_property
+    def commerce(self) -> commerce.CommerceResourceWithRawResponse:
+        from .resources.commerce import CommerceResourceWithRawResponse
+
+        return CommerceResourceWithRawResponse(self._client.commerce)
+
+    @cached_property
     def credentials(self) -> credentials.CredentialsResourceWithRawResponse:
         from .resources.credentials import CredentialsResourceWithRawResponse
 
@@ -910,6 +930,12 @@ class AsyncMobilerunWithRawResponse:
         from .resources.apps import AsyncAppsResourceWithRawResponse
 
         return AsyncAppsResourceWithRawResponse(self._client.apps)
+
+    @cached_property
+    def commerce(self) -> commerce.AsyncCommerceResourceWithRawResponse:
+        from .resources.commerce import AsyncCommerceResourceWithRawResponse
+
+        return AsyncCommerceResourceWithRawResponse(self._client.commerce)
 
     @cached_property
     def credentials(self) -> credentials.AsyncCredentialsResourceWithRawResponse:
@@ -1058,6 +1084,12 @@ class MobilerunWithStreamedResponse:
         return AppsResourceWithStreamingResponse(self._client.apps)
 
     @cached_property
+    def commerce(self) -> commerce.CommerceResourceWithStreamingResponse:
+        from .resources.commerce import CommerceResourceWithStreamingResponse
+
+        return CommerceResourceWithStreamingResponse(self._client.commerce)
+
+    @cached_property
     def credentials(self) -> credentials.CredentialsResourceWithStreamingResponse:
         from .resources.credentials import CredentialsResourceWithStreamingResponse
 
@@ -1202,6 +1234,12 @@ class AsyncMobilerunWithStreamedResponse:
         from .resources.apps import AsyncAppsResourceWithStreamingResponse
 
         return AsyncAppsResourceWithStreamingResponse(self._client.apps)
+
+    @cached_property
+    def commerce(self) -> commerce.AsyncCommerceResourceWithStreamingResponse:
+        from .resources.commerce import AsyncCommerceResourceWithStreamingResponse
+
+        return AsyncCommerceResourceWithStreamingResponse(self._client.commerce)
 
     @cached_property
     def credentials(self) -> credentials.AsyncCredentialsResourceWithStreamingResponse:

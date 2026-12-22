@@ -158,6 +158,12 @@ class RoutineFilesResource(SyncAPIResource):
         were deleted.
 
         Args:
+          execution_id: Delete the files saved by this run. Send exactly one of `folder` or
+              `executionId`.
+
+          folder: Delete the files of this exact folder. Send exactly one of `folder` or
+              `executionId`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -407,6 +413,12 @@ class AsyncRoutineFilesResource(AsyncAPIResource):
         were deleted.
 
         Args:
+          execution_id: Delete the files saved by this run. Send exactly one of `folder` or
+              `executionId`.
+
+          folder: Delete the files of this exact folder. Send exactly one of `folder` or
+              `executionId`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request

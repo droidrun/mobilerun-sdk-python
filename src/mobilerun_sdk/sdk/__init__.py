@@ -112,6 +112,7 @@ from .sync import (
     ConnectProxyListPage as ConnectProxyListPage,
     NumberMessageManager as NumberMessageManager,
     RoutineBatchListPage as RoutineBatchListPage,
+    RoutineBatchSchedule as RoutineBatchSchedule,
     CredentialPackageInfo as CredentialPackageInfo,
     MailboxConnectionInfo as MailboxConnectionInfo,
     MailboxMessageManager as MailboxMessageManager,
@@ -130,9 +131,12 @@ from .sync import (
     WebhookDeliveryListPage as WebhookDeliveryListPage,
     CredentialPackageManager as CredentialPackageManager,
     MailboxConnectionManager as MailboxConnectionManager,
+    RoutineBatchScheduleInfo as RoutineBatchScheduleInfo,
     CredentialPackageListPage as CredentialPackageListPage,
     ProxyConfigurationManager as ProxyConfigurationManager,
     ProxyConfigurationListPage as ProxyConfigurationListPage,
+    RoutineBatchScheduleManager as RoutineBatchScheduleManager,
+    RoutineBatchScheduleListPage as RoutineBatchScheduleListPage,
 )
 from .async_ import (
     AsyncApp as AsyncApp,
@@ -244,6 +248,7 @@ from .async_ import (
     AsyncConnectProxyListPage as AsyncConnectProxyListPage,
     AsyncNumberMessageManager as AsyncNumberMessageManager,
     AsyncRoutineBatchListPage as AsyncRoutineBatchListPage,
+    AsyncRoutineBatchSchedule as AsyncRoutineBatchSchedule,
     AsyncCredentialPackageInfo as AsyncCredentialPackageInfo,
     AsyncMailboxConnectionInfo as AsyncMailboxConnectionInfo,
     AsyncMailboxMessageManager as AsyncMailboxMessageManager,
@@ -262,9 +267,12 @@ from .async_ import (
     AsyncWebhookDeliveryListPage as AsyncWebhookDeliveryListPage,
     AsyncCredentialPackageManager as AsyncCredentialPackageManager,
     AsyncMailboxConnectionManager as AsyncMailboxConnectionManager,
+    AsyncRoutineBatchScheduleInfo as AsyncRoutineBatchScheduleInfo,
     AsyncCredentialPackageListPage as AsyncCredentialPackageListPage,
     AsyncProxyConfigurationManager as AsyncProxyConfigurationManager,
     AsyncProxyConfigurationListPage as AsyncProxyConfigurationListPage,
+    AsyncRoutineBatchScheduleManager as AsyncRoutineBatchScheduleManager,
+    AsyncRoutineBatchScheduleListPage as AsyncRoutineBatchScheduleListPage,
 )
 from ._common import (
     WaitError as WaitError,

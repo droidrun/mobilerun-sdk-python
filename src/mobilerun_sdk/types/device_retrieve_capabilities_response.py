@@ -45,6 +45,9 @@ class Capabilities(BaseModel):
 
     microphone_injection: bool = FieldInfo(alias="microphoneInjection")
 
+    number_assignment: bool = FieldInfo(alias="numberAssignment")
+    """The device can hold an assigned cloud number."""
+
     proxy: bool
 
     reboot: bool

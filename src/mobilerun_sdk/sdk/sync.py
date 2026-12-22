@@ -98,7 +98,10 @@ from ..types.routines import (
     batch_create_params,
     action_create_params,
     action_replace_params,
+    batch_schedule_summary as __types_routines_batch_schedule_summary,
     delivery_update_params,
+    batch_schedule_create_params,
+    batch_schedule_update_params,
 )
 from ..types.webhooks import delivery_list_for_webhook_response as __types_webhooks_delivery_list_for_webhook_response
 from .._decoders.jsonl import JSONLDecoder
@@ -167,7 +170,7 @@ from ..types.device_retrieve_response import DeviceRetrieveResponse
 from ..types.device_set_name_response import DeviceSetNameResponse
 from ..types.mailbox_restart_response import MailboxRestartResponse
 from ..types.number_capacity_response import NumberCapacityResponse
-from ..types.number_retrieve_response import NumberRetrieveResponse as TypesNumberRetrieveResponse
+from ..types.number_retrieve_response import NumberRetrieveResponse
 from ..types.routine_dry_run_response import RoutineDryRunResponse
 from ..types.routine_unblock_response import RoutineUnblockResponse
 from ..types.task_get_status_response import TaskGetStatusResponse
@@ -202,6 +205,7 @@ from ..types.compute.run_cancel_response import RunCancelResponse
 from ..types.connect.proxy_list_response import ProxyListResponse as ConnectProxyListResponse
 from ..types.connect.proxy_ping_response import ProxyPingResponse
 from ..types.device_fingerprint_response import DeviceFingerprintResponse
+from ..types.devices.element_find_result import ElementFindResult
 from ..types.mailbox_disconnect_response import MailboxDisconnectResponse
 from ..types.routines.run_abort_response import RunAbortResponse
 from ..types.agents.file_confirm_response import FileConfirmResponse
@@ -211,7 +215,6 @@ from ..types.connect.user_create_response import UserCreateResponse
 from ..types.connect.user_update_response import UserUpdateResponse
 from ..types.credential_retrieve_response import CredentialRetrieveResponse
 from ..types.devices.esim_status_response import EsimStatusResponse
-from ..types.devices.number_bind_response import NumberBindResponse
 from ..types.routines.batch_list_response import BatchListResponse
 from ..types.routines.state_list_response import StateListResponse
 from ..types.shared_params.device_carrier import DeviceCarrier
@@ -243,7 +246,6 @@ from ..types.connect.user_retrieve_response import UserRetrieveResponse
 from ..types.devices.clipboard_get_response import ClipboardGetResponse
 from ..types.devices.esim.apn_list_response import ApnListResponse
 from ..types.devices.esim_activate_response import EsimActivateResponse
-from ..types.devices.number_unbind_response import NumberUnbindResponse
 from ..types.routines.batch_cancel_response import BatchCancelResponse
 from ..types.routines.batch_create_response import BatchCreateResponse
 from ..types.routines.batch_update_response import BatchUpdateResponse
@@ -272,7 +274,6 @@ from ..types.agents.request_retrieve_response import RequestRetrieveResponse
 from ..types.compute.function_create_response import FunctionCreateResponse
 from ..types.compute.function_source_response import FunctionSourceResponse
 from ..types.compute.function_update_response import FunctionUpdateResponse
-from ..types.devices.number_retrieve_response import NumberRetrieveResponse as DevicesNumberRetrieveResponse
 from ..types.devices.recording_start_response import RecordingStartResponse
 from ..types.devices.screenshot_list_response import ScreenshotListResponse as DevicesScreenshotListResponse
 from ..types.devices.screenshot_save_response import ScreenshotSaveResponse
@@ -327,6 +328,7 @@ from ..types.connect.proxy_ensure_healthy_response import ProxyEnsureHealthyResp
 from ..types.credentials.package_list_all_response import PackageListAllResponse
 from ..types.device_retrieve_capabilities_response import DeviceRetrieveCapabilitiesResponse
 from ..types.devices.traffic_session_list_response import TrafficSessionListResponse
+from ..types.routines.batch_schedule_list_response import BatchScheduleListResponse
 from ..types.routines.state_list_versions_response import StateListVersionsResponse
 from ..types.agents.request_list_for_agent_response import RequestListForAgentResponse
 from ..types.connect.user_list_connections_response import UserListConnectionsResponse
@@ -343,11 +345,14 @@ from ..types.devices.action_overlay_visible_response import ActionOverlayVisible
 from ..types.devices.browser_execute_script_response import BrowserExecuteScriptResponse
 from ..types.devices.traffic_session_create_response import TrafficSessionCreateResponse
 from ..types.devices.traffic_session_delete_response import TrafficSessionDeleteResponse
+from ..types.routines.batch_schedule_create_response import BatchScheduleCreateResponse
+from ..types.routines.batch_schedule_update_response import BatchScheduleUpdateResponse
 from ..types.workflows.actions.service_list_response import ServiceListResponse
 from ..types.messages.conversation_mark_read_response import ConversationMarkReadResponse
 from ..types.compute.functions.version_create_response import VersionCreateResponse
 from ..types.credentials.packages.link_create_response import LinkCreateResponse
 from ..types.devices.traffic_session_retrieve_response import TrafficSessionRetrieveResponse
+from ..types.routines.batch_schedule_retrieve_response import BatchScheduleRetrieveResponse
 from ..types.webhooks.integration_list_targets_response import IntegrationListTargetsResponse
 from ..types.workflows.action_catalog_retrieve_response import ActionCatalogRetrieveResponse
 from ..types.agents.request_retrieve_by_session_response import RequestRetrieveBySessionResponse
@@ -361,6 +366,8 @@ from ..types.credentials.packages.credential_create_response import CredentialCr
 from ..types.credentials.packages.credential_delete_response import CredentialDeleteResponse
 from ..types.credentials.packages.credential_update_response import CredentialUpdateResponse
 from ..types.workflows.actions.service_list_methods_response import ServiceListMethodsResponse
+from ..types.routines.batch_schedules.occurrence_list_response import OccurrenceListResponse
+from ..types.routines.batch_schedules.occurrence_update_response import OccurrenceUpdateResponse
 from ..types.credentials.packages.credentials.field_create_response import FieldCreateResponse
 from ..types.credentials.packages.credentials.field_delete_response import FieldDeleteResponse
 from ..types.credentials.packages.credentials.field_update_response import FieldUpdateResponse
@@ -391,6 +398,7 @@ class MobilerunSDK:
         )
         self.ai = self.api.ai
         self.apps = AppManager(self.api)
+        self.commerce = self.api.commerce
         self.credentials = _SDKCredentials(self.api)
         self.devices = DeviceManager(self.api)
         self.stream_tokens = self.api.stream_tokens
@@ -464,6 +472,7 @@ class _SDKCredentials:
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
+        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -472,9 +481,12 @@ class _SDKCredentials:
         """
         Returns a paginated list of all credentials belonging to the authenticated user
         across every package. Accepts standard pagination query parameters and responds
-        with the credential items plus pagination metadata.
+        with the credential items plus pagination metadata. Use values=false to list
+        native fields without values.
 
         Args:
+          values: Set false to omit field values.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -486,6 +498,7 @@ class _SDKCredentials:
         result = self.api.credentials.list(
             page=page,
             page_size=page_size,
+            values=values,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
@@ -881,13 +894,36 @@ class CredentialPackageManager:
         self,
         id: str,
         *,
+        credential_name: str | Omit = omit,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ]
+        | Omit = omit,
+        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CredentialPackage:
         info = self.api.credentials.packages.list(
-            id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            id,
+            credential_name=credential_name,
+            field_type=field_type,
+            values=values,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
         )
         rows = info.data or []
         object_id = rows[0].package_name if rows else id
@@ -1013,6 +1049,22 @@ class CredentialManager:
     def list(
         self,
         *,
+        credential_name: str | Omit = omit,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ]
+        | Omit = omit,
+        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -1021,6 +1073,9 @@ class CredentialManager:
         def load() -> PagedObjectPage[Credential, CredentialsPackageListResponse]:
             __page = self.api.credentials.packages.list(
                 self.package_name,
+                credential_name=credential_name,
+                field_type=field_type,
+                values=values,
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
@@ -1155,6 +1210,7 @@ class DeviceManager:
         location: SharedParamsLocation | Omit = omit,
         name: str | Omit = omit,
         proxy: device_create_params.Proxy | Omit = omit,
+        region: str | Omit = omit,
         timezone: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -1200,6 +1256,8 @@ class DeviceManager:
               in the request body overrides the template's. Cannot be combined with profileId,
               apps or androidVersion. Omit it to create from the request alone.
 
+          region: Hardware region; omitted selects the default.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1226,6 +1284,7 @@ class DeviceManager:
             location=location,
             name=name,
             proxy=proxy,
+            region=region,
             timezone=timezone,
             extra_headers=extra_headers,
             extra_query=extra_query,
@@ -1270,6 +1329,7 @@ class DeviceManager:
         page_size: int | Omit = omit,
         platform: Literal["android", "ios"] | Omit = omit,
         provider_id: str | Omit = omit,
+        region: str | Omit = omit,
         search: str | Omit = omit,
         state: Optional[
             List[
@@ -1309,6 +1369,7 @@ class DeviceManager:
                 page_size=page_size,
                 platform=platform,
                 provider_id=provider_id,
+                region=region,
                 search=search,
                 state=state,
                 type=type,
@@ -3843,6 +3904,12 @@ class RoutineFileManager:
         were deleted.
 
         Args:
+          execution_id: Delete the files saved by this run. Send exactly one of `folder` or
+              `executionId`.
+
+          folder: Delete the files of this exact folder. Send exactly one of `folder` or
+              `executionId`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -3912,7 +3979,7 @@ class _RoutineManagerDocument:
     def create(
         self,
         *,
-        document: object | Omit = omit,
+        document: object,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -3988,7 +4055,7 @@ class _RoutineManagerDocument:
     def validate(
         self,
         *,
-        document: object | Omit = omit,
+        document: object,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -4206,14 +4273,11 @@ class RoutineManager:
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RoutineCapacityResponse:
         """
-        Returns the environment routine limit and remaining capacity for this owner and
-        agent bucket, counting enabled and disabled non-deleted flows. Omit agentId (or
-        use unassigned) for the unassigned bucket. This is advisory; create and clone
-        enforce admission under a bucket lock.
+        Counts enabled routines of the owner against the plan's `routines` grant.
+        Advisory; the write path decides.
 
         Args:
-          agent_id: Agent bucket UUID or unassigned. Omit on list to include every bucket; omit on
-              capacity for unassigned.
+          agent_id: Agent UUID or unassigned. Ignored for owner-wide capacity.
 
           extra_headers: Send extra headers
 
@@ -4432,7 +4496,8 @@ class RoutineRunManager:
         page_size: int | Omit = omit,
         per_flow: int | Omit = omit,
         search: str | Omit = omit,
-        status: Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"] | Omit = omit,
+        status: List[Literal["pending", "running", "success", "failed", "cancelled", "skipped", "invalid"]]
+        | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -4478,6 +4543,8 @@ class RoutineRunManager:
         *,
         flow_id: str | Omit = omit,
         from_: Union[str, datetime, None] | Omit = omit,
+        interval: Literal["day"] | Omit = omit,
+        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -4487,10 +4554,17 @@ class RoutineRunManager:
     ) -> RunMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId` (one or more
-        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
+        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
+        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
+        ordered, zero-filled daily `series`.
 
         Args:
+          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
+              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
+
+          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
+              when `interval` is set; cannot be used without `interval`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -4502,6 +4576,8 @@ class RoutineRunManager:
         result = self.api.routines.runs.metrics(
             flow_id=flow_id,
             from_=from_,
+            interval=interval,
+            timezone=timezone,
             to=to,
             trigger_id=trigger_id,
             extra_headers=extra_headers,
@@ -4628,6 +4704,7 @@ class RoutineBatchManager:
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
+        schedule_id: str | Omit = omit,
         status: Literal["pending", "running", "suspended", "succeeded", "failed", "cancelled"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -4639,6 +4716,7 @@ class RoutineBatchManager:
                 self.flow_id,
                 page=page,
                 page_size=page_size,
+                schedule_id=schedule_id,
                 status=status,
                 extra_headers=extra_headers,
                 extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
@@ -4647,6 +4725,127 @@ class RoutineBatchManager:
             )
             return PagedObjectPage(
                 [RoutineBatch(self.api, self.flow_id, item.id, item, info_root="") for item in (__page.items or [])],
+                __page,
+                lambda: next_object_page(
+                    __page.pagination.page, __page.pagination.has_next, __page.pagination.pages, __number
+                ),
+                load,
+            )
+
+        return load(int(page) if isinstance(page, (int, float)) else None)
+
+
+class RoutineBatchScheduleManager:
+    def __init__(self, api: Mobilerun, flow_id: str) -> None:
+        self.api = api
+        self._flow_id = flow_id
+
+    @property
+    def flow_id(self) -> str:
+        return self._flow_id
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    def from_id(self, id: str) -> RoutineBatchSchedule:
+        return RoutineBatchSchedule(self.api, self.flow_id, id)
+
+    def get(
+        self,
+        id: str,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> RoutineBatchSchedule:
+        info = self.api.routines.batch_schedules.retrieve(
+            id,
+            flow_id=self.flow_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return RoutineBatchSchedule(self.api, self.flow_id, id, info, info_root="data")
+
+    def create(
+        self,
+        *,
+        batch_template: batch_schedule_create_params.BatchTemplate,
+        name: str,
+        rules: Iterable[batch_schedule_create_params.Rule],
+        time_zone: str,
+        starting_deadline_seconds: int | Omit = omit,
+        suspend: bool | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> RoutineBatchSchedule:
+        """Saves a batch template and nominal start rules.
+
+        Coincident rules start one
+        batch. Occurrences are independent: after an outage or resume, every occurrence
+        within its starting deadline starts its own batch. Supports Idempotency-Key; a
+        replay returns the current schedule with the original 201 status.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        info = self.api.routines.batch_schedules.create(
+            self.flow_id,
+            batch_template=batch_template,
+            name=name,
+            rules=rules,
+            time_zone=time_zone,
+            starting_deadline_seconds=starting_deadline_seconds,
+            suspend=suspend,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        object = RoutineBatchSchedule(self.api, self.flow_id, info.data.id, info, owned=True, info_root="data")
+
+        return object
+
+    def list(
+        self,
+        *,
+        page: int | Omit = omit,
+        page_size: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> PagedObjectPage[RoutineBatchSchedule, BatchScheduleListResponse]:
+        def load(__number: int | None) -> PagedObjectPage[RoutineBatchSchedule, BatchScheduleListResponse]:
+            __page = self.api.routines.batch_schedules.list(
+                self.flow_id,
+                page=page,
+                page_size=page_size,
+                extra_headers=extra_headers,
+                extra_query=extra_query if __number is None else bound_extra(extra_query, {"page": __number}),
+                extra_body=extra_body,
+                timeout=timeout,
+            )
+            return PagedObjectPage(
+                [
+                    RoutineBatchSchedule(self.api, self.flow_id, item.id, item, info_root="")
+                    for item in (__page.items or [])
+                ],
                 __page,
                 lambda: next_object_page(
                     __page.pagination.page, __page.pagination.has_next, __page.pagination.pages, __number
@@ -5611,7 +5810,11 @@ class App:
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppDeleteResponse:
-        """Deletes an uploaded app by ID. Removes its files and metadata."""
+        """Deletes your uploads for this app.
+
+        Keeps available Store versions in your
+        library. If you have no uploads, nothing changes.
+        """
         result = self.api.apps.delete(
             self.id,
             extra_headers=extra_headers,
@@ -5766,13 +5969,36 @@ class CredentialPackage:
     def refresh(
         self,
         *,
+        credential_name: str | Omit = omit,
+        field_type: Literal[
+            "email",
+            "username",
+            "password",
+            "api_token",
+            "phone_number",
+            "two_factor_secret",
+            "backup_codes",
+            "cc_number",
+            "cc_exp",
+            "cc_csc",
+            "cc_name",
+        ]
+        | Omit = omit,
+        values: Literal["true", "false"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CredentialsPackageListResponse:
         result = self.api.credentials.packages.list(
-            self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            self.id,
+            credential_name=credential_name,
+            field_type=field_type,
+            values=values,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
         )
         self.info = result
         return result
@@ -6513,6 +6739,206 @@ class _DeviceApps:
             idempotency_key=idempotency_key,
         )
         return None
+
+
+class _DeviceElements:
+    def __init__(self, api: Mobilerun, owner: Device) -> None:
+        self.api = api
+        self._owner = owner
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    @overload
+    def find(
+        self,
+        *,
+        text: str,
+        id: str | Omit = omit,
+        any_contains: str | Omit = omit,
+        description: str | Omit = omit,
+        description_contains: str | Omit = omit,
+        index: int | Omit = omit,
+        limit: int | Omit = omit,
+        on_screen: bool | Omit = omit,
+        text_contains: str | Omit = omit,
+        wait_ms: int | Omit = omit,
+        x_device_display_id: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ElementFindResult: ...
+
+    @overload
+    def find(
+        self,
+        *,
+        id: str,
+        any_contains: str | Omit = omit,
+        description: str | Omit = omit,
+        description_contains: str | Omit = omit,
+        index: int | Omit = omit,
+        limit: int | Omit = omit,
+        on_screen: bool | Omit = omit,
+        text: str | Omit = omit,
+        text_contains: str | Omit = omit,
+        wait_ms: int | Omit = omit,
+        x_device_display_id: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ElementFindResult: ...
+
+    @overload
+    def find(
+        self,
+        *,
+        description: str,
+        id: str | Omit = omit,
+        any_contains: str | Omit = omit,
+        description_contains: str | Omit = omit,
+        index: int | Omit = omit,
+        limit: int | Omit = omit,
+        on_screen: bool | Omit = omit,
+        text: str | Omit = omit,
+        text_contains: str | Omit = omit,
+        wait_ms: int | Omit = omit,
+        x_device_display_id: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ElementFindResult: ...
+
+    @overload
+    def find(
+        self,
+        *,
+        text_contains: str,
+        id: str | Omit = omit,
+        any_contains: str | Omit = omit,
+        description: str | Omit = omit,
+        description_contains: str | Omit = omit,
+        index: int | Omit = omit,
+        limit: int | Omit = omit,
+        on_screen: bool | Omit = omit,
+        text: str | Omit = omit,
+        wait_ms: int | Omit = omit,
+        x_device_display_id: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ElementFindResult: ...
+
+    @overload
+    def find(
+        self,
+        *,
+        description_contains: str,
+        id: str | Omit = omit,
+        any_contains: str | Omit = omit,
+        description: str | Omit = omit,
+        index: int | Omit = omit,
+        limit: int | Omit = omit,
+        on_screen: bool | Omit = omit,
+        text: str | Omit = omit,
+        text_contains: str | Omit = omit,
+        wait_ms: int | Omit = omit,
+        x_device_display_id: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ElementFindResult: ...
+
+    @overload
+    def find(
+        self,
+        *,
+        any_contains: str,
+        id: str | Omit = omit,
+        description: str | Omit = omit,
+        description_contains: str | Omit = omit,
+        index: int | Omit = omit,
+        limit: int | Omit = omit,
+        on_screen: bool | Omit = omit,
+        text: str | Omit = omit,
+        text_contains: str | Omit = omit,
+        wait_ms: int | Omit = omit,
+        x_device_display_id: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ElementFindResult: ...
+
+    def find(
+        self,
+        *,
+        text: str | Omit = omit,
+        id: str | Omit = omit,
+        any_contains: str | Omit = omit,
+        description: str | Omit = omit,
+        description_contains: str | Omit = omit,
+        index: int | Omit = omit,
+        limit: int | Omit = omit,
+        on_screen: bool | Omit = omit,
+        text_contains: str | Omit = omit,
+        wait_ms: int | Omit = omit,
+        x_device_display_id: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ElementFindResult:
+        """Find elements in the main accessibility tree using literal AND criteria.
+
+        Returns
+        pre-order matches and freshness metadata; optionally waits for at least one
+        match. Does not search the keyboard tree or prove occlusion.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = cast(Callable[..., ElementFindResult], self.api.devices.elements.find)(
+            self._owner.id,
+            text=text,
+            id=id,
+            any_contains=any_contains,
+            description=description,
+            description_contains=description_contains,
+            index=index,
+            limit=limit,
+            on_screen=on_screen,
+            text_contains=text_contains,
+            wait_ms=wait_ms,
+            x_device_display_id=x_device_display_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
 
 
 class _DeviceEsimApn:
@@ -7909,128 +8335,6 @@ class _DeviceKiosk:
         return None
 
 
-class _DeviceNumber:
-    def __init__(self, api: Mobilerun, owner: Device) -> None:
-        self.api = api
-        self._owner = owner
-
-    @override
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}()"
-
-    def retrieve(
-        self,
-        *,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> DevicesNumberRetrieveResponse:
-        """
-        Returns the cloud number bound to the device and the SIM line the device
-        presents (carrier, number).
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        result = self.api.devices.number.retrieve(
-            self._owner.id,
-            x_device_display_id=x_device_display_id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return result
-
-    def bind(
-        self,
-        *,
-        number_id: str,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> NumberBindResponse:
-        """Binds one of your cloud numbers to the device.
-
-        The device's SIM shows the number
-        and every SMS it receives is delivered into the device's messages app. Available
-        on devices whose capabilities report telephony. A number can be bound to one
-        device, and a device holds one number; unbind first to move it.
-
-        Args:
-          number_id: The cloud number's id.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = self.api.devices.number.bind(
-            self._owner.id,
-            number_id=number_id,
-            x_device_display_id=x_device_display_id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-    def unbind(
-        self,
-        *,
-        x_device_display_id: int | Omit = omit,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        idempotency_key: str | None = None,
-    ) -> NumberUnbindResponse:
-        """Releases the number bound to the device.
-
-        The device returns to its own default
-        line; SMS to the number stop reaching the device.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-
-          idempotency_key: Specify a custom idempotency key for this request
-        """
-        result = self.api.devices.number.unbind(
-            self._owner.id,
-            x_device_display_id=x_device_display_id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-            idempotency_key=idempotency_key,
-        )
-        return result
-
-
 DeviceInfo = Union[
     DeviceCreateResponse,
     DeviceRetrieveResponse,
@@ -8052,6 +8356,7 @@ class Device:
         owner = self
         self.actions = _DeviceActions(api, owner)
         self.apps = _DeviceApps(api, owner)
+        self.elements = _DeviceElements(api, owner)
         self.esim = _DeviceEsim(api, owner)
         self.files = _DeviceFiles(api, owner)
         self.keyboard = _DeviceKeyboard(api, owner)
@@ -8068,7 +8373,6 @@ class Device:
         self.kiosk = _DeviceKiosk(api, owner)
         self.recordings = RecordingManager(api, owner.id)
         self.traffic_sessions = TrafficSessionManager(api, owner.id)
-        self.number = _DeviceNumber(api, owner)
 
     @override
     def __repr__(self) -> str:
@@ -8532,10 +8836,11 @@ class Device:
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> None:
-        """Taps the device screen at the given x/y coordinates.
-
-        An optional humanize flag
-        routes the tap through human-like input on devices that support it.
+        """
+        Tap x/y coordinates or use literal selector criteria with an optional bounded
+        wait. Selector tap uses one accessibility snapshot at a time and dispatches
+        exactly once at the visible centre; strict matching is the default. An optional
+        humanize flag uses human-like input where supported.
 
         Args:
           humanize: Request human-like input where supported by the device. Defaults to false.
@@ -9985,6 +10290,7 @@ class _ComputeFunctionRuns:
         self,
         *,
         input: Dict[str, object],
+        bindings: Dict[str, Union[str, SequenceNotStr[str]]] | Omit = omit,
         device_id: str | Omit = omit,
         timeout_s: int | Omit = omit,
         version: Union[Literal["latest"], int] | Omit = omit,
@@ -10020,6 +10326,7 @@ class _ComputeFunctionRuns:
         result = self.api.compute.functions.runs.create(
             self._owner.id,
             input=input,
+            bindings=bindings,
             device_id=device_id,
             timeout_s=timeout_s,
             version=version,
@@ -10970,9 +11277,9 @@ class ConnectProxy:
         Answers whether new connections through the proxy are allowed right now, by the
         same check the gateway applies to a SOCKS5 connection. A proxy that is not
         billed by prepaid traffic is always usable. The balance of a prepaid proxy is
-        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`); while it
-        cannot be read yet the proxy is reported usable with reason
-        `BALANCE_UNAVAILABLE`, so callers can fail open.
+        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`). When the
+        balance cannot be read, the quota endpoint returns `usable: true` with
+        `BALANCE_UNAVAILABLE`. The gateway may still refuse the connection.
         """
         result = self.api.connect.proxies.quota(
             self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -12961,6 +13268,8 @@ class _RoutineRuns:
         self,
         *,
         from_: Union[str, datetime, None] | Omit = omit,
+        interval: Literal["day"] | Omit = omit,
+        timezone: str | Omit = omit,
         to: Union[str, datetime, None] | Omit = omit,
         trigger_id: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -12970,10 +13279,17 @@ class _RoutineRuns:
     ) -> RunMetricsResponse:
         """
         Return aggregate execution metrics — total count, counts by status, average
-        duration, and the last execution time. Can be scoped by `flowId` (one or more
-        flows), `agentId`, `triggerId`, and a `from`/`to` time range.
+        duration, and the last execution time. Can be scoped by `flowId`, `triggerId`,
+        and a `from`/`to` time range. Set `interval=day` with `timezone` to add an
+        ordered, zero-filled daily `series`.
 
         Args:
+          interval: Add a daily series. Requires `timezone`, `from` and `to`, with `from` before
+              `to` and at most 92 calendar days, `to` inclusive. Omit for totals only.
+
+          timezone: IANA time zone for calendar-day buckets, for example Europe/Berlin. Required
+              when `interval` is set; cannot be used without `interval`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -12985,6 +13301,8 @@ class _RoutineRuns:
         result = self.api.routines.runs.metrics(
             flow_id=self._owner.id,
             from_=from_,
+            interval=interval,
+            timezone=timezone,
             to=to,
             trigger_id=trigger_id,
             extra_headers=extra_headers,
@@ -13576,7 +13894,7 @@ class _RoutineDocument:
     def replace(
         self,
         *,
-        document: object | Omit = omit,
+        document: object,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -13645,6 +13963,7 @@ class Routine:
         owner = self
         self.runs = _RoutineRuns(api, owner)
         self.batches = RoutineBatchManager(api, owner.id)
+        self.batch_schedules = RoutineBatchScheduleManager(api, owner.id)
         self.scheduled_runs = _RoutineScheduledRuns(api, owner)
         self.state = _RoutineState(api, owner)
         self.actions = _RoutineActions(api, owner)
@@ -14165,39 +14484,6 @@ class RoutineRun:
             record_field(self.info, self._info_root, "status"),
         )
 
-    def screenshot(
-        self,
-        screenshot_id: str,
-        *,
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Redirects (302) to a freshly signed, time-limited image URL for a screenshot
-        captured during this execution. Owner-gated: 404 if the execution or the
-        screenshot does not belong to the caller.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        self.api.routines.runs.screenshot(
-            screenshot_id,
-            execution_id=self.id,
-            extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
-            timeout=timeout,
-        )
-        return None
-
     def abort(
         self,
         *,
@@ -14501,6 +14787,236 @@ class RoutineBatch:
         return result
 
     def __enter__(self) -> RoutineBatch:
+        return self
+
+    def __exit__(
+        self,
+        exc_type: Optional[builtins.type[BaseException]],
+        exc: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
+        return None
+
+
+class _RoutineBatchScheduleOccurrences:
+    def __init__(self, api: Mobilerun, owner: RoutineBatchSchedule) -> None:
+        self.api = api
+        self._owner = owner
+
+    @override
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}()"
+
+    def update(
+        self,
+        occurrence_id: str,
+        *,
+        status: Literal["planned", "paused", "skipped"],
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> OccurrenceUpdateResponse:
+        """
+        Only planned, paused or skipped occurrences within their starting deadline are
+        editable.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = self.api.routines.batch_schedules.occurrences.update(
+            occurrence_id,
+            flow_id=self._owner.flow_id,
+            schedule_id=self._owner.id,
+            status=status,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    def list(
+        self,
+        *,
+        page: int | Omit = omit,
+        page_size: int | Omit = omit,
+        status: Literal["upcoming", "all"] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> OccurrenceListResponse:
+        """Upcoming editable occurrences by default, ordered by nominal time.
+
+        Use
+        status=all for history.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        result = self.api.routines.batch_schedules.occurrences.list(
+            self._owner.id,
+            flow_id=self._owner.flow_id,
+            page=page,
+            page_size=page_size,
+            status=status,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        return result
+
+
+RoutineBatchScheduleInfo = Union[
+    BatchScheduleCreateResponse,
+    BatchScheduleRetrieveResponse,
+    __types_routines_batch_schedule_summary.BatchScheduleSummary,
+]
+
+
+class RoutineBatchSchedule:
+    def __init__(
+        self,
+        api: Mobilerun,
+        flow_id: str,
+        id: str,
+        info: Optional[RoutineBatchScheduleInfo] = None,
+        *,
+        owned: bool = False,
+        info_root: str = "data",
+    ) -> None:
+        self.api = api
+        self.id = id
+        self._flow_id = flow_id
+        self.info: Optional[RoutineBatchScheduleInfo] = info
+        self._info_root = info_root
+        self._owned = owned
+        owner = self
+        self.occurrences = _RoutineBatchScheduleOccurrences(api, owner)
+
+    @override
+    def __repr__(self) -> str:
+        fields = f", name={self.name!r}" if self.info is not None else ""
+        return f"{self.__class__.__name__}(id={self.id!r}{fields})"
+
+    @property
+    def flow_id(self) -> str:
+        return self._flow_id
+
+    def refresh(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BatchScheduleRetrieveResponse:
+        result = self.api.routines.batch_schedules.retrieve(
+            self.id,
+            flow_id=self.flow_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+        )
+        self.info = result
+        self._info_root = "data"
+        return result
+
+    @property
+    def name(self) -> Union[str, None]:
+        """Reads the last response without making a request."""
+        return cast(Union[str, None], record_field(self.info, self._info_root, "name"))
+
+    def update(
+        self,
+        *,
+        batch_template: batch_schedule_update_params.BatchTemplate | Omit = omit,
+        name: str | Omit = omit,
+        rules: Iterable[batch_schedule_update_params.Rule] | Omit = omit,
+        starting_deadline_seconds: int | Omit = omit,
+        suspend: bool | Omit = omit,
+        time_zone: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> BatchScheduleUpdateResponse:
+        """
+        Rule changes materialise independent occurrences for the next 30 days, up to 50.
+        Retained times keep their pause or skip choices. Suspension pauses firing
+        without changing occurrences. Occurrences are independent: after an outage or
+        resume, every occurrence within its starting deadline starts its own batch.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        result = self.api.routines.batch_schedules.update(
+            self.id,
+            flow_id=self.flow_id,
+            batch_template=batch_template,
+            name=name,
+            rules=rules,
+            starting_deadline_seconds=starting_deadline_seconds,
+            suspend=suspend,
+            time_zone=time_zone,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return result
+
+    def delete(
+        self,
+        *,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> None:
+        """Stops future occurrences. Batches that already started keep running."""
+        self.api.routines.batch_schedules.delete(
+            self.id,
+            flow_id=self.flow_id,
+            extra_headers=extra_headers,
+            extra_query=extra_query,
+            extra_body=extra_body,
+            timeout=timeout,
+            idempotency_key=idempotency_key,
+        )
+        return None
+
+    def __enter__(self) -> RoutineBatchSchedule:
         return self
 
     def __exit__(
@@ -15255,7 +15771,7 @@ class _PhoneNumberMessages:
         return result
 
 
-PhoneNumberInfo = Union[NumberCreateResponse, TypesNumberRetrieveResponse, __types_number_list_response.Item]
+PhoneNumberInfo = Union[NumberCreateResponse, NumberRetrieveResponse, __types_number_list_response.Item]
 
 
 class PhoneNumber:
@@ -15288,7 +15804,7 @@ class PhoneNumber:
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> TypesNumberRetrieveResponse:
+    ) -> NumberRetrieveResponse:
         result = self.api.numbers.retrieve(
             self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
         )
@@ -15390,27 +15906,30 @@ class PhoneNumber:
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> NumberMessage:
-        """Queues an SMS from one of the caller's numbers that can send.
+        """Queues a message from one of the caller's numbers that can send.
 
-        Replaying an
-        Idempotency-Key with the same payload returns the original message, reusing it
-        with a different payload returns 422. 409 capability_unavailable: this number
-        cannot send right now. 422 invalid_recipient / unsupported_destination /
-        body_too_long: the recipient or text does not fit the number. 429
-        daily_limit_reached: the rolling 24 h limit for the account is used up; 429
-        rate_limited: too many sends by the owner in a short window; 429
-        number_rate_limited: too many outbound sends from this number in the configured
-        window (all sends from this number count, including those made on your behalf).
-        403 send_disabled: self-service SMS send is switched off;
-        outbound_sms_not_granted: outbound SMS requires an admin grant.
+        The recipient
+        can be a phone number or, on numbers whose line is a phone that can address one,
+        an e-mail address (an Apple ID, sent as iMessage). Replaying an Idempotency-Key
+        with the same payload returns the original message, reusing it with a different
+        payload returns 422. 409 capability_unavailable: this number cannot send right
+        now. 422 invalid_recipient / unsupported_destination / body_too_long: the
+        recipient or text does not fit the number. 429 daily_limit_reached: the rolling
+        24 h limit for the account is used up; 429 rate_limited: too many sends by the
+        owner in a short window; 429 number_rate_limited: too many outbound sends from
+        this number in the configured window (all sends from this number count,
+        including those made on your behalf). 403 send_disabled: self-service SMS send
+        is switched off; outbound_sms_not_granted: outbound SMS requires an admin grant.
 
         Args:
           body: SMS body text, up to 1600 characters (longer bodies are rejected with 400). A
               number's own limit may be lower and is answered 422 body_too_long.
 
-          to: Recipient phone number, as E.164 or a US 10/11-digit number. Destinations the
-              number cannot send to are rejected with 422 unsupported_destination, non-numbers
-              with 422 invalid_recipient.
+          to: Recipient: a phone number (E.164 or a US 10/11-digit number), or an e-mail
+              address (an Apple ID, sent as iMessage) on numbers whose line is a phone that
+              can address one. A phone that cannot ends the message as failed. Destinations
+              the number cannot send to are rejected with 422 unsupported_destination, other
+              values with 422 invalid_recipient.
 
           delivery_report: Deprecated: best effort and ignored on most lines. Hosted SIM numbers return no
               carrier delivery report, so their messages end at `sent` and no
@@ -15448,12 +15967,12 @@ class PhoneNumber:
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
-    ) -> TypesNumberRetrieveResponse:
+    ) -> NumberRetrieveResponse:
         """Wait for the number to become active. awaiting_payment means checkout is not completed; the last response carried by WaitFailureError includes the checkout URL in data.checkoutUrl (data.checkout_url in Python). Sync requests cannot be hard-aborted in flight; cancellation and deadlines are checked between requests."""
 
         poll_api = self.api.with_options(max_retries=0)
 
-        def poll(remaining: float) -> TypesNumberRetrieveResponse:
+        def poll(remaining: float) -> NumberRetrieveResponse:
             result = poll_api.numbers.retrieve(
                 self.id, extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=remaining
             )
@@ -15511,6 +16030,7 @@ RoutineFileListPage = PagedObjectPage[RoutineFile, RoutineFileListResponse]
 RoutineListPage = PagedObjectPage[Routine, RoutineListResponse]
 RoutineRunListPage = PagedObjectPage[RoutineRun, RoutinesRunListResponse]
 RoutineBatchListPage = PagedObjectPage[RoutineBatch, BatchListResponse]
+RoutineBatchScheduleListPage = PagedObjectPage[RoutineBatchSchedule, BatchScheduleListResponse]
 FileObjectListPage = PagedObjectPage[FileObject, TypesFileListResponse]
 AgentListPage = ObjectPage[Agent, __types_agent_list_response.AgentListResponse]
 AgentRequestListPage = ObjectPage[AgentRequest, RequestListResponse]

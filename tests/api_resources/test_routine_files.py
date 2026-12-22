@@ -114,7 +114,7 @@ class TestRoutineFiles:
     def test_method_delete_many_with_all_params(self, client: Mobilerun) -> None:
         routine_file = client.routine_files.delete_many(
             execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            folder="x",
+            folder="/Exports/241109",
         )
         assert_matches_type(RoutineFileDeleteManyResponse, routine_file, path=["response"])
 
@@ -319,7 +319,7 @@ class TestAsyncRoutineFiles:
     async def test_method_delete_many_with_all_params(self, async_client: AsyncMobilerun) -> None:
         routine_file = await async_client.routine_files.delete_many(
             execution_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            folder="x",
+            folder="/Exports/241109",
         )
         assert_matches_type(RoutineFileDeleteManyResponse, routine_file, path=["response"])
 

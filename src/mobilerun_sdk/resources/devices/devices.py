@@ -57,14 +57,6 @@ from .tasks import (
     TasksResourceWithStreamingResponse,
     AsyncTasksResourceWithStreamingResponse,
 )
-from .number import (
-    NumberResource,
-    AsyncNumberResource,
-    NumberResourceWithRawResponse,
-    AsyncNumberResourceWithRawResponse,
-    NumberResourceWithStreamingResponse,
-    AsyncNumberResourceWithStreamingResponse,
-)
 from ...types import (
     device_list_params,
     device_reset_params,
@@ -101,6 +93,14 @@ from .profile import (
 )
 from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import is_given, path_template, maybe_transform, strip_not_given, async_maybe_transform
+from .elements import (
+    ElementsResource,
+    AsyncElementsResource,
+    ElementsResourceWithRawResponse,
+    AsyncElementsResourceWithRawResponse,
+    ElementsResourceWithStreamingResponse,
+    AsyncElementsResourceWithStreamingResponse,
+)
 from .keyboard import (
     KeyboardResource,
     AsyncKeyboardResource,
@@ -238,6 +238,10 @@ class DevicesResource(SyncAPIResource):
         return AppsResource(self._client)
 
     @cached_property
+    def elements(self) -> ElementsResource:
+        return ElementsResource(self._client)
+
+    @cached_property
     def esim(self) -> EsimResource:
         return EsimResource(self._client)
 
@@ -310,10 +314,6 @@ class DevicesResource(SyncAPIResource):
         return TrafficSessionsResource(self._client)
 
     @cached_property
-    def number(self) -> NumberResource:
-        return NumberResource(self._client)
-
-    @cached_property
     def with_raw_response(self) -> DevicesResourceWithRawResponse:
         """
         This property can be used as a prefix for any HTTP method call to return
@@ -350,6 +350,7 @@ class DevicesResource(SyncAPIResource):
         location: Location | Omit = omit,
         name: str | Omit = omit,
         proxy: device_create_params.Proxy | Omit = omit,
+        region: str | Omit = omit,
         timezone: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -392,6 +393,8 @@ class DevicesResource(SyncAPIResource):
               in the request body overrides the template's. Cannot be combined with profileId,
               apps or androidVersion. Omit it to create from the request alone.
 
+          region: Hardware region; omitted selects the default.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -416,6 +419,7 @@ class DevicesResource(SyncAPIResource):
                     "location": location,
                     "name": name,
                     "proxy": proxy,
+                    "region": region,
                     "timezone": timezone,
                 },
                 device_create_params.DeviceCreateParams,
@@ -491,6 +495,7 @@ class DevicesResource(SyncAPIResource):
         page_size: int | Omit = omit,
         platform: Literal["android", "ios"] | Omit = omit,
         provider_id: str | Omit = omit,
+        region: str | Omit = omit,
         search: str | Omit = omit,
         state: Optional[
             List[
@@ -537,6 +542,8 @@ class DevicesResource(SyncAPIResource):
 
           platform: Filter by the device's platform as served in the platform field.
 
+          region: Filter by hardware region.
+
           search: Case-insensitive search: matches devices whose name contains the term or whose
               ID starts with it. Combined with all other filters.
 
@@ -576,6 +583,7 @@ class DevicesResource(SyncAPIResource):
                         "page_size": page_size,
                         "platform": platform,
                         "provider_id": provider_id,
+                        "region": region,
                         "search": search,
                         "state": state,
                         "type": type,
@@ -1206,6 +1214,10 @@ class AsyncDevicesResource(AsyncAPIResource):
         return AsyncAppsResource(self._client)
 
     @cached_property
+    def elements(self) -> AsyncElementsResource:
+        return AsyncElementsResource(self._client)
+
+    @cached_property
     def esim(self) -> AsyncEsimResource:
         return AsyncEsimResource(self._client)
 
@@ -1278,10 +1290,6 @@ class AsyncDevicesResource(AsyncAPIResource):
         return AsyncTrafficSessionsResource(self._client)
 
     @cached_property
-    def number(self) -> AsyncNumberResource:
-        return AsyncNumberResource(self._client)
-
-    @cached_property
     def with_raw_response(self) -> AsyncDevicesResourceWithRawResponse:
         """
         This property can be used as a prefix for any HTTP method call to return
@@ -1318,6 +1326,7 @@ class AsyncDevicesResource(AsyncAPIResource):
         location: Location | Omit = omit,
         name: str | Omit = omit,
         proxy: device_create_params.Proxy | Omit = omit,
+        region: str | Omit = omit,
         timezone: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1360,6 +1369,8 @@ class AsyncDevicesResource(AsyncAPIResource):
               in the request body overrides the template's. Cannot be combined with profileId,
               apps or androidVersion. Omit it to create from the request alone.
 
+          region: Hardware region; omitted selects the default.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1384,6 +1395,7 @@ class AsyncDevicesResource(AsyncAPIResource):
                     "location": location,
                     "name": name,
                     "proxy": proxy,
+                    "region": region,
                     "timezone": timezone,
                 },
                 device_create_params.DeviceCreateParams,
@@ -1459,6 +1471,7 @@ class AsyncDevicesResource(AsyncAPIResource):
         page_size: int | Omit = omit,
         platform: Literal["android", "ios"] | Omit = omit,
         provider_id: str | Omit = omit,
+        region: str | Omit = omit,
         search: str | Omit = omit,
         state: Optional[
             List[
@@ -1505,6 +1518,8 @@ class AsyncDevicesResource(AsyncAPIResource):
 
           platform: Filter by the device's platform as served in the platform field.
 
+          region: Filter by hardware region.
+
           search: Case-insensitive search: matches devices whose name contains the term or whose
               ID starts with it. Combined with all other filters.
 
@@ -1544,6 +1559,7 @@ class AsyncDevicesResource(AsyncAPIResource):
                         "page_size": page_size,
                         "platform": platform,
                         "provider_id": provider_id,
+                        "region": region,
                         "search": search,
                         "state": state,
                         "type": type,
@@ -2230,6 +2246,10 @@ class DevicesResourceWithRawResponse:
         return AppsResourceWithRawResponse(self._devices.apps)
 
     @cached_property
+    def elements(self) -> ElementsResourceWithRawResponse:
+        return ElementsResourceWithRawResponse(self._devices.elements)
+
+    @cached_property
     def esim(self) -> EsimResourceWithRawResponse:
         return EsimResourceWithRawResponse(self._devices.esim)
 
@@ -2301,10 +2321,6 @@ class DevicesResourceWithRawResponse:
     def traffic_sessions(self) -> TrafficSessionsResourceWithRawResponse:
         return TrafficSessionsResourceWithRawResponse(self._devices.traffic_sessions)
 
-    @cached_property
-    def number(self) -> NumberResourceWithRawResponse:
-        return NumberResourceWithRawResponse(self._devices.number)
-
 
 class AsyncDevicesResourceWithRawResponse:
     def __init__(self, devices: AsyncDevicesResource) -> None:
@@ -2372,6 +2388,10 @@ class AsyncDevicesResourceWithRawResponse:
     @cached_property
     def apps(self) -> AsyncAppsResourceWithRawResponse:
         return AsyncAppsResourceWithRawResponse(self._devices.apps)
+
+    @cached_property
+    def elements(self) -> AsyncElementsResourceWithRawResponse:
+        return AsyncElementsResourceWithRawResponse(self._devices.elements)
 
     @cached_property
     def esim(self) -> AsyncEsimResourceWithRawResponse:
@@ -2445,10 +2465,6 @@ class AsyncDevicesResourceWithRawResponse:
     def traffic_sessions(self) -> AsyncTrafficSessionsResourceWithRawResponse:
         return AsyncTrafficSessionsResourceWithRawResponse(self._devices.traffic_sessions)
 
-    @cached_property
-    def number(self) -> AsyncNumberResourceWithRawResponse:
-        return AsyncNumberResourceWithRawResponse(self._devices.number)
-
 
 class DevicesResourceWithStreamingResponse:
     def __init__(self, devices: DevicesResource) -> None:
@@ -2516,6 +2532,10 @@ class DevicesResourceWithStreamingResponse:
     @cached_property
     def apps(self) -> AppsResourceWithStreamingResponse:
         return AppsResourceWithStreamingResponse(self._devices.apps)
+
+    @cached_property
+    def elements(self) -> ElementsResourceWithStreamingResponse:
+        return ElementsResourceWithStreamingResponse(self._devices.elements)
 
     @cached_property
     def esim(self) -> EsimResourceWithStreamingResponse:
@@ -2589,10 +2609,6 @@ class DevicesResourceWithStreamingResponse:
     def traffic_sessions(self) -> TrafficSessionsResourceWithStreamingResponse:
         return TrafficSessionsResourceWithStreamingResponse(self._devices.traffic_sessions)
 
-    @cached_property
-    def number(self) -> NumberResourceWithStreamingResponse:
-        return NumberResourceWithStreamingResponse(self._devices.number)
-
 
 class AsyncDevicesResourceWithStreamingResponse:
     def __init__(self, devices: AsyncDevicesResource) -> None:
@@ -2660,6 +2676,10 @@ class AsyncDevicesResourceWithStreamingResponse:
     @cached_property
     def apps(self) -> AsyncAppsResourceWithStreamingResponse:
         return AsyncAppsResourceWithStreamingResponse(self._devices.apps)
+
+    @cached_property
+    def elements(self) -> AsyncElementsResourceWithStreamingResponse:
+        return AsyncElementsResourceWithStreamingResponse(self._devices.elements)
 
     @cached_property
     def esim(self) -> AsyncEsimResourceWithStreamingResponse:
@@ -2732,7 +2752,3 @@ class AsyncDevicesResourceWithStreamingResponse:
     @cached_property
     def traffic_sessions(self) -> AsyncTrafficSessionsResourceWithStreamingResponse:
         return AsyncTrafficSessionsResourceWithStreamingResponse(self._devices.traffic_sessions)
-
-    @cached_property
-    def number(self) -> AsyncNumberResourceWithStreamingResponse:
-        return AsyncNumberResourceWithStreamingResponse(self._devices.number)

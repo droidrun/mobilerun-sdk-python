@@ -228,6 +228,7 @@ class BatchesResource(SyncAPIResource):
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
+        schedule_id: str | Omit = omit,
         status: Literal["pending", "running", "suspended", "succeeded", "failed", "cancelled"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -262,6 +263,7 @@ class BatchesResource(SyncAPIResource):
                     {
                         "page": page,
                         "page_size": page_size,
+                        "schedule_id": schedule_id,
                         "status": status,
                     },
                     batch_list_params.BatchListParams,
@@ -612,6 +614,7 @@ class AsyncBatchesResource(AsyncAPIResource):
         *,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
+        schedule_id: str | Omit = omit,
         status: Literal["pending", "running", "suspended", "succeeded", "failed", "cancelled"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -646,6 +649,7 @@ class AsyncBatchesResource(AsyncAPIResource):
                     {
                         "page": page,
                         "page_size": page_size,
+                        "schedule_id": schedule_id,
                         "status": status,
                     },
                     batch_list_params.BatchListParams,

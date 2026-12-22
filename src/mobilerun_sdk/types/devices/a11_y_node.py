@@ -58,4 +58,6 @@ class A11YNode(BaseModel):
 
     hint: Optional[str] = None
 
+    is_editable: Optional[bool] = FieldInfo(alias="isEditable", default=None)
+
     is_visible_to_user: Optional[bool] = FieldInfo(alias="isVisibleToUser", default=None)

@@ -125,6 +125,9 @@ class Data(BaseModel):
 
     slug: str
 
+    success_fee_minutes: Optional[float] = FieldInfo(alias="successFeeMinutes", default=None)
+    """Extra function minutes charged once per succeeded run; null = no fee."""
+
     summary: str
 
     title: str

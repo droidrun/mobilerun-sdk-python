@@ -45,8 +45,21 @@ class Batch(BaseModel):
 
     parallelism: int
 
+    scheduled_for: Optional[datetime] = FieldInfo(alias="scheduledFor", default=None)
+
+    schedule_id: Optional[str] = FieldInfo(alias="scheduleId", default=None)
+
+    schedule_name: Optional[str] = FieldInfo(alias="scheduleName", default=None)
+
     start_at: Optional[datetime] = FieldInfo(alias="startAt", default=None)
 
     started_at: Optional[datetime] = FieldInfo(alias="startedAt", default=None)
 
     status: Literal["pending", "running", "suspended", "succeeded", "failed", "cancelled"]
+
+    success_rate: Optional[float] = FieldInfo(alias="successRate", default=None)
+    """
+    Percentage 0–100 of finished items that succeeded: succeeded ÷ (succeeded +
+    failed), by each item's final outcome; cancelled items are not counted. Null
+    when no item finished.
+    """

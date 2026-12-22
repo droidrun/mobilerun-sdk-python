@@ -72,6 +72,14 @@ from .scheduled_runs import (
     ScheduledRunsResourceWithStreamingResponse,
     AsyncScheduledRunsResourceWithStreamingResponse,
 )
+from .batch_schedules import (
+    BatchSchedulesResource,
+    AsyncBatchSchedulesResource,
+    BatchSchedulesResourceWithRawResponse,
+    AsyncBatchSchedulesResourceWithRawResponse,
+    BatchSchedulesResourceWithStreamingResponse,
+    AsyncBatchSchedulesResourceWithStreamingResponse,
+)
 
 __all__ = [
     "RunsResource",
@@ -86,6 +94,12 @@ __all__ = [
     "AsyncBatchesResourceWithRawResponse",
     "BatchesResourceWithStreamingResponse",
     "AsyncBatchesResourceWithStreamingResponse",
+    "BatchSchedulesResource",
+    "AsyncBatchSchedulesResource",
+    "BatchSchedulesResourceWithRawResponse",
+    "AsyncBatchSchedulesResourceWithRawResponse",
+    "BatchSchedulesResourceWithStreamingResponse",
+    "AsyncBatchSchedulesResourceWithStreamingResponse",
     "ScheduledRunsResource",
     "AsyncScheduledRunsResource",
     "ScheduledRunsResourceWithRawResponse",

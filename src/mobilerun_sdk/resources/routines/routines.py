@@ -102,6 +102,14 @@ from ...types.routine_create_response import RoutineCreateResponse
 from ...types.routine_delete_response import RoutineDeleteResponse
 from ...types.routine_update_response import RoutineUpdateResponse
 from ...types.routine_verify_response import RoutineVerifyResponse
+from .batch_schedules.batch_schedules import (
+    BatchSchedulesResource,
+    AsyncBatchSchedulesResource,
+    BatchSchedulesResourceWithRawResponse,
+    AsyncBatchSchedulesResourceWithRawResponse,
+    BatchSchedulesResourceWithStreamingResponse,
+    AsyncBatchSchedulesResourceWithStreamingResponse,
+)
 from ...types.routine_dry_run_response import RoutineDryRunResponse
 from ...types.routine_unblock_response import RoutineUnblockResponse
 from ...types.routine_activate_response import RoutineActivateResponse
@@ -121,6 +129,10 @@ class RoutinesResource(SyncAPIResource):
     @cached_property
     def batches(self) -> BatchesResource:
         return BatchesResource(self._client)
+
+    @cached_property
+    def batch_schedules(self) -> BatchSchedulesResource:
+        return BatchSchedulesResource(self._client)
 
     @cached_property
     def scheduled_runs(self) -> ScheduledRunsResource:
@@ -596,14 +608,11 @@ class RoutinesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RoutineCapacityResponse:
         """
-        Returns the environment routine limit and remaining capacity for this owner and
-        agent bucket, counting enabled and disabled non-deleted flows. Omit agentId (or
-        use unassigned) for the unassigned bucket. This is advisory; create and clone
-        enforce admission under a bucket lock.
+        Counts enabled routines of the owner against the plan's `routines` grant.
+        Advisory; the write path decides.
 
         Args:
-          agent_id: Agent bucket UUID or unassigned. Omit on list to include every bucket; omit on
-              capacity for unassigned.
+          agent_id: Agent UUID or unassigned. Ignored for owner-wide capacity.
 
           extra_headers: Send extra headers
 
@@ -1136,6 +1145,10 @@ class AsyncRoutinesResource(AsyncAPIResource):
         return AsyncBatchesResource(self._client)
 
     @cached_property
+    def batch_schedules(self) -> AsyncBatchSchedulesResource:
+        return AsyncBatchSchedulesResource(self._client)
+
+    @cached_property
     def scheduled_runs(self) -> AsyncScheduledRunsResource:
         return AsyncScheduledRunsResource(self._client)
 
@@ -1609,14 +1622,11 @@ class AsyncRoutinesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RoutineCapacityResponse:
         """
-        Returns the environment routine limit and remaining capacity for this owner and
-        agent bucket, counting enabled and disabled non-deleted flows. Omit agentId (or
-        use unassigned) for the unassigned bucket. This is advisory; create and clone
-        enforce admission under a bucket lock.
+        Counts enabled routines of the owner against the plan's `routines` grant.
+        Advisory; the write path decides.
 
         Args:
-          agent_id: Agent bucket UUID or unassigned. Omit on list to include every bucket; omit on
-              capacity for unassigned.
+          agent_id: Agent UUID or unassigned. Ignored for owner-wide capacity.
 
           extra_headers: Send extra headers
 
@@ -2197,6 +2207,10 @@ class RoutinesResourceWithRawResponse:
         return BatchesResourceWithRawResponse(self._routines.batches)
 
     @cached_property
+    def batch_schedules(self) -> BatchSchedulesResourceWithRawResponse:
+        return BatchSchedulesResourceWithRawResponse(self._routines.batch_schedules)
+
+    @cached_property
     def scheduled_runs(self) -> ScheduledRunsResourceWithRawResponse:
         return ScheduledRunsResourceWithRawResponse(self._routines.scheduled_runs)
 
@@ -2275,6 +2289,10 @@ class AsyncRoutinesResourceWithRawResponse:
     @cached_property
     def batches(self) -> AsyncBatchesResourceWithRawResponse:
         return AsyncBatchesResourceWithRawResponse(self._routines.batches)
+
+    @cached_property
+    def batch_schedules(self) -> AsyncBatchSchedulesResourceWithRawResponse:
+        return AsyncBatchSchedulesResourceWithRawResponse(self._routines.batch_schedules)
 
     @cached_property
     def scheduled_runs(self) -> AsyncScheduledRunsResourceWithRawResponse:
@@ -2357,6 +2375,10 @@ class RoutinesResourceWithStreamingResponse:
         return BatchesResourceWithStreamingResponse(self._routines.batches)
 
     @cached_property
+    def batch_schedules(self) -> BatchSchedulesResourceWithStreamingResponse:
+        return BatchSchedulesResourceWithStreamingResponse(self._routines.batch_schedules)
+
+    @cached_property
     def scheduled_runs(self) -> ScheduledRunsResourceWithStreamingResponse:
         return ScheduledRunsResourceWithStreamingResponse(self._routines.scheduled_runs)
 
@@ -2435,6 +2457,10 @@ class AsyncRoutinesResourceWithStreamingResponse:
     @cached_property
     def batches(self) -> AsyncBatchesResourceWithStreamingResponse:
         return AsyncBatchesResourceWithStreamingResponse(self._routines.batches)
+
+    @cached_property
+    def batch_schedules(self) -> AsyncBatchSchedulesResourceWithStreamingResponse:
+        return AsyncBatchSchedulesResourceWithStreamingResponse(self._routines.batch_schedules)
 
     @cached_property
     def scheduled_runs(self) -> AsyncScheduledRunsResourceWithStreamingResponse:

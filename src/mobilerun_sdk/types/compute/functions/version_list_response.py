@@ -24,6 +24,11 @@ __all__ = [
     "DataItemManifest",
     "DataItemManifestCredential",
     "DataItemRequires",
+    "DataItemRequiresSlot",
+    "DataItemRequiresSlotUnionMember0",
+    "DataItemRequiresSlotUnionMember1",
+    "DataItemRequiresSlotUnionMember2",
+    "DataItemRequiresSlotUnionMember3",
 ]
 
 
@@ -128,6 +133,50 @@ class DataItemManifest(BaseModel):
     scopes: Optional[List[str]] = None
 
 
+class DataItemRequiresSlotUnionMember0(BaseModel):
+    kind: Literal["mailbox"]
+
+    many: bool
+
+    name: str
+
+
+class DataItemRequiresSlotUnionMember1(BaseModel):
+    kind: Literal["mailboxes"]
+
+    many: Literal[False]
+
+    name: str
+
+
+class DataItemRequiresSlotUnionMember2(BaseModel):
+    kind: Literal["credential"]
+
+    many: bool
+
+    name: str
+
+    package: str
+
+
+class DataItemRequiresSlotUnionMember3(BaseModel):
+    kind: Literal["credentials"]
+
+    many: Literal[False]
+
+    name: str
+
+    package: str
+
+
+DataItemRequiresSlot: TypeAlias = Union[
+    DataItemRequiresSlotUnionMember0,
+    DataItemRequiresSlotUnionMember1,
+    DataItemRequiresSlotUnionMember2,
+    DataItemRequiresSlotUnionMember3,
+]
+
+
 class DataItemRequires(BaseModel):
     """
     What the function declares it needs; null for a version inspected by an older runtime.
@@ -156,6 +205,8 @@ class DataItemRequires(BaseModel):
     Label of the mailbox the function binds with binding(label=...); absent when it
     takes the owner's only mailbox or uses none.
     """
+
+    slots: Optional[List[DataItemRequiresSlot]] = None
 
 
 class DataItem(BaseModel):

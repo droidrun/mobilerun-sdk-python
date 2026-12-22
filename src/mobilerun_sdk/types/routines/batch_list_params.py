@@ -14,4 +14,6 @@ class BatchListParams(TypedDict, total=False):
 
     page_size: Annotated[int, PropertyInfo(alias="pageSize")]
 
+    schedule_id: Annotated[str, PropertyInfo(alias="scheduleId")]
+
     status: Literal["pending", "running", "suspended", "succeeded", "failed", "cancelled"]
