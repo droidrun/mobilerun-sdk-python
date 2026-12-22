@@ -17,10 +17,12 @@ class MessageSendParams(TypedDict, total=False):
     """
 
     to: Required[str]
-    """Recipient phone number, as E.164 or a US 10/11-digit number.
-
-    Destinations the number cannot send to are rejected with 422
-    unsupported_destination, non-numbers with 422 invalid_recipient.
+    """
+    Recipient: a phone number (E.164 or a US 10/11-digit number), or an e-mail
+    address (an Apple ID, sent as iMessage) on numbers whose line is a phone that
+    can address one. A phone that cannot ends the message as failed. Destinations
+    the number cannot send to are rejected with 422 unsupported_destination, other
+    values with 422 invalid_recipient.
     """
 
     delivery_report: Annotated[bool, PropertyInfo(alias="deliveryReport")]

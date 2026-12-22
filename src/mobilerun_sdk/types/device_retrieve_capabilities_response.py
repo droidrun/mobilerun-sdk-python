@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Optional
+from typing import List, Optional
 from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
@@ -35,7 +35,7 @@ class Capabilities(BaseModel):
 
     geo: bool
 
-    human_touch: bool = FieldInfo(alias="humanTouch")
+    humanize: bool
 
     identity_reset: bool = FieldInfo(alias="identityReset")
 
@@ -45,6 +45,9 @@ class Capabilities(BaseModel):
 
     microphone_injection: bool = FieldInfo(alias="microphoneInjection")
 
+    number_assignment: bool = FieldInfo(alias="numberAssignment")
+    """The device can hold an assigned cloud number."""
+
     proxy: bool
 
     reboot: bool
@@ -53,9 +56,17 @@ class Capabilities(BaseModel):
 
     reset: bool
 
+    reset_preserve: List[Literal["proxy", "location", "locale", "timezone"]] = FieldInfo(alias="resetPreserve")
+
+    set_fingerprint: bool = FieldInfo(alias="setFingerprint")
+
+    set_geo: bool = FieldInfo(alias="setGeo")
+
+    set_time: bool = FieldInfo(alias="setTime")
+
     shell: bool
 
-    spoofing: bool
+    sms_send: bool = FieldInfo(alias="smsSend")
 
     stop: bool
 

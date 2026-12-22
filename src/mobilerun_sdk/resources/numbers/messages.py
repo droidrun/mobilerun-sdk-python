@@ -22,6 +22,7 @@ from ..._base_client import make_request_options
 from ...types.numbers import message_list_params, message_send_params
 from ...types.numbers.message_list_response import MessageListResponse
 from ...types.numbers.message_send_response import MessageSendResponse
+from ...types.numbers.message_delete_response import MessageDeleteResponse
 
 __all__ = ["MessagesResource", "AsyncMessagesResource"]
 
@@ -97,6 +98,50 @@ class MessagesResource(SyncAPIResource):
             cast_to=MessageListResponse,
         )
 
+    def delete(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> MessageDeleteResponse:
+        """Deletes one of the caller's messages.
+
+        Inbound messages received on a BYO phone
+        are also removed from that phone; this takes one to three minutes, so the call
+        returns 202 and `deletion.state` shows the progress. A deleted message is no
+        longer returned by any read. The sender's own phone is never affected.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._delete(
+            path_template("/numbers/messages/{id}", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=MessageDeleteResponse,
+        )
+
     def send(
         self,
         id: str,
@@ -112,27 +157,30 @@ class MessagesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> MessageSendResponse:
-        """Queues an SMS from one of the caller's numbers that can send.
+        """Queues a message from one of the caller's numbers that can send.
 
-        Replaying an
-        Idempotency-Key with the same payload returns the original message, reusing it
-        with a different payload returns 422. 409 capability_unavailable: this number
-        cannot send right now. 422 invalid_recipient / unsupported_destination /
-        body_too_long: the recipient or text does not fit the number. 429
-        daily_limit_reached: the rolling 24 h limit for the account is used up; 429
-        rate_limited: too many sends by the owner in a short window; 429
-        number_rate_limited: too many outbound sends from this number in the configured
-        window (all sends from this number count, including those made on your behalf).
-        403 send_disabled: self-service SMS send is switched off;
-        outbound_sms_not_granted: outbound SMS requires an admin grant.
+        The recipient
+        can be a phone number or, on numbers whose line is a phone that can address one,
+        an e-mail address (an Apple ID, sent as iMessage). Replaying an Idempotency-Key
+        with the same payload returns the original message, reusing it with a different
+        payload returns 422. 409 capability_unavailable: this number cannot send right
+        now. 422 invalid_recipient / unsupported_destination / body_too_long: the
+        recipient or text does not fit the number. 429 daily_limit_reached: the rolling
+        24 h limit for the account is used up; 429 rate_limited: too many sends by the
+        owner in a short window; 429 number_rate_limited: too many outbound sends from
+        this number in the configured window (all sends from this number count,
+        including those made on your behalf). 403 send_disabled: self-service SMS send
+        is switched off; outbound_sms_not_granted: outbound SMS requires an admin grant.
 
         Args:
           body: SMS body text, up to 1600 characters (longer bodies are rejected with 400). A
               number's own limit may be lower and is answered 422 body_too_long.
 
-          to: Recipient phone number, as E.164 or a US 10/11-digit number. Destinations the
-              number cannot send to are rejected with 422 unsupported_destination, non-numbers
-              with 422 invalid_recipient.
+          to: Recipient: a phone number (E.164 or a US 10/11-digit number), or an e-mail
+              address (an Apple ID, sent as iMessage) on numbers whose line is a phone that
+              can address one. A phone that cannot ends the message as failed. Destinations
+              the number cannot send to are rejected with 422 unsupported_destination, other
+              values with 422 invalid_recipient.
 
           delivery_report: Deprecated: best effort and ignored on most lines. Hosted SIM numbers return no
               carrier delivery report, so their messages end at `sent` and no
@@ -242,6 +290,50 @@ class AsyncMessagesResource(AsyncAPIResource):
             cast_to=MessageListResponse,
         )
 
+    async def delete(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> MessageDeleteResponse:
+        """Deletes one of the caller's messages.
+
+        Inbound messages received on a BYO phone
+        are also removed from that phone; this takes one to three minutes, so the call
+        returns 202 and `deletion.state` shows the progress. A deleted message is no
+        longer returned by any read. The sender's own phone is never affected.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._delete(
+            path_template("/numbers/messages/{id}", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=MessageDeleteResponse,
+        )
+
     async def send(
         self,
         id: str,
@@ -257,27 +349,30 @@ class AsyncMessagesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> MessageSendResponse:
-        """Queues an SMS from one of the caller's numbers that can send.
+        """Queues a message from one of the caller's numbers that can send.
 
-        Replaying an
-        Idempotency-Key with the same payload returns the original message, reusing it
-        with a different payload returns 422. 409 capability_unavailable: this number
-        cannot send right now. 422 invalid_recipient / unsupported_destination /
-        body_too_long: the recipient or text does not fit the number. 429
-        daily_limit_reached: the rolling 24 h limit for the account is used up; 429
-        rate_limited: too many sends by the owner in a short window; 429
-        number_rate_limited: too many outbound sends from this number in the configured
-        window (all sends from this number count, including those made on your behalf).
-        403 send_disabled: self-service SMS send is switched off;
-        outbound_sms_not_granted: outbound SMS requires an admin grant.
+        The recipient
+        can be a phone number or, on numbers whose line is a phone that can address one,
+        an e-mail address (an Apple ID, sent as iMessage). Replaying an Idempotency-Key
+        with the same payload returns the original message, reusing it with a different
+        payload returns 422. 409 capability_unavailable: this number cannot send right
+        now. 422 invalid_recipient / unsupported_destination / body_too_long: the
+        recipient or text does not fit the number. 429 daily_limit_reached: the rolling
+        24 h limit for the account is used up; 429 rate_limited: too many sends by the
+        owner in a short window; 429 number_rate_limited: too many outbound sends from
+        this number in the configured window (all sends from this number count,
+        including those made on your behalf). 403 send_disabled: self-service SMS send
+        is switched off; outbound_sms_not_granted: outbound SMS requires an admin grant.
 
         Args:
           body: SMS body text, up to 1600 characters (longer bodies are rejected with 400). A
               number's own limit may be lower and is answered 422 body_too_long.
 
-          to: Recipient phone number, as E.164 or a US 10/11-digit number. Destinations the
-              number cannot send to are rejected with 422 unsupported_destination, non-numbers
-              with 422 invalid_recipient.
+          to: Recipient: a phone number (E.164 or a US 10/11-digit number), or an e-mail
+              address (an Apple ID, sent as iMessage) on numbers whose line is a phone that
+              can address one. A phone that cannot ends the message as failed. Destinations
+              the number cannot send to are rejected with 422 unsupported_destination, other
+              values with 422 invalid_recipient.
 
           delivery_report: Deprecated: best effort and ignored on most lines. Hosted SIM numbers return no
               carrier delivery report, so their messages end at `sent` and no
@@ -323,6 +418,9 @@ class MessagesResourceWithRawResponse:
         self.list = to_raw_response_wrapper(
             messages.list,
         )
+        self.delete = to_raw_response_wrapper(
+            messages.delete,
+        )
         self.send = to_raw_response_wrapper(
             messages.send,
         )
@@ -334,6 +432,9 @@ class AsyncMessagesResourceWithRawResponse:
 
         self.list = async_to_raw_response_wrapper(
             messages.list,
+        )
+        self.delete = async_to_raw_response_wrapper(
+            messages.delete,
         )
         self.send = async_to_raw_response_wrapper(
             messages.send,
@@ -347,6 +448,9 @@ class MessagesResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             messages.list,
         )
+        self.delete = to_streamed_response_wrapper(
+            messages.delete,
+        )
         self.send = to_streamed_response_wrapper(
             messages.send,
         )
@@ -358,6 +462,9 @@ class AsyncMessagesResourceWithStreamingResponse:
 
         self.list = async_to_streamed_response_wrapper(
             messages.list,
+        )
+        self.delete = async_to_streamed_response_wrapper(
+            messages.delete,
         )
         self.send = async_to_streamed_response_wrapper(
             messages.send,

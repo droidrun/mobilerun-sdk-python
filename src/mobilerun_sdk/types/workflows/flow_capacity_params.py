@@ -12,7 +12,4 @@ __all__ = ["FlowCapacityParams"]
 
 class FlowCapacityParams(TypedDict, total=False):
     agent_id: Annotated[Union[str, Literal["unassigned"]], PropertyInfo(alias="agentId")]
-    """Agent bucket UUID or unassigned.
-
-    Omit on list to include every bucket; omit on capacity for unassigned.
-    """
+    """Agent UUID or unassigned. Ignored for owner-wide capacity."""

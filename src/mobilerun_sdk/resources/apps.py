@@ -93,6 +93,7 @@ class AppsResource(SyncAPIResource):
         platform: Literal["all", "android", "ios"] | Omit = omit,
         query: str | Omit = omit,
         sort_by: Literal["createdAt", "name"] | Omit = omit,
+        source: Literal["user", "system", "portal", "store"] | Omit = omit,
         status: Literal["all", "queued", "available", "failed", "pruned"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -105,6 +106,9 @@ class AppsResource(SyncAPIResource):
         Retrieves a paginated list of apps with filtering and search capabilities
 
         Args:
+          source: Only list apps that have a version of this source (for example `user` for the
+              apps you uploaded).
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -128,6 +132,7 @@ class AppsResource(SyncAPIResource):
                         "platform": platform,
                         "query": query,
                         "sort_by": sort_by,
+                        "source": source,
                         "status": status,
                     },
                     app_list_params.AppListParams,
@@ -148,9 +153,10 @@ class AppsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppDeleteResponse:
-        """Deletes an uploaded app by ID.
+        """Deletes your uploads for this app.
 
-        Removes its files and metadata.
+        Keeps available Store versions in your
+        library. If you have no uploads, nothing changes.
 
         Args:
           extra_headers: Send extra headers
@@ -189,10 +195,12 @@ class AppsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppConfirmUploadResponse:
-        """
-        Verifies the uploaded files and sets the app version status to available.
-        Idempotent: replaying confirmation for an already-available version returns the
-        same successful response without re-verifying the files.
+        """Verifies uploads before making the version available.
+
+        For Android APKs, upload a
+        standalone APK or a complete set. Missing splits return 400
+        upload_missing_splits. Malformed or mismatched APKs return 400
+        upload_invalid_apk. Replaying a successful confirmation skips verification.
 
         Args:
           extra_headers: Send extra headers
@@ -248,14 +256,17 @@ class AppsResource(SyncAPIResource):
         `Idempotent-Replayed: true`, and never creates a second version. An
         Idempotency-Key is honoured for 7 days; after that it behaves like a fresh
         request. A replay whose version was deleted is a 404; a replay whose version
-        already left the queued state is a 409 `idempotency_key_consumed`; a replay that
-        cannot get the version lock within 5 s is a 409
+        already left the queued state is a 409 `idempotency_key_consumed`; a request for
+        a version code that is already available is a 409 and leaves that version
+        unchanged; a replay that cannot get the version lock within 5 s is a 409
         `idempotency_request_in_progress`. Every response produced by a replay,
         including those 404/409 errors, carries `Idempotent-Replayed: true`. A same-key
         request still in flight after a 5 s wait is a 409
-        `idempotency_request_in_progress` (retry after `Retry-After`). If signing fails,
-        nothing is persisted (with or without a key) and the same request, key included,
-        can be retried.
+        `idempotency_request_in_progress` (retry after `Retry-After`). With Files
+        enabled, SHA and sizeBytes on every member select strict canonical uploads.
+        Otherwise returns r2UploadUrls for plain Files PUTs. Confirmation measures size
+        without digest verification. Files identities persist across target failures so
+        the same key can resume the same members.
 
         Args:
           country: Country code for Search Results
@@ -344,8 +355,10 @@ class AppsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppMarkFailedResponse:
-        """
-        Sets the app status to failed.
+        """Sets a queued app version to failed.
+
+        Already-failed versions return success; any
+        other status (for example available) is a 409 and stays unchanged.
 
         Args:
           extra_headers: Send extra headers
@@ -459,6 +472,7 @@ class AsyncAppsResource(AsyncAPIResource):
         platform: Literal["all", "android", "ios"] | Omit = omit,
         query: str | Omit = omit,
         sort_by: Literal["createdAt", "name"] | Omit = omit,
+        source: Literal["user", "system", "portal", "store"] | Omit = omit,
         status: Literal["all", "queued", "available", "failed", "pruned"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -471,6 +485,9 @@ class AsyncAppsResource(AsyncAPIResource):
         Retrieves a paginated list of apps with filtering and search capabilities
 
         Args:
+          source: Only list apps that have a version of this source (for example `user` for the
+              apps you uploaded).
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -494,6 +511,7 @@ class AsyncAppsResource(AsyncAPIResource):
                         "platform": platform,
                         "query": query,
                         "sort_by": sort_by,
+                        "source": source,
                         "status": status,
                     },
                     app_list_params.AppListParams,
@@ -514,9 +532,10 @@ class AsyncAppsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppDeleteResponse:
-        """Deletes an uploaded app by ID.
+        """Deletes your uploads for this app.
 
-        Removes its files and metadata.
+        Keeps available Store versions in your
+        library. If you have no uploads, nothing changes.
 
         Args:
           extra_headers: Send extra headers
@@ -555,10 +574,12 @@ class AsyncAppsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppConfirmUploadResponse:
-        """
-        Verifies the uploaded files and sets the app version status to available.
-        Idempotent: replaying confirmation for an already-available version returns the
-        same successful response without re-verifying the files.
+        """Verifies uploads before making the version available.
+
+        For Android APKs, upload a
+        standalone APK or a complete set. Missing splits return 400
+        upload_missing_splits. Malformed or mismatched APKs return 400
+        upload_invalid_apk. Replaying a successful confirmation skips verification.
 
         Args:
           extra_headers: Send extra headers
@@ -614,14 +635,17 @@ class AsyncAppsResource(AsyncAPIResource):
         `Idempotent-Replayed: true`, and never creates a second version. An
         Idempotency-Key is honoured for 7 days; after that it behaves like a fresh
         request. A replay whose version was deleted is a 404; a replay whose version
-        already left the queued state is a 409 `idempotency_key_consumed`; a replay that
-        cannot get the version lock within 5 s is a 409
+        already left the queued state is a 409 `idempotency_key_consumed`; a request for
+        a version code that is already available is a 409 and leaves that version
+        unchanged; a replay that cannot get the version lock within 5 s is a 409
         `idempotency_request_in_progress`. Every response produced by a replay,
         including those 404/409 errors, carries `Idempotent-Replayed: true`. A same-key
         request still in flight after a 5 s wait is a 409
-        `idempotency_request_in_progress` (retry after `Retry-After`). If signing fails,
-        nothing is persisted (with or without a key) and the same request, key included,
-        can be retried.
+        `idempotency_request_in_progress` (retry after `Retry-After`). With Files
+        enabled, SHA and sizeBytes on every member select strict canonical uploads.
+        Otherwise returns r2UploadUrls for plain Files PUTs. Confirmation measures size
+        without digest verification. Files identities persist across target failures so
+        the same key can resume the same members.
 
         Args:
           country: Country code for Search Results
@@ -710,8 +734,10 @@ class AsyncAppsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> AppMarkFailedResponse:
-        """
-        Sets the app status to failed.
+        """Sets a queued app version to failed.
+
+        Already-failed versions return success; any
+        other status (for example available) is a 409 and stays unchanged.
 
         Args:
           extra_headers: Send extra headers
