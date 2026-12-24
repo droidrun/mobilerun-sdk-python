@@ -13,9 +13,11 @@ from .country_list_params import CountryListParams as CountryListParams
 from .proxy_list_response import ProxyListResponse as ProxyListResponse
 from .proxy_ping_response import ProxyPingResponse as ProxyPingResponse
 from .proxy_update_params import ProxyUpdateParams as ProxyUpdateParams
+from .proxy_quota_response import ProxyQuotaResponse as ProxyQuotaResponse
 from .user_create_response import UserCreateResponse as UserCreateResponse
 from .user_update_response import UserUpdateResponse as UserUpdateResponse
 from .country_list_response import CountryListResponse as CountryListResponse
+from .proxy_rotate_response import ProxyRotateResponse as ProxyRotateResponse
 from .proxy_update_response import ProxyUpdateResponse as ProxyUpdateResponse
 from .user_retrieve_response import UserRetrieveResponse as UserRetrieveResponse
 from .proxy_checkout_response import ProxyCheckoutResponse as ProxyCheckoutResponse
