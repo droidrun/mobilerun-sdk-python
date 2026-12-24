@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from .a11_y_node import A11YNode as A11YNode
+from .element_match import ElementMatch as ElementMatch
 from .app_list_params import AppListParams as AppListParams
 from .app_stop_params import AppStopParams as AppStopParams
 from .state_ui_params import StateUiParams as StateUiParams
@@ -19,9 +20,10 @@ from .esim_remove_params import EsimRemoveParams as EsimRemoveParams
 from .file_delete_params import FileDeleteParams as FileDeleteParams
 from .file_list_response import FileListResponse as FileListResponse
 from .file_upload_params import FileUploadParams as FileUploadParams
-from .number_bind_params import NumberBindParams as NumberBindParams
 from .task_list_response import TaskListResponse as TaskListResponse
 from .action_swipe_params import ActionSwipeParams as ActionSwipeParams
+from .element_find_params import ElementFindParams as ElementFindParams
+from .element_find_result import ElementFindResult as ElementFindResult
 from .keyboard_key_params import KeyboardKeyParams as KeyboardKeyParams
 from .kiosk_enable_params import KioskEnableParams as KioskEnableParams
 from .language_set_params import LanguageSetParams as LanguageSetParams
@@ -34,7 +36,6 @@ from .clipboard_set_params import ClipboardSetParams as ClipboardSetParams
 from .esim_activate_params import EsimActivateParams as EsimActivateParams
 from .esim_status_response import EsimStatusResponse as EsimStatusResponse
 from .file_download_params import FileDownloadParams as FileDownloadParams
-from .number_bind_response import NumberBindResponse as NumberBindResponse
 from .proxy_connect_params import ProxyConnectParams as ProxyConnectParams
 from .keyboard_write_params import KeyboardWriteParams as KeyboardWriteParams
 from .language_get_response import LanguageGetResponse as LanguageGetResponse
@@ -46,26 +47,32 @@ from .timezone_get_response import TimezoneGetResponse as TimezoneGetResponse
 from .clipboard_get_response import ClipboardGetResponse as ClipboardGetResponse
 from .esim_activate_response import EsimActivateResponse as EsimActivateResponse
 from .file_download_response import FileDownloadResponse as FileDownloadResponse
-from .number_unbind_response import NumberUnbindResponse as NumberUnbindResponse
 from .recording_start_params import RecordingStartParams as RecordingStartParams
 from .screenshot_list_params import ScreenshotListParams as ScreenshotListParams
+from .screenshot_save_params import ScreenshotSaveParams as ScreenshotSaveParams
 from .esim_set_roaming_params import EsimSetRoamingParams as EsimSetRoamingParams
 from .recording_list_response import RecordingListResponse as RecordingListResponse
 from .recording_stop_response import RecordingStopResponse as RecordingStopResponse
 from .state_screenshot_params import StateScreenshotParams as StateScreenshotParams
-from .number_retrieve_response import NumberRetrieveResponse as NumberRetrieveResponse
 from .recording_start_response import RecordingStartResponse as RecordingStartResponse
 from .screenshot_list_response import ScreenshotListResponse as ScreenshotListResponse
+from .screenshot_save_response import ScreenshotSaveResponse as ScreenshotSaveResponse
+from .recording_list_all_params import RecordingListAllParams as RecordingListAllParams
 from .recording_status_response import RecordingStatusResponse as RecordingStatusResponse
 from .screenshot_capture_params import ScreenshotCaptureParams as ScreenshotCaptureParams
 from .state_screenshot_response import StateScreenshotResponse as StateScreenshotResponse
 from .app_list_installs_response import AppListInstallsResponse as AppListInstallsResponse
+from .idle_timeout_update_params import IdleTimeoutUpdateParams as IdleTimeoutUpdateParams
+from .screenshot_list_all_params import ScreenshotListAllParams as ScreenshotListAllParams
+from .recording_list_all_response import RecordingListAllResponse as RecordingListAllResponse
 from .screenshot_capture_response import ScreenshotCaptureResponse as ScreenshotCaptureResponse
 from .traffic_session_list_params import TrafficSessionListParams as TrafficSessionListParams
-from .number_binding_list_response import NumberBindingListResponse as NumberBindingListResponse
+from .idle_timeout_update_response import IdleTimeoutUpdateResponse as IdleTimeoutUpdateResponse
+from .screenshot_list_all_response import ScreenshotListAllResponse as ScreenshotListAllResponse
 from .browser_execute_script_params import BrowserExecuteScriptParams as BrowserExecuteScriptParams
 from .traffic_session_create_params import TrafficSessionCreateParams as TrafficSessionCreateParams
 from .traffic_session_list_response import TrafficSessionListResponse as TrafficSessionListResponse
+from .idle_timeout_retrieve_response import IdleTimeoutRetrieveResponse as IdleTimeoutRetrieveResponse
 from .recording_screenshots_response import RecordingScreenshotsResponse as RecordingScreenshotsResponse
 from .action_overlay_visible_response import ActionOverlayVisibleResponse as ActionOverlayVisibleResponse
 from .browser_execute_script_response import BrowserExecuteScriptResponse as BrowserExecuteScriptResponse
@@ -74,6 +81,3 @@ from .traffic_session_delete_response import TrafficSessionDeleteResponse as Tra
 from .action_set_overlay_visible_params import ActionSetOverlayVisibleParams as ActionSetOverlayVisibleParams
 from .traffic_session_retrieve_response import TrafficSessionRetrieveResponse as TrafficSessionRetrieveResponse
 from .deep_link_execute_deep_link_params import DeepLinkExecuteDeepLinkParams as DeepLinkExecuteDeepLinkParams
-from .number_binding_list_candidates_response import (
-    NumberBindingListCandidatesResponse as NumberBindingListCandidatesResponse,
-)

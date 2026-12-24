@@ -191,7 +191,7 @@ class TestActions:
             page_size=1,
             profile="agent_routine",
             search="x",
-            service="tasks_api",
+            service="service",
         )
         assert_matches_type(ActionListResponse, action, path=["response"])
 
@@ -433,7 +433,7 @@ class TestAsyncActions:
             page_size=1,
             profile="agent_routine",
             search="x",
-            service="tasks_api",
+            service="service",
         )
         assert_matches_type(ActionListResponse, action, path=["response"])
 
