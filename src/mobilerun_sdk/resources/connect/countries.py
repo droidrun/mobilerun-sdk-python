@@ -48,6 +48,7 @@ class CountriesResource(SyncAPIResource):
     def list(
         self,
         *,
+        feature: str | Omit = omit,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
         type: Literal["dedicated_residential", "residential", "mobile"] | Omit = omit,
@@ -65,6 +66,9 @@ class CountriesResource(SyncAPIResource):
         country is returned.
 
         Args:
+          feature: Only list countries served by this traffic feature (tier). An unknown feature
+              lists no countries.
+
           page: Page number (1-based).
 
           page_size: Number of items per page.
@@ -88,6 +92,7 @@ class CountriesResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "feature": feature,
                         "page": page,
                         "page_size": page_size,
                         "type": type,
@@ -124,6 +129,7 @@ class AsyncCountriesResource(AsyncAPIResource):
     async def list(
         self,
         *,
+        feature: str | Omit = omit,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
         type: Literal["dedicated_residential", "residential", "mobile"] | Omit = omit,
@@ -141,6 +147,9 @@ class AsyncCountriesResource(AsyncAPIResource):
         country is returned.
 
         Args:
+          feature: Only list countries served by this traffic feature (tier). An unknown feature
+              lists no countries.
+
           page: Page number (1-based).
 
           page_size: Number of items per page.
@@ -164,6 +173,7 @@ class AsyncCountriesResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "feature": feature,
                         "page": page,
                         "page_size": page_size,
                         "type": type,
