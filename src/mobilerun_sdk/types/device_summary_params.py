@@ -20,6 +20,7 @@ class DeviceSummaryParams(TypedDict, total=False):
                 "resetting",
                 "terminated",
                 "maintenance",
+                "stopping",
                 "stopped",
                 "unknown",
             ]

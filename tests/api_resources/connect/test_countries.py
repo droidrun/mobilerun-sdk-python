@@ -27,6 +27,7 @@ class TestCountries:
     @parametrize
     def test_method_list_with_all_params(self, client: Mobilerun) -> None:
         country = client.connect.countries.list(
+            feature="feature",
             page=1,
             page_size=1,
             type="dedicated_residential",
@@ -71,6 +72,7 @@ class TestAsyncCountries:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncMobilerun) -> None:
         country = await async_client.connect.countries.list(
+            feature="feature",
             page=1,
             page_size=1,
             type="dedicated_residential",
