@@ -45,6 +45,7 @@ class ProxyResource(SyncAPIResource):
         self,
         device_id: str,
         *,
+        byo: proxy_connect_params.Byo | Omit = omit,
         connect: proxy_connect_params.Connect | Omit = omit,
         host: str | Omit = omit,
         name: str | Omit = omit,
@@ -63,11 +64,14 @@ class ProxyResource(SyncAPIResource):
         idempotency_key: str | None = None,
     ) -> None:
         """
-        Routes the device's traffic through a SOCKS5 proxy supplied in the request body,
-        replacing any existing connection. A smartIp option can be used to select an IP
-        automatically; the legacy flat host/port/user/password fields remain supported.
+        Routes the device's traffic through an inline socks5 proxy, a saved BYO proxy
+        (byo.id), or Mobilerun Connect (connect.id or connect.country), replacing any
+        existing connection. smartIp aligns device settings with the proxy exit IP. The
+        legacy flat host/port/user/password fields remain supported.
 
         Args:
+          byo: BYO proxy saved in your account — pass its id.
+
           connect: Mobilerun Connect proxy — pass exactly one of id (use an existing proxy's
               credentials) or country (provision or reuse a rotating residential proxy for the
               device).
@@ -99,6 +103,7 @@ class ProxyResource(SyncAPIResource):
             path_template("/devices/{device_id}/proxy", device_id=device_id),
             body=maybe_transform(
                 {
+                    "byo": byo,
                     "connect": connect,
                     "host": host,
                     "name": name,
@@ -183,7 +188,7 @@ class ProxyResource(SyncAPIResource):
     ) -> ProxyStatusResponse:
         """
         Returns the device's current proxy connection state, including whether a proxy
-        is connected and its protocol and name.
+        is connected and its protocol, name, saved proxy id and source.
 
         Args:
           extra_headers: Send extra headers
@@ -235,6 +240,7 @@ class AsyncProxyResource(AsyncAPIResource):
         self,
         device_id: str,
         *,
+        byo: proxy_connect_params.Byo | Omit = omit,
         connect: proxy_connect_params.Connect | Omit = omit,
         host: str | Omit = omit,
         name: str | Omit = omit,
@@ -253,11 +259,14 @@ class AsyncProxyResource(AsyncAPIResource):
         idempotency_key: str | None = None,
     ) -> None:
         """
-        Routes the device's traffic through a SOCKS5 proxy supplied in the request body,
-        replacing any existing connection. A smartIp option can be used to select an IP
-        automatically; the legacy flat host/port/user/password fields remain supported.
+        Routes the device's traffic through an inline socks5 proxy, a saved BYO proxy
+        (byo.id), or Mobilerun Connect (connect.id or connect.country), replacing any
+        existing connection. smartIp aligns device settings with the proxy exit IP. The
+        legacy flat host/port/user/password fields remain supported.
 
         Args:
+          byo: BYO proxy saved in your account — pass its id.
+
           connect: Mobilerun Connect proxy — pass exactly one of id (use an existing proxy's
               credentials) or country (provision or reuse a rotating residential proxy for the
               device).
@@ -289,6 +298,7 @@ class AsyncProxyResource(AsyncAPIResource):
             path_template("/devices/{device_id}/proxy", device_id=device_id),
             body=await async_maybe_transform(
                 {
+                    "byo": byo,
                     "connect": connect,
                     "host": host,
                     "name": name,
@@ -373,7 +383,7 @@ class AsyncProxyResource(AsyncAPIResource):
     ) -> ProxyStatusResponse:
         """
         Returns the device's current proxy connection state, including whether a proxy
-        is connected and its protocol and name.
+        is connected and its protocol, name, saved proxy id and source.
 
         Args:
           extra_headers: Send extra headers
