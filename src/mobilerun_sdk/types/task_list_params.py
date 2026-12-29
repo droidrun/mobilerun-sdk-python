@@ -14,6 +14,9 @@ class TaskListParams(TypedDict, total=False):
     created_by: Annotated[Optional[str], PropertyInfo(alias="createdBy")]
     """Only tasks created by this user id."""
 
+    device_id: Annotated[Optional[str], PropertyInfo(alias="deviceId")]
+    """Only tasks that ran on this device."""
+
     mine: bool
     """Only tasks created by the calling user."""
 

@@ -13,6 +13,12 @@ class ProxyBuyParams(TypedDict, total=False):
 
     type: Required[Literal["dedicated_residential", "residential", "mobile"]]
 
+    feature: str
+    """The traffic feature (tier) to serve and bill this proxy with.
+
+    Omit to use the best tier the account has balance on.
+    """
+
     name: str
     """
     Display name for the proxy, up to 64 characters excluding surrounding
