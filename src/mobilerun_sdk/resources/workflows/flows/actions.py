@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import typing_extensions
 from typing import Iterable, Optional
 
 import httpx
@@ -46,6 +47,7 @@ class ActionsResource(SyncAPIResource):
         """
         return ActionsResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     def list(
         self,
         flow_id: str,
@@ -80,6 +82,7 @@ class ActionsResource(SyncAPIResource):
             cast_to=ActionListResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def add(
         self,
         flow_id: str,
@@ -156,6 +159,7 @@ class ActionsResource(SyncAPIResource):
             cast_to=ActionAddResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def remove(
         self,
         flow_action_id: str,
@@ -201,6 +205,7 @@ class ActionsResource(SyncAPIResource):
             cast_to=ActionRemoveResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def replace(
         self,
         flow_id: str,
@@ -267,6 +272,7 @@ class AsyncActionsResource(AsyncAPIResource):
         """
         return AsyncActionsResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     async def list(
         self,
         flow_id: str,
@@ -301,6 +307,7 @@ class AsyncActionsResource(AsyncAPIResource):
             cast_to=ActionListResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def add(
         self,
         flow_id: str,
@@ -377,6 +384,7 @@ class AsyncActionsResource(AsyncAPIResource):
             cast_to=ActionAddResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def remove(
         self,
         flow_action_id: str,
@@ -422,6 +430,7 @@ class AsyncActionsResource(AsyncAPIResource):
             cast_to=ActionRemoveResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def replace(
         self,
         flow_id: str,
@@ -472,17 +481,25 @@ class ActionsResourceWithRawResponse:
     def __init__(self, actions: ActionsResource) -> None:
         self._actions = actions
 
-        self.list = to_raw_response_wrapper(
-            actions.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                actions.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.add = to_raw_response_wrapper(
-            actions.add,
+        self.add = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                actions.add,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.remove = to_raw_response_wrapper(
-            actions.remove,
+        self.remove = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                actions.remove,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.replace = to_raw_response_wrapper(
-            actions.replace,
+        self.replace = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                actions.replace,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -490,17 +507,25 @@ class AsyncActionsResourceWithRawResponse:
     def __init__(self, actions: AsyncActionsResource) -> None:
         self._actions = actions
 
-        self.list = async_to_raw_response_wrapper(
-            actions.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                actions.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.add = async_to_raw_response_wrapper(
-            actions.add,
+        self.add = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                actions.add,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.remove = async_to_raw_response_wrapper(
-            actions.remove,
+        self.remove = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                actions.remove,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.replace = async_to_raw_response_wrapper(
-            actions.replace,
+        self.replace = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                actions.replace,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -508,17 +533,25 @@ class ActionsResourceWithStreamingResponse:
     def __init__(self, actions: ActionsResource) -> None:
         self._actions = actions
 
-        self.list = to_streamed_response_wrapper(
-            actions.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                actions.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.add = to_streamed_response_wrapper(
-            actions.add,
+        self.add = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                actions.add,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.remove = to_streamed_response_wrapper(
-            actions.remove,
+        self.remove = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                actions.remove,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.replace = to_streamed_response_wrapper(
-            actions.replace,
+        self.replace = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                actions.replace,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -526,15 +559,23 @@ class AsyncActionsResourceWithStreamingResponse:
     def __init__(self, actions: AsyncActionsResource) -> None:
         self._actions = actions
 
-        self.list = async_to_streamed_response_wrapper(
-            actions.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                actions.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.add = async_to_streamed_response_wrapper(
-            actions.add,
+        self.add = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                actions.add,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.remove = async_to_streamed_response_wrapper(
-            actions.remove,
+        self.remove = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                actions.remove,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.replace = async_to_streamed_response_wrapper(
-            actions.replace,
+        self.replace = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                actions.replace,  # pyright: ignore[reportDeprecated],
+            )
         )

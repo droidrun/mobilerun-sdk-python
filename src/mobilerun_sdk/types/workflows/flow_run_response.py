@@ -12,10 +12,10 @@ __all__ = ["FlowRunResponse", "Data", "DataSkipped"]
 
 class DataSkipped(BaseModel):
     """
-    Why no execution was admitted: device_required means no device and actions are not device-free eligible; flow_disabled means disabled at admission; flow_unavailable means missing or archived at admission. Blocked flows keep their existing error response. Manual runs bypass trigger conditions.
+    Why no execution was admitted: device_required means no device and actions are not device-free eligible; flow_disabled means disabled at admission; flow_unavailable means missing or archived at admission; device_unavailable means the requested phone is unavailable for the routine (see deviceHealth on the routine). Blocked flows keep their existing error response. Manual runs ignore trigger conditions.
     """
 
-    reason: Literal["device_required", "flow_disabled", "flow_unavailable"]
+    reason: Literal["device_required", "flow_disabled", "flow_unavailable", "device_unavailable"]
 
 
 class Data(BaseModel):
@@ -27,19 +27,14 @@ class Data(BaseModel):
     An idempotent replay returns the ids of the original run.
     """
 
-    enqueue_failed: Optional[Literal[True]] = FieldInfo(alias="enqueueFailed", default=None)
-    """At least one admitted execution failed queue submission.
-
-    This is an enqueue error, not a skip. Keyed runs report prepared executions;
-    post-commit submission failures are recorded on the execution instead.
-    """
-
     skipped: Optional[DataSkipped] = None
     """
     Why no execution was admitted: device_required means no device and actions are
     not device-free eligible; flow_disabled means disabled at admission;
-    flow_unavailable means missing or archived at admission. Blocked flows keep
-    their existing error response. Manual runs bypass trigger conditions.
+    flow_unavailable means missing or archived at admission; device_unavailable
+    means the requested phone is unavailable for the routine (see deviceHealth on
+    the routine). Blocked flows keep their existing error response. Manual runs
+    ignore trigger conditions.
     """
 
 
