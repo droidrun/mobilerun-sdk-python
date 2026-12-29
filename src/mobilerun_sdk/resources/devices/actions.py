@@ -199,7 +199,6 @@ class ActionsResource(SyncAPIResource):
         start_y: int,
         hold_ms: int | Omit = omit,
         humanize: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         x_device_display_id: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -222,8 +221,6 @@ class ActionsResource(SyncAPIResource):
               so content moves by about the finger travel. Supported on Android cloud phones.
 
           humanize: Request human-like input where supported by the device. Defaults to false.
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           extra_headers: Send extra headers
 
@@ -255,7 +252,6 @@ class ActionsResource(SyncAPIResource):
                     "start_y": start_y,
                     "hold_ms": hold_ms,
                     "humanize": humanize,
-                    "stealth": stealth,
                 },
                 action_swipe_params.ActionSwipeParams,
             ),
@@ -276,7 +272,6 @@ class ActionsResource(SyncAPIResource):
         x: int,
         y: int,
         humanize: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         x_device_display_id: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -293,8 +288,6 @@ class ActionsResource(SyncAPIResource):
 
         Args:
           humanize: Request human-like input where supported by the device. Defaults to false.
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           extra_headers: Send extra headers
 
@@ -322,7 +315,6 @@ class ActionsResource(SyncAPIResource):
                     "x": x,
                     "y": y,
                     "humanize": humanize,
-                    "stealth": stealth,
                 },
                 action_tap_params.ActionTapParams,
             ),
@@ -512,7 +504,6 @@ class AsyncActionsResource(AsyncAPIResource):
         start_y: int,
         hold_ms: int | Omit = omit,
         humanize: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         x_device_display_id: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -535,8 +526,6 @@ class AsyncActionsResource(AsyncAPIResource):
               so content moves by about the finger travel. Supported on Android cloud phones.
 
           humanize: Request human-like input where supported by the device. Defaults to false.
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           extra_headers: Send extra headers
 
@@ -568,7 +557,6 @@ class AsyncActionsResource(AsyncAPIResource):
                     "start_y": start_y,
                     "hold_ms": hold_ms,
                     "humanize": humanize,
-                    "stealth": stealth,
                 },
                 action_swipe_params.ActionSwipeParams,
             ),
@@ -589,7 +577,6 @@ class AsyncActionsResource(AsyncAPIResource):
         x: int,
         y: int,
         humanize: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         x_device_display_id: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -606,8 +593,6 @@ class AsyncActionsResource(AsyncAPIResource):
 
         Args:
           humanize: Request human-like input where supported by the device. Defaults to false.
-
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
 
           extra_headers: Send extra headers
 
@@ -635,7 +620,6 @@ class AsyncActionsResource(AsyncAPIResource):
                     "x": x,
                     "y": y,
                     "humanize": humanize,
-                    "stealth": stealth,
                 },
                 action_tap_params.ActionTapParams,
             ),

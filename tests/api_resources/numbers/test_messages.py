@@ -13,6 +13,7 @@ from mobilerun_sdk._utils import parse_datetime
 from mobilerun_sdk.types.numbers import (
     MessageListResponse,
     MessageSendResponse,
+    MessageDeleteResponse,
 )
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -73,6 +74,48 @@ class TestMessages:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             client.numbers.messages.with_raw_response.list(
                 id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_delete(self, client: Mobilerun) -> None:
+        message = client.numbers.messages.delete(
+            "550e8400-e29b-41d4-a716-446655440000",
+        )
+        assert_matches_type(MessageDeleteResponse, message, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_delete(self, client: Mobilerun) -> None:
+        response = client.numbers.messages.with_raw_response.delete(
+            "550e8400-e29b-41d4-a716-446655440000",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        message = response.parse()
+        assert_matches_type(MessageDeleteResponse, message, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_delete(self, client: Mobilerun) -> None:
+        with client.numbers.messages.with_streaming_response.delete(
+            "550e8400-e29b-41d4-a716-446655440000",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            message = response.parse()
+            assert_matches_type(MessageDeleteResponse, message, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_delete(self, client: Mobilerun) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            client.numbers.messages.with_raw_response.delete(
+                "",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -194,6 +237,48 @@ class TestAsyncMessages:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             await async_client.numbers.messages.with_raw_response.list(
                 id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_delete(self, async_client: AsyncMobilerun) -> None:
+        message = await async_client.numbers.messages.delete(
+            "550e8400-e29b-41d4-a716-446655440000",
+        )
+        assert_matches_type(MessageDeleteResponse, message, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_delete(self, async_client: AsyncMobilerun) -> None:
+        response = await async_client.numbers.messages.with_raw_response.delete(
+            "550e8400-e29b-41d4-a716-446655440000",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        message = await response.parse()
+        assert_matches_type(MessageDeleteResponse, message, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_delete(self, async_client: AsyncMobilerun) -> None:
+        async with async_client.numbers.messages.with_streaming_response.delete(
+            "550e8400-e29b-41d4-a716-446655440000",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            message = await response.parse()
+            assert_matches_type(MessageDeleteResponse, message, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_delete(self, async_client: AsyncMobilerun) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            await async_client.numbers.messages.with_raw_response.delete(
+                "",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

@@ -347,10 +347,12 @@ class TriggersResource(SyncAPIResource):
         Invoke a custom trigger directly with an arbitrary JSON payload.
 
         Fan-out: a trigger may be referenced by multiple flows (workflows). Firing it
-        enqueues one execution per enabled, non-deleted flow attached to this trigger,
-        each receiving the same payload. The `enqueuedCount` in the response reports how
-        many were enqueued (0 if no flows are attached, or if all matching flows are
-        gated by a cooldown).
+        enqueues executions only for enabled, non-deleted, non-blocked flows attached to
+        this trigger, each receiving the same payload. Blocked routines are excluded
+        before device fan-out and create no skipped run; the optional `blockedFlowCount`
+        counts distinct routines excluded at admission, regardless of their device
+        count. The `enqueuedCount` in the response reports how many were enqueued (0 if
+        no flows are attached, or if all matching flows are gated by a cooldown).
 
         Payload validation:
 
@@ -719,10 +721,12 @@ class AsyncTriggersResource(AsyncAPIResource):
         Invoke a custom trigger directly with an arbitrary JSON payload.
 
         Fan-out: a trigger may be referenced by multiple flows (workflows). Firing it
-        enqueues one execution per enabled, non-deleted flow attached to this trigger,
-        each receiving the same payload. The `enqueuedCount` in the response reports how
-        many were enqueued (0 if no flows are attached, or if all matching flows are
-        gated by a cooldown).
+        enqueues executions only for enabled, non-deleted, non-blocked flows attached to
+        this trigger, each receiving the same payload. Blocked routines are excluded
+        before device fan-out and create no skipped run; the optional `blockedFlowCount`
+        counts distinct routines excluded at admission, regardless of their device
+        count. The `enqueuedCount` in the response reports how many were enqueued (0 if
+        no flows are attached, or if all matching flows are gated by a cooldown).
 
         Payload validation:
 
