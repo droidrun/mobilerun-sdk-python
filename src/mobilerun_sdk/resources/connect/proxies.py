@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Optional
+from typing import List, Union, Optional
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -23,6 +23,8 @@ from ...types.connect import proxy_buy_params, proxy_list_params, proxy_update_p
 from ...types.connect.proxy_buy_response import ProxyBuyResponse
 from ...types.connect.proxy_list_response import ProxyListResponse
 from ...types.connect.proxy_ping_response import ProxyPingResponse
+from ...types.connect.proxy_quota_response import ProxyQuotaResponse
+from ...types.connect.proxy_rotate_response import ProxyRotateResponse
 from ...types.connect.proxy_update_response import ProxyUpdateResponse
 from ...types.connect.proxy_checkout_response import ProxyCheckoutResponse
 from ...types.connect.proxy_retrieve_response import ProxyRetrieveResponse
@@ -142,6 +144,7 @@ class ProxiesResource(SyncAPIResource):
         country: str | Omit = omit,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
+        type: List[Literal["dedicated_residential", "residential", "mobile"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -159,6 +162,9 @@ class ProxiesResource(SyncAPIResource):
           page: Page number (1-based).
 
           page_size: Number of items per page.
+
+          type: Filter to proxies of these types. Repeat the parameter for several types
+              (`?type=a&type=b`).
 
           extra_headers: Send extra headers
 
@@ -180,6 +186,7 @@ class ProxiesResource(SyncAPIResource):
                         "country": country,
                         "page": page,
                         "page_size": page_size,
+                        "type": type,
                     },
                     proxy_list_params.ProxyListParams,
                 ),
@@ -192,6 +199,7 @@ class ProxiesResource(SyncAPIResource):
         *,
         country: str,
         type: Literal["dedicated_residential", "residential", "mobile"],
+        feature: str | Omit = omit,
         name: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -206,6 +214,9 @@ class ProxiesResource(SyncAPIResource):
 
         Args:
           country: ISO 3166-1 alpha-2 country code to provision the proxy in.
+
+          feature: The traffic feature (tier) to serve and bill this proxy with. Omit to use the
+              best tier the account has balance on.
 
           name: Display name for the proxy, up to 64 characters excluding surrounding
               whitespace, and containing no NUL. Omit it (or send only whitespace) to get a
@@ -227,6 +238,7 @@ class ProxiesResource(SyncAPIResource):
                 {
                     "country": country,
                     "type": type,
+                    "feature": feature,
                     "name": name,
                 },
                 proxy_buy_params.ProxyBuyParams,
@@ -344,8 +356,13 @@ class ProxiesResource(SyncAPIResource):
         checked to work; its credentials and country stay the same, its exit IP changes.
         Intended for callers that are about to depend on the proxy (e.g. while
         provisioning a phone). After `rotated`, the gateway uses the new session within
-        about 30 seconds. A `refused` or `unreachable` result is not an error: the
-        response describes the proxy's state.
+        about 30 seconds. For a proxy in a rotating (shared) pool, the check probes the
+        exit the proxy shares with others: a refusal that a second probe confirms moves
+        the proxy, and every proxy sharing that exit, to another exit and answers
+        `rotated`; the next connection uses the new exit, and connections still open on
+        the old one are closed. A dedicated proxy is only checked, never moved. A
+        `refused` or `unreachable` result is not an error: the response describes the
+        proxy's state.
 
         Args:
           extra_headers: Send extra headers
@@ -554,6 +571,91 @@ class ProxiesResource(SyncAPIResource):
             cast_to=ProxyPingResponse,
         )
 
+    def quota(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ProxyQuotaResponse:
+        """
+        Answers whether new connections through the proxy are allowed right now, by the
+        same check the gateway applies to a SOCKS5 connection. A proxy that is not
+        billed by prepaid traffic is always usable. The balance of a prepaid proxy is
+        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`); while it
+        cannot be read yet the proxy is reported usable with reason
+        `BALANCE_UNAVAILABLE`, so callers can fail open.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._get(
+            path_template("/connect/proxies/{id}/quota", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ProxyQuotaResponse,
+        )
+
+    def rotate(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ProxyRotateResponse:
+        """Moves the proxy to another exit of its pool, so its exit IP changes.
+
+        It never
+        lands on an exit the proxy used within the pool's rotation window. Credentials,
+        country and type stay the same. Only proxies on a pool with a rotation limit can
+        rotate (409 otherwise); rotations are counted per owner per pool over a rolling
+        window, and past the limit the call answers 429 with Retry-After. `moved`: the
+        proxy uses the new exit now. `acquiring`: the new exit is being set up and the
+        proxy switches to it once it is ready, meanwhile it keeps its current exit.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._post(
+            path_template("/connect/proxies/{id}/rotate", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=ProxyRotateResponse,
+        )
+
 
 class AsyncProxiesResource(AsyncAPIResource):
     """Manage your Mobilerun Connect Proxies"""
@@ -665,6 +767,7 @@ class AsyncProxiesResource(AsyncAPIResource):
         country: str | Omit = omit,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
+        type: List[Literal["dedicated_residential", "residential", "mobile"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -682,6 +785,9 @@ class AsyncProxiesResource(AsyncAPIResource):
           page: Page number (1-based).
 
           page_size: Number of items per page.
+
+          type: Filter to proxies of these types. Repeat the parameter for several types
+              (`?type=a&type=b`).
 
           extra_headers: Send extra headers
 
@@ -703,6 +809,7 @@ class AsyncProxiesResource(AsyncAPIResource):
                         "country": country,
                         "page": page,
                         "page_size": page_size,
+                        "type": type,
                     },
                     proxy_list_params.ProxyListParams,
                 ),
@@ -715,6 +822,7 @@ class AsyncProxiesResource(AsyncAPIResource):
         *,
         country: str,
         type: Literal["dedicated_residential", "residential", "mobile"],
+        feature: str | Omit = omit,
         name: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -729,6 +837,9 @@ class AsyncProxiesResource(AsyncAPIResource):
 
         Args:
           country: ISO 3166-1 alpha-2 country code to provision the proxy in.
+
+          feature: The traffic feature (tier) to serve and bill this proxy with. Omit to use the
+              best tier the account has balance on.
 
           name: Display name for the proxy, up to 64 characters excluding surrounding
               whitespace, and containing no NUL. Omit it (or send only whitespace) to get a
@@ -750,6 +861,7 @@ class AsyncProxiesResource(AsyncAPIResource):
                 {
                     "country": country,
                     "type": type,
+                    "feature": feature,
                     "name": name,
                 },
                 proxy_buy_params.ProxyBuyParams,
@@ -867,8 +979,13 @@ class AsyncProxiesResource(AsyncAPIResource):
         checked to work; its credentials and country stay the same, its exit IP changes.
         Intended for callers that are about to depend on the proxy (e.g. while
         provisioning a phone). After `rotated`, the gateway uses the new session within
-        about 30 seconds. A `refused` or `unreachable` result is not an error: the
-        response describes the proxy's state.
+        about 30 seconds. For a proxy in a rotating (shared) pool, the check probes the
+        exit the proxy shares with others: a refusal that a second probe confirms moves
+        the proxy, and every proxy sharing that exit, to another exit and answers
+        `rotated`; the next connection uses the new exit, and connections still open on
+        the old one are closed. A dedicated proxy is only checked, never moved. A
+        `refused` or `unreachable` result is not an error: the response describes the
+        proxy's state.
 
         Args:
           extra_headers: Send extra headers
@@ -1077,6 +1194,91 @@ class AsyncProxiesResource(AsyncAPIResource):
             cast_to=ProxyPingResponse,
         )
 
+    async def quota(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ProxyQuotaResponse:
+        """
+        Answers whether new connections through the proxy are allowed right now, by the
+        same check the gateway applies to a SOCKS5 connection. A proxy that is not
+        billed by prepaid traffic is always usable. The balance of a prepaid proxy is
+        `TRAFFIC_EXHAUSTED` once it is known and used up (`usable: false`); while it
+        cannot be read yet the proxy is reported usable with reason
+        `BALANCE_UNAVAILABLE`, so callers can fail open.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._get(
+            path_template("/connect/proxies/{id}/quota", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ProxyQuotaResponse,
+        )
+
+    async def rotate(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ProxyRotateResponse:
+        """Moves the proxy to another exit of its pool, so its exit IP changes.
+
+        It never
+        lands on an exit the proxy used within the pool's rotation window. Credentials,
+        country and type stay the same. Only proxies on a pool with a rotation limit can
+        rotate (409 otherwise); rotations are counted per owner per pool over a rolling
+        window, and past the limit the call answers 429 with Retry-After. `moved`: the
+        proxy uses the new exit now. `acquiring`: the new exit is being set up and the
+        proxy switches to it once it is ready, meanwhile it keeps its current exit.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._post(
+            path_template("/connect/proxies/{id}/rotate", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=ProxyRotateResponse,
+        )
+
 
 class ProxiesResourceWithRawResponse:
     def __init__(self, proxies: ProxiesResource) -> None:
@@ -1108,6 +1310,12 @@ class ProxiesResourceWithRawResponse:
         )
         self.ping = to_raw_response_wrapper(
             proxies.ping,
+        )
+        self.quota = to_raw_response_wrapper(
+            proxies.quota,
+        )
+        self.rotate = to_raw_response_wrapper(
+            proxies.rotate,
         )
 
 
@@ -1142,6 +1350,12 @@ class AsyncProxiesResourceWithRawResponse:
         self.ping = async_to_raw_response_wrapper(
             proxies.ping,
         )
+        self.quota = async_to_raw_response_wrapper(
+            proxies.quota,
+        )
+        self.rotate = async_to_raw_response_wrapper(
+            proxies.rotate,
+        )
 
 
 class ProxiesResourceWithStreamingResponse:
@@ -1175,6 +1389,12 @@ class ProxiesResourceWithStreamingResponse:
         self.ping = to_streamed_response_wrapper(
             proxies.ping,
         )
+        self.quota = to_streamed_response_wrapper(
+            proxies.quota,
+        )
+        self.rotate = to_streamed_response_wrapper(
+            proxies.rotate,
+        )
 
 
 class AsyncProxiesResourceWithStreamingResponse:
@@ -1207,4 +1427,10 @@ class AsyncProxiesResourceWithStreamingResponse:
         )
         self.ping = async_to_streamed_response_wrapper(
             proxies.ping,
+        )
+        self.quota = async_to_streamed_response_wrapper(
+            proxies.quota,
+        )
+        self.rotate = async_to_streamed_response_wrapper(
+            proxies.rotate,
         )
