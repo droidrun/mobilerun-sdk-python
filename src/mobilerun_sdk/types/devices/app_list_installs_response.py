@@ -21,10 +21,7 @@ class Install(BaseModel):
     started_at: datetime = FieldInfo(alias="startedAt")
 
     status: Literal["running", "succeeded", "failed"]
-    """
-    On some iOS devices, succeeded means the device accepted the install command;
-    the install may still be running on the device.
-    """
+    """State of the install attempt."""
 
     updated_at: datetime = FieldInfo(alias="updatedAt")
 
