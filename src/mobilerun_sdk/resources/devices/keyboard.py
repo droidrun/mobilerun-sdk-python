@@ -149,7 +149,6 @@ class KeyboardResource(SyncAPIResource):
         completion_mode: Literal["accepted", "committed"] | Omit = omit,
         error_rate: float | Omit = omit,
         humanize: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         wpm: int | Omit = omit,
         x_device_display_id: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -171,13 +170,15 @@ class KeyboardResource(SyncAPIResource):
               operation; committed additionally waits for the focused UI state to contain the
               complete text or become quiescent.
 
-          error_rate: Per-character mistake rate for humanized typing. -1 uses server default.
+          error_rate: Per-character mistake-and-correct rate for humanized typing, as a fraction from
+              0 to 0.5. -1 uses the server default (0.02).
 
           humanize: Request human-like input where supported by the device. Defaults to false.
+              Humanized typing applies to Android cloud devices for text up to 20 characters;
+              longer text, emoji and text typed while the keyboard is hidden are entered
+              directly.
 
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
-
-          wpm: Words per minute for humanized typing. 0 uses the device default.
+          wpm: Words per minute for humanized typing, 30–300. 0 uses the device default.
 
           extra_headers: Send extra headers
 
@@ -207,7 +208,6 @@ class KeyboardResource(SyncAPIResource):
                     "completion_mode": completion_mode,
                     "error_rate": error_rate,
                     "humanize": humanize,
-                    "stealth": stealth,
                     "wpm": wpm,
                 },
                 keyboard_write_params.KeyboardWriteParams,
@@ -350,7 +350,6 @@ class AsyncKeyboardResource(AsyncAPIResource):
         completion_mode: Literal["accepted", "committed"] | Omit = omit,
         error_rate: float | Omit = omit,
         humanize: bool | Omit = omit,
-        stealth: bool | Omit = omit,
         wpm: int | Omit = omit,
         x_device_display_id: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -372,13 +371,15 @@ class AsyncKeyboardResource(AsyncAPIResource):
               operation; committed additionally waits for the focused UI state to contain the
               complete text or become quiescent.
 
-          error_rate: Per-character mistake rate for humanized typing. -1 uses server default.
+          error_rate: Per-character mistake-and-correct rate for humanized typing, as a fraction from
+              0 to 0.5. -1 uses the server default (0.02).
 
           humanize: Request human-like input where supported by the device. Defaults to false.
+              Humanized typing applies to Android cloud devices for text up to 20 characters;
+              longer text, emoji and text typed while the keyboard is hidden are entered
+              directly.
 
-          stealth: Deprecated: use humanize. Both names must agree when supplied together.
-
-          wpm: Words per minute for humanized typing. 0 uses the device default.
+          wpm: Words per minute for humanized typing, 30–300. 0 uses the device default.
 
           extra_headers: Send extra headers
 
@@ -408,7 +409,6 @@ class AsyncKeyboardResource(AsyncAPIResource):
                     "completion_mode": completion_mode,
                     "error_rate": error_rate,
                     "humanize": humanize,
-                    "stealth": stealth,
                     "wpm": wpm,
                 },
                 keyboard_write_params.KeyboardWriteParams,
