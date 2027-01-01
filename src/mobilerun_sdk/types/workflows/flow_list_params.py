@@ -11,10 +11,10 @@ __all__ = ["FlowListParams"]
 
 
 class FlowListParams(TypedDict, total=False):
-    agent_id: Annotated[Union[str, Literal["unassigned"]], PropertyInfo(alias="agentId")]
-    """Agent bucket UUID or unassigned.
+    agent_id: Annotated[List[Union[str, Literal["unassigned"]]], PropertyInfo(alias="agentId")]
+    """Only include flows in these agent buckets (agent UUIDs or unassigned).
 
-    Omit on list to include every bucket; omit on capacity for unassigned.
+    Comma-separated, at most 100.
     """
 
     created_by: Annotated[str, PropertyInfo(alias="createdBy")]

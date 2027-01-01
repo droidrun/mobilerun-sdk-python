@@ -6,10 +6,13 @@ from typing_extensions import Required, Annotated, TypedDict
 
 from ..._utils import PropertyInfo
 
-__all__ = ["ProxyConnectParams", "Connect", "Socks5"]
+__all__ = ["ProxyConnectParams", "Byo", "Connect", "Socks5"]
 
 
 class ProxyConnectParams(TypedDict, total=False):
+    byo: Byo
+    """BYO proxy saved in your account — pass its id."""
+
     connect: Connect
     """
     Mobilerun Connect proxy — pass exactly one of id (use an existing proxy's
@@ -34,6 +37,16 @@ class ProxyConnectParams(TypedDict, total=False):
     user: str
 
     x_device_display_id: Annotated[int, PropertyInfo(alias="X-Device-Display-ID")]
+
+
+class Byo(TypedDict, total=False):
+    """BYO proxy saved in your account — pass its id."""
+
+    id: Required[str]
+    """
+    Id of a BYO proxy saved in your account (GET /proxies); its credentials are
+    fetched server-side.
+    """
 
 
 class Connect(TypedDict, total=False):
