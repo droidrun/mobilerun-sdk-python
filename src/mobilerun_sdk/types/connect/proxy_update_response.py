@@ -49,3 +49,12 @@ class ProxyUpdateResponse(BaseModel):
     username: str
 
     billing_mode: Optional[Literal["included", "standalone_paid"]] = FieldInfo(alias="billingMode", default=None)
+
+    status_reason: Optional[str] = FieldInfo(alias="statusReason", default=None)
+    """
+    Human-readable explanation, present only while the proxy is waiting on something
+    that failed and is being retried automatically — for example a `checking` proxy
+    whose checkout could not be created yet. Omitted once the retry succeeds or the
+    proxy moves on. Plain text meant for the customer: escape it before rendering
+    (never insert it as HTML), and do not parse it.
+    """
