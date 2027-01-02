@@ -207,7 +207,6 @@ class TestActions:
             start_y=0,
             hold_ms=0,
             humanize=True,
-            stealth=True,
             x_device_display_id=0,
         )
         assert action is None
@@ -279,7 +278,6 @@ class TestActions:
             x=0,
             y=0,
             humanize=True,
-            stealth=True,
             x_device_display_id=0,
         )
         assert action is None
@@ -518,7 +516,6 @@ class TestAsyncActions:
             start_y=0,
             hold_ms=0,
             humanize=True,
-            stealth=True,
             x_device_display_id=0,
         )
         assert action is None
@@ -590,7 +587,6 @@ class TestAsyncActions:
             x=0,
             y=0,
             humanize=True,
-            stealth=True,
             x_device_display_id=0,
         )
         assert action is None

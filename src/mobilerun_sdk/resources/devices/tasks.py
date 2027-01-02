@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import typing_extensions
 from typing_extensions import Literal
 
 import httpx
@@ -43,6 +44,7 @@ class TasksResource(SyncAPIResource):
         """
         return TasksResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     def list(
         self,
         device_id: str,
@@ -59,8 +61,8 @@ class TasksResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TaskListResponse:
         """
-        Returns a paginated list of tasks that have run on the device, along with
-        pagination metadata.
+        Deprecated: list a device's tasks with GET /v1/tasks?deviceId={deviceId} (tasks
+        API). This route will be removed in a later release.
 
         Args:
           extra_headers: Send extra headers
@@ -114,6 +116,7 @@ class AsyncTasksResource(AsyncAPIResource):
         """
         return AsyncTasksResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     async def list(
         self,
         device_id: str,
@@ -130,8 +133,8 @@ class AsyncTasksResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TaskListResponse:
         """
-        Returns a paginated list of tasks that have run on the device, along with
-        pagination metadata.
+        Deprecated: list a device's tasks with GET /v1/tasks?deviceId={deviceId} (tasks
+        API). This route will be removed in a later release.
 
         Args:
           extra_headers: Send extra headers
@@ -169,8 +172,10 @@ class TasksResourceWithRawResponse:
     def __init__(self, tasks: TasksResource) -> None:
         self._tasks = tasks
 
-        self.list = to_raw_response_wrapper(
-            tasks.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                tasks.list,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -178,8 +183,10 @@ class AsyncTasksResourceWithRawResponse:
     def __init__(self, tasks: AsyncTasksResource) -> None:
         self._tasks = tasks
 
-        self.list = async_to_raw_response_wrapper(
-            tasks.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                tasks.list,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -187,8 +194,10 @@ class TasksResourceWithStreamingResponse:
     def __init__(self, tasks: TasksResource) -> None:
         self._tasks = tasks
 
-        self.list = to_streamed_response_wrapper(
-            tasks.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                tasks.list,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -196,6 +205,8 @@ class AsyncTasksResourceWithStreamingResponse:
     def __init__(self, tasks: AsyncTasksResource) -> None:
         self._tasks = tasks
 
-        self.list = async_to_streamed_response_wrapper(
-            tasks.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                tasks.list,  # pyright: ignore[reportDeprecated],
+            )
         )
